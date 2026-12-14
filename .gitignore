@@ -1,0 +1,17 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.db
+
+# Node / Next.js
+node_modules/
+.next/
+dist/
+build/
