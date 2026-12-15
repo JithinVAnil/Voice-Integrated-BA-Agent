@@ -2,12 +2,14 @@
 .env
 .env.*
 !.env.example
+!.env.local.example
 
 # Python
 __pycache__/
 *.pyc
 .venv/
 venv/
+*.db
 *.egg-info/
 .pytest_cache/
 
