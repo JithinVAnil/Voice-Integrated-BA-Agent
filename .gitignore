@@ -2,16 +2,30 @@
 .env
 .env.*
 !.env.example
-!.env.local.example
 
 # Python
 __pycache__/
 *.pyc
 .venv/
-*.db
+venv/
+*.egg-info/
+.pytest_cache/
 
 # Node / Next.js
 node_modules/
 .next/
+out/
+*.tsbuildinfo
+
+# Build artifacts
 dist/
 build/
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
