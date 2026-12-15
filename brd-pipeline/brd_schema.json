@@ -1,0 +1,130 @@
+{
+  "$comment": "DRAFT BRD JSON contract — replace with Jithin's final schema when delivered. Structure follows the 8 confirmed BRD sections.",
+  "type": "object",
+  "required": ["project_name", "sections", "requirements", "traceability"],
+  "properties": {
+    "project_name": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "participant": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "designation": { "type": "string" },
+        "roles": { "type": "array", "items": { "type": "string" } },
+        "roles_confirmed": { "type": "boolean" }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "description": "The 8 BRD sections",
+      "properties": {
+        "executive_summary": { "type": "string" },
+        "main_project_objective": {
+          "type": "string",
+          "description": "Measurable, specific goal"
+        },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "in_scope": { "type": "array", "items": { "type": "string" } },
+            "out_of_scope": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "requirements_overview": { "type": "string" },
+        "key_stakeholders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "role": { "type": "string" },
+              "responsibility": { "type": "string" },
+              "decision_maker": { "type": "boolean" }
+            }
+          }
+        },
+        "current_vs_future_state": {
+          "type": "object",
+          "properties": {
+            "current_state": { "type": "string" },
+            "future_state": { "type": "string" }
+          }
+        },
+        "constraints_and_assumptions": {
+          "type": "object",
+          "properties": {
+            "constraints": { "type": "array", "items": { "type": "string" } },
+            "assumptions": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "success_metrics": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "ROI estimates / KPIs"
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["req_code", "type", "title", "description", "status"],
+        "properties": {
+          "req_code": { "type": "string", "examples": ["FR-001", "NFR-001", "BR-001"] },
+          "type": {
+            "type": "string",
+            "enum": ["FUNCTIONAL", "NON_FUNCTIONAL", "BUSINESS_RULE", "CONSTRAINT"]
+          },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "priority": { "type": ["string", "null"] },
+          "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+          "business_justification": { "type": ["string", "null"] },
+          "dependencies": { "type": "array", "items": { "type": "string" } },
+          "status": {
+            "type": "string",
+            "enum": ["UNCONFIRMED", "CONFIRMED", "APPROVED", "ASSUMPTION", "PENDING_CLARIFICATION", "CONFLICTING"]
+          },
+          "source_stakeholder": { "type": "string" }
+        }
+      }
+    },
+    "user_stories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": { "type": "string" },
+          "action": { "type": "string" },
+          "benefit": { "type": "string" },
+          "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+          "priority": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "gaps_and_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": { "type": "string", "enum": ["GAP", "CONFLICT", "AMBIGUITY", "OPEN_QUESTION"] },
+          "description": { "type": "string" },
+          "related_req_codes": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "traceability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "req_code": { "type": "string" },
+          "source_stakeholder": { "type": "string" },
+          "source_role": { "type": "string" },
+          "discussion_id": { "type": "string" },
+          "date": { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}

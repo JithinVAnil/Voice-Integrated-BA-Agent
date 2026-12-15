@@ -1,0 +1,21 @@
+{
+  "turns": [
+    {"speaker": "AI_AGENT", "content": "Hello, I'm your Business Analyst Agent. First, please confirm you have completed the consent workflow for this recording.", "created_at": "2026-12-15T10:00:00Z"},
+    {"speaker": "STAKEHOLDER", "content": "Yes, consent is done. My name is Rajesh Kumar, I'm the Plant Head at PharmaCorp.", "created_at": "2026-12-15T10:00:20Z"},
+    {"speaker": "AI_AGENT", "content": "Thank you. What is your involvement in this project, and do you have authority to approve requirements?", "created_at": "2026-12-15T10:00:30Z"},
+    {"speaker": "STAKEHOLDER", "content": "I'm the project sponsor. I approve budgets and final requirements. We want to increase Paracetamol tablet production from 14% to 20% capacity utilization within 6 months.", "created_at": "2026-12-15T10:01:00Z"},
+    {"speaker": "AI_AGENT", "content": "Understood — I'll classify you as Project Sponsor and Decision Maker. What is the current process you want to improve?", "created_at": "2026-12-15T10:01:15Z"},
+    {"speaker": "STAKEHOLDER", "content": "Right now production planning is done in Excel. The planning manager spends 3 hours every morning reconciling machine data manually. Errors are frequent.", "created_at": "2026-12-15T10:01:45Z"},
+    {"speaker": "AI_AGENT", "content": "What should the future process look like?", "created_at": "2026-12-15T10:02:00Z"},
+    {"speaker": "STAKEHOLDER", "content": "An automated dashboard that pulls machine data every 15 minutes and generates the production plan automatically. The manager should only review exceptions.", "created_at": "2026-12-15T10:02:30Z"},
+    {"speaker": "AI_AGENT", "content": "Any non-functional requirements — security, compliance, performance?", "created_at": "2026-12-15T10:02:45Z"},
+    {"speaker": "STAKEHOLDER", "content": "We are FDA regulated, so audit logs are mandatory. Dashboard must load within 5 seconds. Only supervisors and above can edit plans.", "created_at": "2026-12-15T10:03:15Z"},
+    {"speaker": "AI_AGENT", "content": "What are the constraints and budget?", "created_at": "2026-12-15T10:03:30Z"},
+    {"speaker": "STAKEHOLDER", "content": "Budget is capped at $150,000 and we must go live before the fiscal year ends, which is March 31. Also the old ERP cannot be replaced — it stays.", "created_at": "2026-12-15T10:04:00Z"},
+    {"speaker": "AI_AGENT", "content": "How will you measure success?", "created_at": "2026-12-15T10:04:15Z"},
+    {"speaker": "STAKEHOLDER", "content": "Reconciliation time down from 3 hours to under 30 minutes, planning errors reduced by 90%, and capacity utilization up to 20%.", "created_at": "2026-12-15T10:04:45Z"},
+    {"speaker": "AI_AGENT", "content": "Let me summarise: automated production planning dashboard replacing Excel reconciliation, FDA-compliant audit logs, 5-second load time, role-based edit access, $150k budget, March 31 deadline, ERP retained. Target: 3h to 30min reconciliation, 90% fewer errors, 14% to 20% utilization. Correct?", "created_at": "2026-12-15T10:05:15Z"},
+    {"speaker": "STAKEHOLDER", "content": "Yes, that's correct. One gap — we haven't decided who owns the dashboard after go-live. Add that as an open question.", "created_at": "2026-12-15T10:05:45Z"},
+    {"speaker": "AI_AGENT", "content": "Recorded as an open question. Thank you — this Discussion is complete.", "created_at": "2026-12-15T10:06:00Z"}
+  ]
+}
