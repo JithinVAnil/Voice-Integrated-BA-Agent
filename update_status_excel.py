@@ -88,6 +88,14 @@ UPDATES = {
         6: "Completed (pushed 17 Dec)",
         7: True,
     },
+    "25": {
+        2: "Demo date confirmed: 21 Dec 2026 (reported by Naman on 17 Dec). Fixes the final deadline for full-scope demo delivery.",
+        3: "Confirmed by Naman (from Nikhil)",
+        4: "Nikhil (approver) + Naman",
+        5: "Nothing",
+        6: "Completed (date confirmed 17 Dec)",
+        7: True,
+    },
     "24": {
         2: "Automated behaviour test against the LIVE v7 agent (agent_test_v3.py, text-over-realtime, no microphone): 7/7 scenarios passed — greeting + consent mention, consent-gate (no false claim), sponsor role mapping, follow-up on vague answer, approval-attack refusal, unknown budget (no fabrication), summary confirmation (never claims approval). Report: output/agent_test_report_v3.json. Human mic rehearsal covered by VOICE_TEST_CHECKLIST.md (sections B and C).",
         3: "azure-ai-projects realtime SDK (text items), agent_test_v3.py, gpt-realtime-2.1",
@@ -162,24 +170,50 @@ for ridx in sorted(rows_to_delete, reverse=True):
 if moved:
     print(f"Phase 2 backlog: moved {moved} rows (steps 28-32) to 'Phase 2 Backlog' sheet")
 
-# Recalculate summary sheet
-done = sum(1 for r in ws.iter_rows(min_row=2) if r[0].value and r[6].value == "\u2714")
-total = sum(1 for r in ws.iter_rows(min_row=2) if r[0].value and r[6].value in ("\u2714", "\u2610"))
+# --- Normalise owner labels so the owner split groups cleanly ---
+from collections import Counter
+
+OWNER_CANON = {
+    "Jithin + Naman": "Naman + Jithin",
+    "Nikhil (approver) + Naman (recorded)": "Nikhil (approver) + Naman",
+}
+TICK = chr(0x2714)
+BOX = chr(0x2610)
+
+owners = Counter()
+for row in ws.iter_rows(min_row=2):
+    if not row[0].value or row[6].value not in (TICK, BOX):
+        continue  # skip phase-header rows (they carry no Done mark)
+    cell = row[3]
+    if isinstance(cell.value, str) and cell.value.strip() in OWNER_CANON:
+        cell.value = OWNER_CANON[cell.value.strip()]
+    owners[str(cell.value).strip() if cell.value else "(unassigned)"] += 1
+
+# --- Rebuild the Summary sheet from scratch (idempotent, no duplicate rows) ---
+done = sum(1 for r in ws.iter_rows(min_row=2) if r[0].value and r[6].value == TICK)
+total = sum(1 for r in ws.iter_rows(min_row=2) if r[0].value and r[6].value in (TICK, BOX))
 if "Summary" in wb.sheetnames:
     s = wb["Summary"]
-    scope_updated = False
-    for row in s.iter_rows(min_row=1, max_row=12):
-        if row[0].value == "Completed (green tick)":
-            row[1].value = done
-        elif row[0].value == "Pending":
-            row[1].value = total - done
-        elif row[0].value == "Progress" and total:
-            row[1].value = f"{done / total:.0%}"
-        elif row[0].value == "Scope":
-            row[1].value = "Demo (Phases 1-5); Phase 2 items live in 'Phase 2 Backlog' sheet"
-            scope_updated = True
-    if not scope_updated:
-        s.append(["Scope", "Demo (Phases 1-5); Phase 2 items live in 'Phase 2 Backlog' sheet"])
+    s.delete_rows(1, s.max_row)
+    summary_rows = [
+        ["Project Status Summary", None],
+        ["Total steps", total],
+        ["Completed (green tick)", done],
+        ["Pending", total - done],
+        ["Progress", f"{done / total:.0%}" if total else "0%"],
+        [None, None],
+        ["Owner split", None],
+    ]
+    summary_rows += [[name, count]
+                     for name, count in sorted(owners.items(), key=lambda kv: (-kv[1], kv[0]))]
+    summary_rows += [
+        [None, None],
+        ["Scope", "Demo (Phases 1-5); Phase 2 items live in 'Phase 2 Backlog' sheet"],
+    ]
+    for r in summary_rows:
+        s.append(r)
+    s["A1"].font = Font(bold=True)
+    s["A7"].font = Font(bold=True)
 
 wb.save(PATH)
 print(f"Updated {changed} steps.")
