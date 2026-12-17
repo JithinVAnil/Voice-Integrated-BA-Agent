@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.2.0",
+  "project": {
+    "project_id": null,
+    "project_name": "Operations Project",
+    "organisation": null,
+    "business_unit": "Operations",
+    "project_type": null,
+    "project_owner": "Naman Pandey",
+    "project_status": "proposed",
+    "start_date": null,
+    "target_completion_date": "2027-01-15",
+    "created_at": null,
+    "last_updated_at": "2026-12-17T07:09:57.468122+00:00"
+  },
+  "executive_summary": {
+    "content": null,
+    "status": "not_provided",
+    "source_references": [],
+    "notes": []
+  },
+  "main_project_objective": {
+    "description": null,
+    "business_problem": null,
+    "desired_outcomes": [],
+    "baseline": null,
+    "target": null,
+    "measurement_period": null,
+    "target_date": null,
+    "status": "not_provided",
+    "source_references": []
+  },
+  "project_scope": {
+    "scope_summary": null,
+    "in_scope": [],
+    "out_of_scope": [],
+    "status": "not_provided"
+  },
+  "requirements": [],
+  "key_stakeholders": [
+    {
+      "stakeholder_id": "STK-001",
+      "name": "Naman Pandey",
+      "designation": "Project Manager",
+      "department": "Operations",
+      "roles": [
+        "project_manager"
+      ],
+      "responsibilities": [
+        "Coordinating teams",
+        "Managing risks"
+      ],
+      "project_involvement": "Day-to-day management and coordination",
+      "decision_making_responsibilities": "Confirm project priorities",
+      "approval_authority": "confirmed_authority",
+      "approval_authority_basis": "Explicit confirmation in discussion transcript",
+      "identity_reference": null,
+      "status": "confirmed"
+    }
+  ],
+  "current_future_state": {
+    "current_state": {
+      "description": null,
+      "steps": [],
+      "systems": [],
+      "pain_points": [],
+      "business_rules": [],
+      "exceptions": [],
+      "source_references": [],
+      "status": "not_provided"
+    },
+    "future_state": {
+      "description": null,
+      "steps": [],
+      "systems": [],
+      "pain_points": [],
+      "business_rules": [],
+      "exceptions": [],
+      "source_references": [],
+      "status": "not_provided"
+    },
+    "change_summary": null
+  },
+  "constraints_assumptions": {
+    "constraints": [
+      {
+        "constraint_id": "CON-001",
+        "description": "Go-live date is fixed for 15 January 2027.",
+        "category": "timeline",
+        "impact": "Delivery must be completed within the three-month window.",
+        "source_references": [
+          {
+            "source_type": "stakeholder_statement",
+            "discussion_id": "conv_0062e2fa626e438200Vepp1Zb2EdPpIYEpitM73DMCzl0tcQM1",
+            "stakeholder_id": "STK-001",
+            "document_reference": null,
+            "transcript_segment_id": null,
+            "timestamp_start": null,
+            "timestamp_end": null,
+            "source_note": "Explicit confirmation of go-live date."
+          }
+        ],
+        "status": "confirmed"
+      },
+      {
+        "constraint_id": "CON-002",
+        "description": "Requirements sign-off date is fixed for 14 January 2027.",
+        "category": "timeline",
+        "impact": "All requirements must be finalized by this date.",
+        "source_references": [
+          {
+            "source_type": "stakeholder_statement",
+            "discussion_id": "conv_0062e2fa626e438200Vepp1Zb2EdPpIYEpitM73DMCzl0tcQM1",
+            "stakeholder_id": "STK-001",
+            "document_reference": null,
+            "transcript_segment_id": null,
+            "timestamp_start": null,
+            "timestamp_end": null,
+            "source_note": "Explicit confirmation of requirements sign-off date."
+          }
+        ],
+        "status": "confirmed"
+      },
+      {
+        "constraint_id": "CON-003",
+        "description": "Build completion date is fixed for 10 January 2027.",
+        "category": "timeline",
+        "impact": "Solution must be ready for testing starting from this date.",
+        "source_references": [
+          {
+            "source_type": "stakeholder_statement",
+            "discussion_id": "conv_0062e2fa626e438200Vepp1Zb2EdPpIYEpitM73DMCzl0tcQM1",
+            "stakeholder_id": "STK-001",
+            "document_reference": null,
+            "transcript_segment_id": null,
+            "timestamp_start": null,
+            "timestamp_end": null,
+            "source_note": "Explicit confirmation of build completion date."
+          }
+        ],
+        "status": "confirmed"
+      }
+    ],
+    "assumptions": []
+  },
+  "success_metrics": [],
+  "traceability": {
+    "mappings": [],
+    "coverage_summary": {
+      "requirements_with_sources": 0,
+      "requirements_without_sources": 0,
+      "requirements_with_acceptance_criteria": 0,
+      "requirements_without_acceptance_criteria": 0
+    }
+  },
+  "gaps": [],
+  "user_stories": [],
+  "discussions": [
+    {
+      "discussion_id": "conv_0062e2fa626e438200Vepp1Zb2EdPpIYEpitM73DMCzl0tcQM1",
+      "project_id": null,
+      "participant_ids": [
+        "STK-001"
+      ],
+      "discussion_date": "2026-12-15T08:39:40+00:00",
+      "discussion_type": "individual_voice",
+      "consent": {
+        "consent_obtained": true,
+        "notice_version": null,
+        "consent_timestamp": null,
+        "recording_permitted": true,
+        "transcription_permitted": true
+      },
+      "summary": "Discussion with Project Manager Naman Pandey from Operations on timeline and milestones for the project.",
+      "transcript_reference": null,
+      "language": null,
+      "processing_status": "analysed"
+    }
+  ],
+  "decisions": [],
+  "dependencies": [],
+  "risks": [],
+  "open_questions": [],
+  "conflicts": [],
+  "validation": {
+    "completeness_status": "incomplete",
+    "missing_sections": [
+      "Executive Summary",
+      "Main Project Objective",
+      "Project Scope",
+      "Requirements",
+      "Current vs Future State",
+      "Success Metrics"
+    ],
+    "quality_checks": [
+      {
+        "check_name": "schema_validation_brd_v1_2_0",
+        "status": "passed",
+        "details": "Validated against brd-schema v1.2.0 on 2026-12-17 (jsonschema Draft 2020-12)."
+      }
+    ],
+    "last_reviewed_at": "2026-12-17T07:09:57.468122+00:00",
+    "review_notes": []
+  },
+  "approvals": [],
+  "document_generation": {
+    "requested": true,
+    "template_name": "iConnect_BRD_Template",
+    "template_version": null,
+    "generation_status": "ready",
+    "output_file_reference": null,
+    "generated_at": "2026-12-17T07:09:57.468122+00:00",
+    "generation_notes": []
+  }
+}

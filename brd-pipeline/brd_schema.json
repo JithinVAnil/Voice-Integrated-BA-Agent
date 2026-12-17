@@ -1,128 +1,1987 @@
 {
-  "$comment": "DRAFT BRD JSON contract — replace with Jithin's final schema when delivered. Structure follows the 8 confirmed BRD sections.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://i-connectresources.com/schemas/voice-integrated-ba-agent/brd-schema-v1.2.0.json",
+  "title": "Voice-Integrated-BA-Agent BRD Schema",
+  "description": "Canonical BRD data contract. Requirement-to-user-story relationships are many-to-many: one requirement may relate to multiple user stories, and one user story may relate to multiple requirements. The requirement, user story, and traceability link arrays should be kept consistent.",
   "type": "object",
-  "required": ["project_name", "sections", "requirements", "traceability"],
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "executive_summary",
+    "main_project_objective",
+    "project_scope",
+    "requirements",
+    "key_stakeholders",
+    "current_future_state",
+    "constraints_assumptions",
+    "success_metrics",
+    "traceability",
+    "gaps",
+    "user_stories",
+    "discussions",
+    "decisions",
+    "dependencies",
+    "risks",
+    "open_questions",
+    "conflicts",
+    "validation",
+    "approvals",
+    "document_generation"
+  ],
   "properties": {
-    "project_name": { "type": "string" },
-    "generated_at": { "type": "string", "format": "date-time" },
-    "participant": {
-      "type": "object",
-      "properties": {
-        "name": { "type": "string" },
-        "designation": { "type": "string" },
-        "roles": { "type": "array", "items": { "type": "string" } },
-        "roles_confirmed": { "type": "boolean" }
-      }
+    "schema_version": {
+      "type": "string",
+      "const": "1.2.0"
     },
-    "sections": {
-      "type": "object",
-      "description": "The 8 BRD sections",
-      "properties": {
-        "executive_summary": { "type": "string" },
-        "main_project_objective": {
-          "type": "string",
-          "description": "Measurable, specific goal"
-        },
-        "scope": {
-          "type": "object",
-          "properties": {
-            "in_scope": { "type": "array", "items": { "type": "string" } },
-            "out_of_scope": { "type": "array", "items": { "type": "string" } }
-          }
-        },
-        "requirements_overview": { "type": "string" },
-        "key_stakeholders": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "name": { "type": "string" },
-              "role": { "type": "string" },
-              "responsibility": { "type": "string" },
-              "decision_maker": { "type": "boolean" }
-            }
-          }
-        },
-        "current_vs_future_state": {
-          "type": "object",
-          "properties": {
-            "current_state": { "type": "string" },
-            "future_state": { "type": "string" }
-          }
-        },
-        "constraints_and_assumptions": {
-          "type": "object",
-          "properties": {
-            "constraints": { "type": "array", "items": { "type": "string" } },
-            "assumptions": { "type": "array", "items": { "type": "string" } }
-          }
-        },
-        "success_metrics": {
-          "type": "array",
-          "items": { "type": "string" },
-          "description": "ROI estimates / KPIs"
-        }
-      }
+    "project": {
+      "$ref": "#/$defs/project"
+    },
+    "executive_summary": {
+      "$ref": "#/$defs/informationBlock"
+    },
+    "main_project_objective": {
+      "$ref": "#/$defs/objective"
+    },
+    "project_scope": {
+      "$ref": "#/$defs/scope"
     },
     "requirements": {
       "type": "array",
       "items": {
-        "type": "object",
-        "required": ["req_code", "type", "title", "description", "status"],
-        "properties": {
-          "req_code": { "type": "string", "examples": ["FR-001", "NFR-001", "BR-001"] },
-          "type": {
-            "type": "string",
-            "enum": ["FUNCTIONAL", "NON_FUNCTIONAL", "BUSINESS_RULE", "CONSTRAINT"]
-          },
-          "title": { "type": "string" },
-          "description": { "type": "string" },
-          "priority": { "type": ["string", "null"] },
-          "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
-          "business_justification": { "type": ["string", "null"] },
-          "dependencies": { "type": "array", "items": { "type": "string" } },
-          "status": {
-            "type": "string",
-            "enum": ["UNCONFIRMED", "CONFIRMED", "APPROVED", "ASSUMPTION", "PENDING_CLARIFICATION", "CONFLICTING"]
-          },
-          "source_stakeholder": { "type": "string" }
+        "$ref": "#/$defs/requirement"
+      }
+    },
+    "key_stakeholders": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stakeholder"
+      }
+    },
+    "current_future_state": {
+      "$ref": "#/$defs/currentFutureState"
+    },
+    "constraints_assumptions": {
+      "$ref": "#/$defs/constraintsAssumptions"
+    },
+    "success_metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/successMetric"
+      }
+    },
+    "traceability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mappings",
+        "coverage_summary"
+      ],
+      "properties": {
+        "mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/traceabilityMapping"
+          }
+        },
+        "coverage_summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requirements_with_sources",
+            "requirements_without_sources",
+            "requirements_with_acceptance_criteria",
+            "requirements_without_acceptance_criteria"
+          ],
+          "properties": {
+            "requirements_with_sources": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "requirements_without_sources": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "requirements_with_acceptance_criteria": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "requirements_without_acceptance_criteria": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
         }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "description": "Explicitly identified missing, incomplete or unverified information that prevents reliable requirements or BRD completion.",
+      "items": {
+        "$ref": "#/$defs/gap"
       }
     },
     "user_stories": {
       "type": "array",
+      "description": "Stories derived from requirements. Do not create stories unsupported by stakeholder evidence. Each story must link to one or more requirement IDs. A requirement ID may appear in multiple user stories, so multiple stories can map to the same requirement.",
       "items": {
-        "type": "object",
-        "properties": {
-          "role": { "type": "string" },
-          "action": { "type": "string" },
-          "benefit": { "type": "string" },
-          "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
-          "priority": { "type": ["string", "null"] }
+        "$ref": "#/$defs/userStory"
+      }
+    },
+    "discussions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/discussion"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dependency"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/risk"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/openQuestion"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/conflict"
+      }
+    },
+    "validation": {
+      "$ref": "#/$defs/validation"
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/approval"
+      }
+    },
+    "document_generation": {
+      "$ref": "#/$defs/documentGeneration"
+    }
+  },
+  "$defs": {
+    "fieldStatus": {
+      "type": "string",
+      "enum": [
+        "provided",
+        "confirmed",
+        "pending_confirmation",
+        "not_provided",
+        "unclear",
+        "conflicting",
+        "not_applicable"
+      ]
+    },
+    "approvalStatus": {
+      "type": "string",
+      "enum": [
+        "not_submitted",
+        "pending",
+        "approved",
+        "rejected",
+        "changes_requested",
+        "not_applicable"
+      ]
+    },
+    "priority": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "Must Have",
+        "Should Have",
+        "Could Have",
+        "Won't Have",
+        "Critical",
+        "High",
+        "Medium",
+        "Low",
+        null
+      ]
+    },
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "discussion_id",
+        "stakeholder_id",
+        "document_reference",
+        "transcript_segment_id",
+        "timestamp_start",
+        "timestamp_end",
+        "source_note"
+      ],
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "stakeholder_statement",
+            "document",
+            "system_record",
+            "decision_record",
+            "ai_inference",
+            "other"
+          ]
+        },
+        "discussion_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stakeholder_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transcript_segment_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timestamp_start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "timestamp_end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "source_note": {
+          "type": [
+            "string",
+            "null"
+          ]
         }
       }
     },
-    "gaps_and_conflicts": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "type": { "type": "string", "enum": ["GAP", "CONFLICT", "AMBIGUITY", "OPEN_QUESTION"] },
-          "description": { "type": "string" },
-          "related_req_codes": { "type": "array", "items": { "type": "string" } }
+    "informationBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "content",
+        "status",
+        "source_references",
+        "notes"
+      ],
+      "properties": {
+        "content": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/fieldStatus"
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
-    "traceability": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "req_code": { "type": "string" },
-          "source_stakeholder": { "type": "string" },
-          "source_role": { "type": "string" },
-          "discussion_id": { "type": "string" },
-          "date": { "type": "string", "format": "date" }
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "project_name",
+        "organisation",
+        "business_unit",
+        "project_type",
+        "project_owner",
+        "project_status",
+        "start_date",
+        "target_completion_date",
+        "created_at",
+        "last_updated_at"
+      ],
+      "properties": {
+        "project_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "project_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "organisation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "business_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "project_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "project_owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "project_status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "initiated",
+            "in_progress",
+            "on_hold",
+            "completed",
+            "cancelled",
+            "not_provided"
+          ]
+        },
+        "start_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "target_completion_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "last_updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "objective": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "business_problem",
+        "desired_outcomes",
+        "baseline",
+        "target",
+        "measurement_period",
+        "target_date",
+        "status",
+        "source_references"
+      ],
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "business_problem": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "desired_outcomes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "baseline": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Current position, with unit and measurement period when supplied."
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Expected position, with unit and measurement period when supplied."
+        },
+        "measurement_period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "status": {
+          "$ref": "#/$defs/fieldStatus"
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        }
+      }
+    },
+    "scopeItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "description",
+        "reason",
+        "status",
+        "source_references"
+      ],
+      "properties": {
+        "item_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/fieldStatus"
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope_summary",
+        "in_scope",
+        "out_of_scope",
+        "status"
+      ],
+      "properties": {
+        "scope_summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "in_scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scopeItem"
+          }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scopeItem"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/fieldStatus"
+        }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirement_id",
+        "title",
+        "description",
+        "category",
+        "sub_category",
+        "business_justification",
+        "source_stakeholder_ids",
+        "source_references",
+        "priority",
+        "priority_rationale",
+        "sequence_or_phase",
+        "dependencies",
+        "acceptance_criteria",
+        "business_rules",
+        "status",
+        "approval_status",
+        "related_user_story_ids",
+        "notes"
+      ],
+      "properties": {
+        "requirement_id": {
+          "type": "string",
+          "pattern": "^REQ-[0-9]{3,}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "functional",
+            "non_functional",
+            "business",
+            "reporting",
+            "data",
+            "integration",
+            "security",
+            "compliance",
+            "usability",
+            "performance",
+            "availability",
+            "accessibility",
+            "other"
+          ]
+        },
+        "sub_category": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "business_justification": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_stakeholder_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        },
+        "priority": {
+          "$ref": "#/$defs/priority"
+        },
+        "priority_rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sequence_or_phase": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "business_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "pending_clarification",
+            "confirmed",
+            "approved",
+            "rejected",
+            "deferred"
+          ]
+        },
+        "approval_status": {
+          "$ref": "#/$defs/approvalStatus"
+        },
+        "related_user_story_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^US-[0-9]{3,}$"
+          },
+          "description": "User story IDs linked to this requirement. This array may contain multiple IDs; one requirement can be linked to multiple user stories. Keep it consistent with each user story related_requirement_ids array.",
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stakeholder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stakeholder_id",
+        "name",
+        "designation",
+        "department",
+        "roles",
+        "responsibilities",
+        "project_involvement",
+        "decision_making_responsibilities",
+        "approval_authority",
+        "approval_authority_basis",
+        "identity_reference",
+        "status"
+      ],
+      "properties": {
+        "stakeholder_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "designation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "department": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "project_sponsor_owner",
+              "end_user",
+              "subject_matter_expert",
+              "project_manager",
+              "other"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "responsibilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "project_involvement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decision_making_responsibilities": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_authority": {
+          "type": "string",
+          "enum": [
+            "confirmed_authority",
+            "no_authority",
+            "not_established",
+            "pending_confirmation"
+          ]
+        },
+        "approval_authority_basis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Evidence or explicit authorised confirmation. Never infer authority from job title."
+        },
+        "identity_reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Reference to the application's authenticated identity record; do not store credentials."
+        },
+        "status": {
+          "$ref": "#/$defs/fieldStatus"
+        }
+      }
+    },
+    "processState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "steps",
+        "systems",
+        "pain_points",
+        "business_rules",
+        "exceptions",
+        "source_references",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "systems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pain_points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "business_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/fieldStatus"
+        }
+      }
+    },
+    "currentFutureState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "current_state",
+        "future_state",
+        "change_summary"
+      ],
+      "properties": {
+        "current_state": {
+          "$ref": "#/$defs/processState"
+        },
+        "future_state": {
+          "$ref": "#/$defs/processState"
+        },
+        "change_summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "constraint_id",
+        "description",
+        "category",
+        "impact",
+        "source_references",
+        "status"
+      ],
+      "properties": {
+        "constraint_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "budget",
+            "timeline",
+            "technical",
+            "resource",
+            "legal",
+            "regulatory",
+            "security",
+            "operational",
+            "policy",
+            "other"
+          ]
+        },
+        "impact": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/fieldStatus"
+        }
+      }
+    },
+    "assumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assumption_id",
+        "description",
+        "owner_to_confirm",
+        "validation_due_date",
+        "source_references",
+        "status"
+      ],
+      "properties": {
+        "assumption_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "owner_to_confirm": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validation_due_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "pending_confirmation",
+            "confirmed",
+            "rejected"
+          ]
+        }
+      }
+    },
+    "constraintsAssumptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "constraints",
+        "assumptions"
+      ],
+      "properties": {
+        "constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraint"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assumption"
+          }
+        }
+      }
+    },
+    "successMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_id",
+        "name",
+        "description",
+        "measurement_method",
+        "unit",
+        "baseline_value",
+        "target_value",
+        "measurement_period",
+        "target_date",
+        "owner_stakeholder_id",
+        "source_references",
+        "status"
+      ],
+      "properties": {
+        "metric_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measurement_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "baseline_value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "target_value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "measurement_period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "owner_stakeholder_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/fieldStatus"
+        }
+      }
+    },
+    "traceabilityMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mapping_id",
+        "requirement_id",
+        "source_references",
+        "related_gap_ids",
+        "related_user_story_ids",
+        "related_decision_ids",
+        "verification_method",
+        "notes"
+      ],
+      "properties": {
+        "mapping_id": {
+          "type": "string"
+        },
+        "requirement_id": {
+          "type": "string",
+          "pattern": "^REQ-[0-9]{3,}$"
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        },
+        "related_gap_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related_user_story_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^US-[0-9]{3,}$"
+          },
+          "description": "All user story IDs related to this requirement; multiple story IDs are allowed.",
+          "uniqueItems": true
+        },
+        "related_decision_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "gap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gap_id",
+        "title",
+        "description",
+        "gap_type",
+        "severity",
+        "affected_section",
+        "related_requirement_ids",
+        "identified_from",
+        "assigned_to_stakeholder_id",
+        "recommended_question",
+        "status",
+        "resolution",
+        "source_references"
+      ],
+      "properties": {
+        "gap_id": {
+          "type": "string",
+          "pattern": "^GAP-[0-9]{3,}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "gap_type": {
+          "type": "string",
+          "enum": [
+            "missing_information",
+            "incomplete_requirement",
+            "missing_acceptance_criteria",
+            "unclear_business_rule",
+            "unconfirmed_metric",
+            "missing_scope_detail",
+            "missing_owner",
+            "missing_dependency",
+            "other"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "affected_section": {
+          "type": "string"
+        },
+        "related_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "identified_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assigned_to_stakeholder_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "recommended_question": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "awaiting_response",
+            "resolved",
+            "accepted",
+            "deferred"
+          ]
+        },
+        "resolution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        }
+      }
+    },
+    "userStory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "user_story_id",
+        "title",
+        "user_role",
+        "want",
+        "so_that",
+        "story_statement",
+        "related_requirement_ids",
+        "acceptance_criteria",
+        "priority",
+        "dependencies",
+        "source_references",
+        "status",
+        "approval_status",
+        "notes"
+      ],
+      "properties": {
+        "user_story_id": {
+          "type": "string",
+          "pattern": "^US-[0-9]{3,}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "user_role": {
+          "type": "string"
+        },
+        "want": {
+          "type": "string"
+        },
+        "so_that": {
+          "type": "string"
+        },
+        "story_statement": {
+          "type": "string",
+          "description": "As a [role], I want [capability], so that [benefit]."
+        },
+        "related_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^REQ-[0-9]{3,}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Requirement IDs addressed by this user story. One story may relate to multiple requirements, and the same requirement ID may be referenced by multiple user stories."
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "priority": {
+          "$ref": "#/$defs/priority"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "pending_clarification",
+            "confirmed",
+            "approved",
+            "rejected",
+            "deferred"
+          ]
+        },
+        "approval_status": {
+          "$ref": "#/$defs/approvalStatus"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "discussion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "discussion_id",
+        "project_id",
+        "participant_ids",
+        "discussion_date",
+        "discussion_type",
+        "consent",
+        "summary",
+        "transcript_reference",
+        "language",
+        "processing_status"
+      ],
+      "properties": {
+        "discussion_id": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "participant_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "discussion_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "discussion_type": {
+          "type": "string",
+          "enum": [
+            "individual_voice",
+            "group_workshop",
+            "uploaded_audio",
+            "other"
+          ]
+        },
+        "consent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "consent_obtained",
+            "notice_version",
+            "consent_timestamp",
+            "recording_permitted",
+            "transcription_permitted"
+          ],
+          "properties": {
+            "consent_obtained": {
+              "type": "boolean"
+            },
+            "notice_version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "consent_timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "recording_permitted": {
+              "type": "boolean"
+            },
+            "transcription_permitted": {
+              "type": "boolean"
+            }
+          }
+        },
+        "summary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "transcript_reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Secure reference to transcript storage; not necessarily transcript text."
+        },
+        "language": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "processing_status": {
+          "type": "string",
+          "enum": [
+            "captured",
+            "transcribed",
+            "analysed",
+            "review_required",
+            "failed"
+          ]
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_id",
+        "description",
+        "decision_date",
+        "made_by_stakeholder_id",
+        "authority_confirmed",
+        "status",
+        "source_references"
+      ],
+      "properties": {
+        "decision_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "decision_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "made_by_stakeholder_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authority_confirmed": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposed",
+            "confirmed",
+            "reversed",
+            "pending_confirmation"
+          ]
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dependency_id",
+        "description",
+        "dependency_type",
+        "related_requirement_ids",
+        "owner_stakeholder_id",
+        "status",
+        "source_references"
+      ],
+      "properties": {
+        "dependency_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "dependency_type": {
+          "type": "string",
+          "enum": [
+            "internal",
+            "external",
+            "technical",
+            "process",
+            "vendor",
+            "data",
+            "other"
+          ]
+        },
+        "related_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "owner_stakeholder_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "identified",
+            "confirmed",
+            "pending",
+            "resolved"
+          ]
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_id",
+        "description",
+        "likelihood",
+        "impact",
+        "mitigation",
+        "owner_stakeholder_id",
+        "status",
+        "source_references"
+      ],
+      "properties": {
+        "risk_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "likelihood": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            null
+          ]
+        },
+        "impact": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            null
+          ]
+        },
+        "mitigation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner_stakeholder_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "identified",
+            "under_review",
+            "mitigated",
+            "accepted",
+            "closed"
+          ]
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        }
+      }
+    },
+    "openQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id",
+        "question",
+        "reason",
+        "assigned_to_stakeholder_id",
+        "priority",
+        "status",
+        "related_requirement_ids",
+        "source_references"
+      ],
+      "properties": {
+        "question_id": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assigned_to_stakeholder_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "open",
+            "answered",
+            "deferred",
+            "closed"
+          ]
+        },
+        "related_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        }
+      }
+    },
+    "conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "conflict_id",
+        "description",
+        "positions",
+        "affected_requirement_ids",
+        "resolution_status",
+        "resolution"
+      ],
+      "properties": {
+        "conflict_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "positions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stakeholder_id",
+              "position",
+              "source_references"
+            ],
+            "properties": {
+              "stakeholder_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "position": {
+                "type": "string"
+              },
+              "source_references": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/sourceReference"
+                }
+              }
+            }
+          }
+        },
+        "affected_requirement_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resolution_status": {
+          "type": "string",
+          "enum": [
+            "unresolved",
+            "under_discussion",
+            "resolved"
+          ]
+        },
+        "resolution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "completeness_status",
+        "missing_sections",
+        "quality_checks",
+        "last_reviewed_at",
+        "review_notes"
+      ],
+      "properties": {
+        "completeness_status": {
+          "type": "string",
+          "enum": [
+            "incomplete",
+            "ready_for_stakeholder_review",
+            "ready_for_approval",
+            "approved_for_document_generation"
+          ]
+        },
+        "missing_sections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "quality_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "check_name",
+              "status",
+              "details"
+            ],
+            "properties": {
+              "check_name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "passed",
+                  "failed",
+                  "needs_review",
+                  "not_run"
+                ]
+              },
+              "details": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "last_reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "review_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approval_id",
+        "approver_stakeholder_id",
+        "approver_role",
+        "approval_scope",
+        "status",
+        "decision_date",
+        "comments",
+        "evidence_reference"
+      ],
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "approver_stakeholder_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approver_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_scope": {
+          "type": "string",
+          "enum": [
+            "requirements",
+            "scope",
+            "objectives",
+            "complete_brd",
+            "user_stories",
+            "other"
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/approvalStatus"
+        },
+        "decision_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "comments": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "documentGeneration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested",
+        "template_name",
+        "template_version",
+        "generation_status",
+        "output_file_reference",
+        "generated_at",
+        "generation_notes"
+      ],
+      "properties": {
+        "requested": {
+          "type": "boolean"
+        },
+        "template_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "template_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generation_status": {
+          "type": "string",
+          "enum": [
+            "not_requested",
+            "blocked_pending_information",
+            "blocked_pending_approval",
+            "ready",
+            "generated",
+            "failed"
+          ]
+        },
+        "output_file_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "generated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "generation_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     }

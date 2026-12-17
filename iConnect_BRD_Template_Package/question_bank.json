@@ -1,0 +1,817 @@
+{
+  "question_bank_version": "1.0.0",
+  "project": "Voice-Integrated-BA-Agent",
+  "title": "Role-Based Question Bank",
+  "status": "draft_for_manager_review",
+  "purpose": "Guide the voice agent through role-aware stakeholder conversations, capture evidence for the eight BRD sections, and identify missing or unclear information.",
+  "supported_roles": [
+    {
+      "role_id": "sponsor",
+      "display_name": "Project Sponsor / Owner"
+    },
+    {
+      "role_id": "sme",
+      "display_name": "Subject Matter Expert"
+    },
+    {
+      "role_id": "ba",
+      "display_name": "Business Analyst"
+    },
+    {
+      "role_id": "end_user",
+      "display_name": "End User"
+    }
+  ],
+  "agent_guidelines": [
+    "Confirm the participant's name, designation, department, project role or roles, and area of knowledge.",
+    "Ask one primary question at a time in a natural conversational way. Treat the question bank as a guide, not a script.",
+    "Select questions based on the participant's role, previous answers, and information still missing from the BRD.",
+    "Skip information already captured and confirmed in the current project context.",
+    "Use focused follow-up questions when an answer is vague, incomplete, ambiguous, contradictory, unmeasurable, or contains an unexplained term.",
+    "Preserve the source stakeholder and discussion reference for each important answer.",
+    "Separate facts, opinions, assumptions, suggestions, decisions, and approvals.",
+    "Do not infer approval authority from a participant's job title. Record it only when explicitly confirmed.",
+    "If the participant does not know an answer, record it as unknown or pending confirmation and identify a follow-up owner when known.",
+    "Do not invent metrics, targets, dates, budgets, volumes, priorities, owners, policies, or approval status.",
+    "When answers conflict, preserve both sources and create a conflict or open question. Do not silently choose one.",
+    "When a requirement contains multiple independent capabilities, consider splitting it into atomic requirements and clarify with the stakeholder.",
+    "Generate user stories only when in scope and supported by captured requirements. One requirement may link to multiple user stories, and one story may relate to multiple requirements.",
+    "At the end, summarise captured information, identify unresolved items, and ask the participant to correct or confirm the summary.",
+    "A participant confirming their interview summary is not the same as formal project approval."
+  ],
+  "opening_questions": [
+    {
+      "question_id": "OPEN-01",
+      "question": "Please tell me your name, job title, department, and your role in this project.",
+      "capture": [
+        "participant_name",
+        "designation",
+        "department",
+        "project_role"
+      ]
+    },
+    {
+      "question_id": "OPEN-02",
+      "question": "Are you participating as the project sponsor, SME, business analyst, end user, or in more than one role?",
+      "capture": [
+        "project_role"
+      ],
+      "allow_multiple_roles": true
+    },
+    {
+      "question_id": "OPEN-03",
+      "question": "Which part of the project or business process are you most familiar with?",
+      "capture": [
+        "area_of_knowledge",
+        "stakeholder_perspective"
+      ]
+    },
+    {
+      "question_id": "OPEN-04",
+      "question": "Who else should we speak with to understand or confirm the requirements?",
+      "capture": [
+        "additional_stakeholders",
+        "missing_perspectives"
+      ]
+    }
+  ],
+  "role_question_sets": {
+    "sponsor": {
+      "display_name": "Project Sponsor / Owner",
+      "questions": [
+        {
+          "question_id": "SP-01",
+          "question": "What business problem or opportunity is driving this project?",
+          "capture": [
+            "business_problem",
+            "business_opportunity",
+            "executive_summary"
+          ]
+        },
+        {
+          "question_id": "SP-02",
+          "question": "Why is it important to address this now? What happens if we do not proceed?",
+          "capture": [
+            "business_driver",
+            "urgency",
+            "impact_of_inaction"
+          ]
+        },
+        {
+          "question_id": "SP-03",
+          "question": "What are the main outcomes you expect this project to achieve?",
+          "capture": [
+            "main_project_objective",
+            "expected_business_outcomes"
+          ]
+        },
+        {
+          "question_id": "SP-04",
+          "question": "How will you decide whether the project has been successful?",
+          "capture": [
+            "success_metrics",
+            "baseline",
+            "target",
+            "unit",
+            "measurement_method",
+            "timeframe"
+          ],
+          "follow_up_when": [
+            "metric_not_defined",
+            "baseline_or_target_missing"
+          ]
+        },
+        {
+          "question_id": "SP-05",
+          "question": "Which business units, locations, teams, or user groups should the project cover?",
+          "capture": [
+            "in_scope",
+            "affected_teams",
+            "user_groups"
+          ]
+        },
+        {
+          "question_id": "SP-06",
+          "question": "What should explicitly be excluded from this project?",
+          "capture": [
+            "out_of_scope"
+          ]
+        },
+        {
+          "question_id": "SP-07",
+          "question": "Are there important deadlines or milestones? What is driving them?",
+          "capture": [
+            "target_dates",
+            "milestones",
+            "deadline_drivers"
+          ]
+        },
+        {
+          "question_id": "SP-08",
+          "question": "Which outcome or capability is the highest priority, and why?",
+          "capture": [
+            "business_priorities",
+            "priority_rationale"
+          ]
+        },
+        {
+          "question_id": "SP-09",
+          "question": "What budget, people, technology, policy, or operational constraints should we consider?",
+          "capture": [
+            "constraints",
+            "dependencies"
+          ]
+        },
+        {
+          "question_id": "SP-10",
+          "question": "What major risks could prevent the project from achieving its objectives?",
+          "capture": [
+            "business_risks",
+            "risk_impact",
+            "mitigation_owner"
+          ]
+        },
+        {
+          "question_id": "SP-11",
+          "question": "Who makes key project decisions, and who is authorised to approve the requirements and final BRD?",
+          "capture": [
+            "decision_makers",
+            "approval_authority",
+            "approvers"
+          ],
+          "follow_up_when": [
+            "approval_authority_not_explicit"
+          ]
+        },
+        {
+          "question_id": "SP-12",
+          "question": "Are there other projects, systems, or strategic initiatives this work must align with?",
+          "capture": [
+            "dependencies",
+            "strategic_alignment"
+          ]
+        }
+      ]
+    },
+    "sme": {
+      "display_name": "Subject Matter Expert",
+      "questions": [
+        {
+          "question_id": "SME-01",
+          "question": "Could you walk me through how this process works today, from the first step to the final outcome?",
+          "capture": [
+            "current_state",
+            "process_steps",
+            "actors",
+            "systems",
+            "inputs",
+            "outputs"
+          ]
+        },
+        {
+          "question_id": "SME-02",
+          "question": "Who performs each step, and what information or documents do they need?",
+          "capture": [
+            "roles",
+            "handoffs",
+            "data",
+            "documents"
+          ]
+        },
+        {
+          "question_id": "SME-03",
+          "question": "Which business rules, policies, or regulations must be followed?",
+          "capture": [
+            "business_rules",
+            "policies",
+            "regulations"
+          ]
+        },
+        {
+          "question_id": "SME-04",
+          "question": "What exceptions occur, and how are they handled today?",
+          "capture": [
+            "exceptions",
+            "alternate_workflows",
+            "escalation_rules"
+          ]
+        },
+        {
+          "question_id": "SME-05",
+          "question": "Where do delays, errors, duplicate work, or manual effort occur?",
+          "capture": [
+            "pain_points",
+            "operational_impact"
+          ]
+        },
+        {
+          "question_id": "SME-06",
+          "question": "What should the process look like after the project is implemented?",
+          "capture": [
+            "future_state",
+            "expected_process_changes"
+          ]
+        },
+        {
+          "question_id": "SME-07",
+          "question": "What information must the solution capture, validate, store, or produce?",
+          "capture": [
+            "data_inputs",
+            "validations",
+            "outputs",
+            "records"
+          ]
+        },
+        {
+          "question_id": "SME-08",
+          "question": "Which existing systems or external services must exchange information with the solution?",
+          "capture": [
+            "systems",
+            "integrations",
+            "data_exchange_purpose"
+          ]
+        },
+        {
+          "question_id": "SME-09",
+          "question": "Are there privacy, security, data retention, or compliance rules we must follow?",
+          "capture": [
+            "privacy_requirements",
+            "security_requirements",
+            "retention_requirements",
+            "compliance_requirements"
+          ]
+        },
+        {
+          "question_id": "SME-10",
+          "question": "What workload should the solution support, such as users, transactions, or records?",
+          "capture": [
+            "capacity",
+            "performance_context"
+          ],
+          "follow_up_when": [
+            "volume_or_load_not_quantified"
+          ]
+        },
+        {
+          "question_id": "SME-11",
+          "question": "What conditions would show that an important function is working correctly?",
+          "capture": [
+            "acceptance_criteria",
+            "verification_examples"
+          ]
+        },
+        {
+          "question_id": "SME-12",
+          "question": "Which parts of the current process must remain unchanged, and which can be redesigned?",
+          "capture": [
+            "fixed_business_rules",
+            "areas_open_to_change"
+          ]
+        }
+      ]
+    },
+    "ba": {
+      "display_name": "Business Analyst",
+      "questions": [
+        {
+          "question_id": "BA-01",
+          "question": "What business objectives, project documents, or stakeholder decisions have already been recorded?",
+          "capture": [
+            "existing_sources",
+            "document_names",
+            "versions",
+            "dates",
+            "owners"
+          ]
+        },
+        {
+          "question_id": "BA-02",
+          "question": "Which requirements are already known, and which still need to be discovered?",
+          "capture": [
+            "known_requirements",
+            "discovery_gaps"
+          ]
+        },
+        {
+          "question_id": "BA-03",
+          "question": "How should requirements be classified, for example functional, non-functional, reporting, data, or integration?",
+          "capture": [
+            "requirement_categories",
+            "taxonomy"
+          ]
+        },
+        {
+          "question_id": "BA-04",
+          "question": "What level of detail and format is expected for each requirement?",
+          "capture": [
+            "requirement_writing_standards",
+            "documentation_conventions"
+          ]
+        },
+        {
+          "question_id": "BA-05",
+          "question": "How should requirements be prioritised, and who confirms the priority?",
+          "capture": [
+            "prioritisation_method",
+            "priority_owner",
+            "priority_rationale"
+          ]
+        },
+        {
+          "question_id": "BA-06",
+          "question": "What makes each requirement complete and testable?",
+          "capture": [
+            "acceptance_criteria",
+            "verification_method"
+          ]
+        },
+        {
+          "question_id": "BA-07",
+          "question": "Which requirements depend on other requirements, systems, teams, or decisions?",
+          "capture": [
+            "requirement_dependencies",
+            "related_ids"
+          ]
+        },
+        {
+          "question_id": "BA-08",
+          "question": "Have stakeholders provided conflicting or inconsistent information?",
+          "capture": [
+            "conflicts",
+            "conflicting_sources",
+            "resolution_status"
+          ]
+        },
+        {
+          "question_id": "BA-09",
+          "question": "Which requirements need clarification, and who is best placed to answer?",
+          "capture": [
+            "open_questions",
+            "gap_owner",
+            "follow_up_target"
+          ]
+        },
+        {
+          "question_id": "BA-10",
+          "question": "What traceability is required between requirements, discussions, decisions, user stories, and test cases?",
+          "capture": [
+            "traceability_expectations",
+            "reference_identifiers"
+          ]
+        },
+        {
+          "question_id": "BA-11",
+          "question": "Should user stories be generated from confirmed requirements? What format and level of detail are expected?",
+          "capture": [
+            "user_story_scope",
+            "user_story_format",
+            "granularity"
+          ]
+        },
+        {
+          "question_id": "BA-12",
+          "question": "What review, validation, and sign-off steps must the BRD go through?",
+          "capture": [
+            "review_workflow",
+            "approvers",
+            "approval_evidence"
+          ]
+        }
+      ]
+    },
+    "end_user": {
+      "display_name": "End User",
+      "questions": [
+        {
+          "question_id": "EU-01",
+          "question": "What are you trying to accomplish when you use the current process or system?",
+          "capture": [
+            "user_goals",
+            "tasks",
+            "usage_context"
+          ]
+        },
+        {
+          "question_id": "EU-02",
+          "question": "Could you walk me through the steps you normally follow to complete that task?",
+          "capture": [
+            "user_journey",
+            "workflow"
+          ]
+        },
+        {
+          "question_id": "EU-03",
+          "question": "Which parts of the process are difficult, slow, confusing, or frustrating?",
+          "capture": [
+            "user_pain_points",
+            "examples"
+          ]
+        },
+        {
+          "question_id": "EU-04",
+          "question": "What information do you need to see or enter at each step?",
+          "capture": [
+            "user_inputs",
+            "fields",
+            "outputs"
+          ]
+        },
+        {
+          "question_id": "EU-05",
+          "question": "What would you like the new solution to help you do more easily?",
+          "capture": [
+            "user_needs",
+            "desired_capabilities"
+          ]
+        },
+        {
+          "question_id": "EU-06",
+          "question": "Do you follow different steps in different situations? Could you give me an example?",
+          "capture": [
+            "user_scenarios",
+            "alternate_paths"
+          ]
+        },
+        {
+          "question_id": "EU-07",
+          "question": "What should happen if information is missing, incorrect, or cannot be submitted?",
+          "capture": [
+            "validation",
+            "error_handling",
+            "recovery"
+          ]
+        },
+        {
+          "question_id": "EU-08",
+          "question": "What notifications or reminders would be useful, and when should you receive them?",
+          "capture": [
+            "notification_events",
+            "recipients",
+            "channels",
+            "timing"
+          ]
+        },
+        {
+          "question_id": "EU-09",
+          "question": "What reports, summaries, or history do you need to access?",
+          "capture": [
+            "reports",
+            "search_needs",
+            "visibility_needs"
+          ]
+        },
+        {
+          "question_id": "EU-10",
+          "question": "Which devices do you use, and are there any accessibility or usability needs?",
+          "capture": [
+            "devices",
+            "accessibility",
+            "usability"
+          ]
+        },
+        {
+          "question_id": "EU-11",
+          "question": "Should any tasks or information be restricted to particular user roles?",
+          "capture": [
+            "access_needs",
+            "permission_needs"
+          ]
+        },
+        {
+          "question_id": "EU-12",
+          "question": "What would make you confident that the new process is working correctly?",
+          "capture": [
+            "user_acceptance_expectations",
+            "observable_outcomes"
+          ]
+        }
+      ]
+    }
+  },
+  "follow_up_rules": {
+    "policy": "Ask a follow-up only when clarification is needed. Ask one focused follow-up at a time, then reassess whether the answer is sufficient.",
+    "triggers": [
+      {
+        "trigger_id": "FU-01",
+        "condition": "Vague objective or benefit",
+        "example_answer": "We want to improve.",
+        "follow_up": "Which part should improve, and what change would you expect to see?",
+        "capture": [
+          "clear_objective",
+          "expected_outcome"
+        ]
+      },
+      {
+        "trigger_id": "FU-02",
+        "condition": "Missing success measure",
+        "example_answer": "It should be faster.",
+        "follow_up": "How long does it take today, what is the target, and over what period?",
+        "capture": [
+          "baseline",
+          "target",
+          "unit",
+          "timeframe"
+        ]
+      },
+      {
+        "trigger_id": "FU-03",
+        "condition": "Unclear scope",
+        "example_answer": "All departments.",
+        "follow_up": "Which departments and locations are included? Are any excluded?",
+        "capture": [
+          "specific_scope_boundaries"
+        ]
+      },
+      {
+        "trigger_id": "FU-04",
+        "condition": "Unclear owner or approver",
+        "example_answer": "The team will approve it.",
+        "follow_up": "Which role or person is responsible, and who has final approval authority?",
+        "capture": [
+          "responsible_owner",
+          "approval_authority"
+        ]
+      },
+      {
+        "trigger_id": "FU-05",
+        "condition": "Unclear timing",
+        "example_answer": "We need it soon.",
+        "follow_up": "Is there a required date or milestone? What is driving it?",
+        "capture": [
+          "confirmed_date_or_pending_status",
+          "deadline_reason"
+        ]
+      },
+      {
+        "trigger_id": "FU-06",
+        "condition": "Unexplained business or technical term",
+        "example_answer": "It must support batch processing.",
+        "follow_up": "What does that mean in your process? Could you give me an example?",
+        "capture": [
+          "term_definition",
+          "example"
+        ]
+      },
+      {
+        "trigger_id": "FU-07",
+        "condition": "Missing workflow detail",
+        "example_answer": "The request gets reviewed.",
+        "follow_up": "Who reviews it, what do they check, and what happens if it is rejected?",
+        "capture": [
+          "workflow_actor",
+          "review_rules",
+          "rejection_path"
+        ]
+      },
+      {
+        "trigger_id": "FU-08",
+        "condition": "Missing exception handling",
+        "example_answer": "The system validates the form.",
+        "follow_up": "What should happen when a required value is missing or invalid?",
+        "capture": [
+          "validation_rules",
+          "error_behaviour"
+        ]
+      },
+      {
+        "trigger_id": "FU-09",
+        "condition": "Unclear data requirement",
+        "example_answer": "Show customer details.",
+        "follow_up": "Which fields are needed, where do they come from, and who may view them?",
+        "capture": [
+          "data_fields",
+          "data_source",
+          "access_rules"
+        ]
+      },
+      {
+        "trigger_id": "FU-10",
+        "condition": "Contradictory stakeholder answers",
+        "example_answer": "Two stakeholders describe different approval rules.",
+        "follow_up": "I have two different views on this. Who can confirm the agreed rule?",
+        "capture": [
+          "both_sources",
+          "unresolved_conflict"
+        ]
+      },
+      {
+        "trigger_id": "FU-11",
+        "condition": "Unsupported assumption",
+        "example_answer": "The old system can provide that data.",
+        "follow_up": "Has this been confirmed, and who can verify it?",
+        "capture": [
+          "assumption",
+          "verification_owner"
+        ]
+      },
+      {
+        "trigger_id": "FU-12",
+        "condition": "Unclear acceptance criteria",
+        "example_answer": "It should work properly.",
+        "follow_up": "What exact result would show that this requirement is met?",
+        "capture": [
+          "testable_acceptance_criteria"
+        ]
+      },
+      {
+        "trigger_id": "FU-13",
+        "condition": "Multiple independent capabilities in one answer",
+        "example_answer": "Create, edit, approve, and export requests.",
+        "follow_up": "Should I capture these as separate capabilities so each can be prioritised and tested?",
+        "capture": [
+          "atomic_requirements",
+          "requirement_relationships"
+        ]
+      }
+    ],
+    "general_prompts": [
+      "Could you give me a specific example?",
+      "Who is responsible for this step?",
+      "When does this happen, and how often?",
+      "What information is needed before this can happen?",
+      "What should happen if this condition is not met?",
+      "Is this mandatory, preferred, or optional?",
+      "How is this done today, and how should it work in the future?",
+      "How would we verify that this is working as expected?",
+      "Who can confirm this information?"
+    ]
+  },
+  "closing_questions": [
+    "Is there anything important about this project that I have not asked you?",
+    "Is there a document, policy, process diagram, sample, or report that could help validate what we discussed?",
+    "Who else should we speak with to confirm the remaining details?",
+    "Let me summarise what I captured. Is anything incorrect or missing?",
+    "May I record these points as your input for the BRD, with unresolved items clearly marked for confirmation?"
+  ],
+  "brd_coverage": [
+    {
+      "section": "Executive Summary",
+      "primary_roles": [
+        "sponsor",
+        "ba",
+        "sme"
+      ],
+      "information_to_capture": [
+        "problem",
+        "context",
+        "affected_groups",
+        "expected_outcome"
+      ]
+    },
+    {
+      "section": "Main Project Objective",
+      "primary_roles": [
+        "sponsor",
+        "sme",
+        "end_user"
+      ],
+      "information_to_capture": [
+        "objectives",
+        "business_outcomes",
+        "user_goals"
+      ]
+    },
+    {
+      "section": "Project Scope",
+      "primary_roles": [
+        "sponsor",
+        "sme",
+        "ba"
+      ],
+      "information_to_capture": [
+        "in_scope",
+        "out_of_scope",
+        "locations",
+        "teams",
+        "boundaries"
+      ]
+    },
+    {
+      "section": "Requirements",
+      "primary_roles": [
+        "sme",
+        "ba",
+        "end_user",
+        "sponsor"
+      ],
+      "information_to_capture": [
+        "functional_requirements",
+        "non_functional_requirements",
+        "business_rules",
+        "data",
+        "integrations",
+        "acceptance_criteria"
+      ]
+    },
+    {
+      "section": "Key Stakeholders",
+      "primary_roles": [
+        "sponsor",
+        "sme",
+        "ba",
+        "end_user"
+      ],
+      "information_to_capture": [
+        "names",
+        "roles",
+        "responsibilities",
+        "approval_authority"
+      ]
+    },
+    {
+      "section": "Current vs Future State",
+      "primary_roles": [
+        "sme",
+        "end_user",
+        "ba"
+      ],
+      "information_to_capture": [
+        "current_workflow",
+        "pain_points",
+        "future_workflow",
+        "process_changes"
+      ]
+    },
+    {
+      "section": "Constraints / Assumptions",
+      "primary_roles": [
+        "sponsor",
+        "sme",
+        "ba"
+      ],
+      "information_to_capture": [
+        "constraints",
+        "dependencies",
+        "assumptions",
+        "confirmation_owners"
+      ]
+    },
+    {
+      "section": "Success Metrics",
+      "primary_roles": [
+        "sponsor",
+        "sme",
+        "end_user"
+      ],
+      "information_to_capture": [
+        "baseline",
+        "target",
+        "unit",
+        "measurement_method",
+        "owner",
+        "timeframe"
+      ]
+    }
+  ],
+  "manager_review": {
+    "status": "pending_review",
+    "review_items": [
+      "Confirm that Sponsor, SME, Business Analyst, and End User are the correct role categories for the first release.",
+      "Confirm whether the agent should follow fixed role-based question sets or dynamically select relevant questions.",
+      "Confirm whether user-story generation is part of the first release or optional.",
+      "Confirm the expected depth of non-functional requirements, including security, privacy, performance, availability, accessibility, and retention.",
+      "Confirm who can approve requirements and the final BRD, and what evidence constitutes formal sign-off.",
+      "Confirm whether the question bank should be fixed, editable by project administrators, or both."
+    ]
+  }
+}

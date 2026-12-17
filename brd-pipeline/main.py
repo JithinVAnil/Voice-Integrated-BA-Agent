@@ -1,8 +1,9 @@
 """BRD pipeline entry point.
 
 Usage:
-    python main.py --transcript sample_transcript.json   # local file (works today)
-    python main.py --discussion <discussion-id>          # STUB until fetch is wired
+    python main.py --transcript output/live_transcript.json   # local file
+    python main.py --discussion <conversation-id>            # pull from Foundry
+    python fetch_conversation.py                             # list stored ids
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ def run(transcript_path: str | None, discussion_id: str | None) -> None:
     # 1. Get the conversation
     conv_id = discussion_id
     if discussion_id:
-        turns = fetch_conversation(discussion_id)  # STUB — raises until wired
+        turns = fetch_conversation(discussion_id)  # Foundry stored-conversation API
     elif transcript_path:
         turns = load_local_transcript(transcript_path)
         # Pick up the real conversation id if the transcript file carries one
@@ -42,10 +43,13 @@ def run(transcript_path: str | None, discussion_id: str | None) -> None:
 
     print(f"[1/3] Loaded transcript: {len(turns)} turns")
 
+    # Session date = first turn's timestamp (real traceability, not today)
+    session_date = (turns[0] or {}).get("created_at") if turns else None
+
     # 2. Structure into BRD JSON (gpt-4o-1)
     print(f"[2/3] Structuring with gpt-4o-1 ...")
-    brd = structure_transcript(transcript, discussion_id=conv_id)
-    project = brd.get("project_name") or "Untitled_Project"
+    brd = structure_transcript(transcript, discussion_id=conv_id, session_date=session_date)
+    project = (brd.get("project") or {}).get("project_name") or "Untitled_Project"
     json_path = save_brd(brd, project)
     print(f"       -> {json_path}")
 
@@ -60,6 +64,6 @@ def run(transcript_path: str | None, discussion_id: str | None) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Transcript -> BRD .docx pipeline")
     parser.add_argument("--transcript", help="Path to local transcript JSON")
-    parser.add_argument("--discussion", help="Foundry discussion id (STUB)")
+    parser.add_argument("--discussion", help="Foundry stored conversation id")
     args = parser.parse_args()
     run(args.transcript, args.discussion)

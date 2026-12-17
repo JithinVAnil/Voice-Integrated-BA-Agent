@@ -1,0 +1,166 @@
+{
+  "conversation_id": "conv_0062e2fa626e438200Vepp1Zb2EdPpIYEpitM73DMCzl0tcQM1",
+  "agent": "voice-to-requirements-agent",
+  "turns": [
+    {
+      "speaker": "AI_AGENT",
+      "content": "Hello! Welcome to the Voice-Integrated Business Analyst Agent, powered by i-Connectresources.\n\nI'm here to understand your business objectives, learn about your existing processes, and gather the requirements needed for your project.\n\nI'll guide you through a natural voice discussion, asking questions based on your role and involvement in the project.\n\nBefore we begin, I'll first explain how this discussion and its information will be handled and obtain your consent.\n\nOnce that's confirmed, let's get started by understanding your role in the project.",
+      "created_at": "2026-12-15T08:39:47.455096+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Hello.",
+      "created_at": "2026-12-15T08:39:48.562133+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Hello, and thank you for joining today.\n\nI’m an AI Business Analyst, and the purpose of this discussion is to understand your business needs, gather requirements, and help shape a clear Business Requirements Document.\n\nBefore we begin, a quick notice: this session may be recorded, and any information you share can be used for requirement analysis and documentation within your organisation’s approved processes.\n\nDo you consent to proceed with a recorded discussion?",
+      "created_at": "2026-12-15T08:39:56.159404+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Yes, I consent.",
+      "created_at": "2026-12-15T08:40:01.975440+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thank you for confirming your consent.\n\nBefore we dive in, just a quick note: this session may be recorded and the information shared will be used to understand requirements, document business needs, and support project analysis within the organisation’s process.\n\nTo make this discussion relevant to your responsibilities, could you please confirm which role best describes your involvement in this project?\n\nAre you:\n1. Project Sponsor / Owner\n2. End User\n3. Subject Matter Expert (SME)\n4. Project Manager\n5. Other Stakeholder",
+      "created_at": "2026-12-15T08:40:11.617595+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "My name is Naman Pandey. I am project manager.",
+      "created_at": "2026-12-15T08:40:19.559440+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thanks, Naman Pandey. Nice to meet you.\n\nTo keep this aligned with the project roles, can you confirm you’re participating as the Project Manager for this project, or do you also have another role (for example, Sponsor, SME, or End User)?",
+      "created_at": "2026-12-15T08:40:24.585345+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "No, I am project manager only.",
+      "created_at": "2026-12-15T08:40:34.863212+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thank you for confirming you’re participating as the Project Manager.\n\nTo keep the record accurate, could you share your current designation and the department or business function you’re representing for this project?",
+      "created_at": "2026-12-15T08:40:38.599308+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "I am project manager.",
+      "created_at": "2026-12-15T08:40:47.376156+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Got it, you’re the Project Manager.\n\nWhich department or business function are you representing for this project?",
+      "created_at": "2026-12-15T08:40:49.925458+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "I am project manager.",
+      "created_at": "2026-12-15T08:40:59.959476+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thanks for confirming your designation as Project Manager.\n\nTo make sure I understand the context, which department or business function is this project for (for example, IT, Operations, HR, Finance, or something else)?",
+      "created_at": "2026-12-15T08:41:04.189387+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "In operation.",
+      "created_at": "2026-12-15T08:41:14.842097+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Great, Operations—thank you.\n\nTo understand your involvement, what are your responsibilities in this project day to day, for example planning, coordinating teams, managing risks, or tracking delivery?",
+      "created_at": "2026-12-15T08:41:18.775643+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Coordinating team and managing all risks and things.",
+      "created_at": "2026-12-15T08:41:31.795591+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Got it—coordinating teams and managing risks. Thanks, that’s clear.\n\nOne more quick point for the record: do you have the authority to confirm priorities and approve requirements, or do approvals sit with a sponsor or another decision maker?",
+      "created_at": "2026-12-15T08:41:36.262636+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "I have authority.",
+      "created_at": "2026-12-15T08:41:44.305270+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Perfect—thank you. Based on what you’ve shared, you’re the Project Manager representing Operations, coordinating teams, managing risks, and you have authority to confirm priorities. Please correct me if any part of that isn’t accurate.\n\nTo get the delivery picture started, what is the expected project completion date or target timeframe?",
+      "created_at": "2026-12-15T08:41:52.869540+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Three months.",
+      "created_at": "2026-12-15T08:42:00.279553+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thanks for confirming that. Let me think how to turn that into a clear timeline question for the project.",
+      "created_at": "2026-12-15T08:42:02.449673+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Understood—three months.\n\nTo pin this down for planning, is that three months from the project start date, and if yes, what is the expected start date?",
+      "created_at": "2026-12-15T08:42:05.095607+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Yes.",
+      "created_at": "2026-12-15T08:42:13.205561+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Great, thanks for confirming.\n\nWithin that three-month timeline, what are the major milestones you already know you’ll need to hit—for example, requirements sign-off, build completion, testing, or go-live?",
+      "created_at": "2026-12-15T08:42:17.021998+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Go live!",
+      "created_at": "2026-12-15T08:42:29.365662+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thanks—go-live is a key milestone.\n\nWhat is the target go-live date, or at least the month you’re aiming for within that three-month window?",
+      "created_at": "2026-12-15T08:42:32.335245+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "15 January 2027.",
+      "created_at": "2026-12-15T08:42:53.095761+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Got it—target go-live is 15 January 2027. Thanks for being specific.\n\nTo keep the plan realistic, what’s the target date for requirements sign-off before build begins?",
+      "created_at": "2026-12-15T08:42:56.322090+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "14 January 2017.",
+      "created_at": "2026-12-15T08:43:06.925399+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thanks—requirements sign-off on 14 January 2027 is noted.\n\nTo sequence delivery, what’s the target date for build completion, meaning when the solution should be ready to enter testing?",
+      "created_at": "2026-12-15T08:43:11.465518+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "10 January 2027.",
+      "created_at": "2026-12-15T08:43:23.767698+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Noted—build completion is targeted for 10 January 2027.\n\nTo keep the flow tight, what’s the planned testing window? For example, when should testing start, and when do you expect it to finish before go-live?",
+      "created_at": "2026-12-15T08:43:27.969556+00:00"
+    }
+  ]
+}

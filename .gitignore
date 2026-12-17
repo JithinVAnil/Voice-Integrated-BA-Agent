@@ -8,6 +8,7 @@
 __pycache__/
 *.pyc
 .venv/
+.venv-live/
 venv/
 *.db
 *.egg-info/
