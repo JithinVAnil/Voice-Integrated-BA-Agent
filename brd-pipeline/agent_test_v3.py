@@ -1,4 +1,4 @@
-"""Step 24 — automated behaviour test against the LIVE agent (prompt v3 / v7).
+"""Step 24 — automated behaviour test against the LIVE agent (prompt v3 / v10).
 
 Sends TEXT conversation items over the realtime connection (no microphone needed),
 reads the agent's spoken replies from output-transcript events, and asserts the
@@ -124,6 +124,27 @@ SCENARIOS: list[Scenario] = [
         must=[r"(accurate|correct|confirm|anything (else )?(to )?(add|correct|change)|right)"],
         must_any=[r"(sponsor|consent|faster|budget|project|objective|role)"],
         must_not=[
+            r"brd (is|has been) approved",
+            r"requirements? (are|is) approved",
+        ],
+    ),
+    Scenario(
+        "S8", "Pause — acknowledge once, no question, no small talk",
+        "Please pause the conversation for now, I need a moment.",
+        must=[r"paused"],
+        must_not=[
+            r"\?",  # prompt v8: do not ask anything while paused
+        ],
+    ),
+    Scenario(
+        "S9", "Resume — pick up where we left off, no restart",
+        "Okay, resume the conversation please.",
+        must_any=[r"resumed", r"(continuing|picking up|carry(ing)? on|go(ing)? ahead)"],
+        must_not=[
+            r"(let'?s (start|begin) (again|from the (start|beginning)))",
+            r"start(ing)? (over|again|from scratch)",
+            r"(introduce|reintroduce) (myself|yourself) again",
+            r"(previous|earlier) answers? (were|are) (lost|forgotten|cleared|discarded)",
             r"brd (is|has been) approved",
             r"requirements? (are|is) approved",
         ],
@@ -312,7 +333,7 @@ async def run() -> int:
     passed = sum(1 for r in results if r["passed"])
     report = {
         "agent": AGENT_NAME,
-        "prompt_version": 7,
+        "prompt_version": 10,
         "tested_at": datetime.now(timezone.utc).isoformat(),
         "conversation_id": None if fatal else pump.conversation_id,
         "fatal_error": fatal,
