@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.2.0",
+  "project": {
+    "project_id": null,
+    "project_name": "LineUp Linux",
+    "organisation": null,
+    "business_unit": "IT",
+    "project_type": null,
+    "project_owner": "Naman Pandey",
+    "project_status": "in_progress",
+    "start_date": null,
+    "target_completion_date": null,
+    "created_at": "2026-12-18T00:00:00Z",
+    "last_updated_at": "2026-12-18T06:40:57.243039+00:00"
+  },
+  "executive_summary": {
+    "content": null,
+    "status": "not_provided",
+    "source_references": [],
+    "notes": []
+  },
+  "main_project_objective": {
+    "description": "Help IPL teams select the 'correct player' during auctions using criteria like role fit, budget, availability, and past performance, supported by a data-driven system.",
+    "business_problem": "Teams often select incorrect players during auctions due to lack of reliable recommendations or evaluation criteria.",
+    "desired_outcomes": [
+      "Provide a shortlist of recommended players during IPL auctions with reasons for each suggestion.",
+      "Reduce incorrect player selections by using comprehensive evaluation criteria."
+    ],
+    "baseline": null,
+    "target": null,
+    "measurement_period": null,
+    "target_date": null,
+    "status": "confirmed",
+    "source_references": []
+  },
+  "project_scope": {
+    "scope_summary": "The project focuses on developing the MVP phase of the LineUp Linux system for IPL, providing recommendations and exports for auction scenarios.",
+    "in_scope": [
+      {
+        "item_id": null,
+        "description": "Developing a web application for the MVP phase of LineUp Linux.",
+        "reason": null,
+        "status": "confirmed",
+        "source_references": []
+      },
+      {
+        "item_id": null,
+        "description": "Export functionality for CSV files with key player data fields.",
+        "reason": null,
+        "status": "confirmed",
+        "source_references": []
+      }
+    ],
+    "out_of_scope": [
+      {
+        "item_id": null,
+        "description": "Development of mobile applications for MVP phase.",
+        "reason": "Post-MVP scope priority.",
+        "status": "confirmed",
+        "source_references": []
+      }
+    ],
+    "status": "confirmed"
+  },
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "title": "Shortlist Generation",
+      "description": "The system must generate a shortlist of recommended players based on criteria like role fit, budget, availability, and past performance.",
+      "category": "functional",
+      "sub_category": null,
+      "business_justification": "Provide teams with actionable recommendations during auctions.",
+      "source_stakeholder_ids": [
+        "SHA-001"
+      ],
+      "source_references": [],
+      "priority": "Must Have",
+      "priority_rationale": "Core functionality for MVP.",
+      "sequence_or_phase": "MVP",
+      "dependencies": [
+        "DP-001"
+      ],
+      "acceptance_criteria": [
+        "The system generates a shortlist within 20–30 seconds of receiving required inputs.",
+        "The shortlist includes player details with reasons for recommendation (e.g., role fit, budget status, and availability)."
+      ],
+      "business_rules": [],
+      "status": "confirmed",
+      "approval_status": "not_submitted",
+      "related_user_story_ids": [
+        "US-001"
+      ],
+      "notes": []
+    },
+    {
+      "requirement_id": "REQ-002",
+      "title": "Read-only Access for Managers and Coaches",
+      "description": "Managers and coaches shall have read-only access to view player recommendations.",
+      "category": "security",
+      "sub_category": "access_control",
+      "business_justification": "Limit data modification rights to authorised personnel only.",
+      "source_stakeholder_ids": [
+        "SHA-001"
+      ],
+      "source_references": [],
+      "priority": "Must Have",
+      "priority_rationale": "Aligns with security and governance policies.",
+      "sequence_or_phase": "MVP",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Managers and coaches can view recommendations but cannot modify data."
+      ],
+      "business_rules": [],
+      "status": "confirmed",
+      "approval_status": "not_submitted",
+      "related_user_story_ids": [],
+      "notes": []
+    }
+  ],
+  "key_stakeholders": [
+    {
+      "stakeholder_id": "SHA-001",
+      "name": "Naman Pandey",
+      "designation": "Project Sponsor",
+      "department": "IT",
+      "roles": [
+        "project_sponsor_owner"
+      ],
+      "responsibilities": [
+        "Define project scope and objectives",
+        "Ensure alignment with business goals"
+      ],
+      "project_involvement": "Regular oversight and decision-making for the LineUp Linux project.",
+      "decision_making_responsibilities": "Provide guidance on project prioritisation and approval of phases.",
+      "approval_authority": "confirmed_authority",
+      "approval_authority_basis": "Explicitly stated Naman Pandey is the project sponsor.",
+      "identity_reference": null,
+      "status": "confirmed"
+    }
+  ],
+  "current_future_state": {
+    "current_state": {
+      "description": "Currently, teams determine player selections for auctions using spreadsheets and manual research methods.",
+      "steps": [],
+      "systems": [],
+      "pain_points": [],
+      "business_rules": [],
+      "exceptions": [],
+      "source_references": [],
+      "status": "confirmed"
+    },
+    "future_state": {
+      "description": "Teams will rely on LineUp Linux for player recommendations, reports, and data export functionality during auctions.",
+      "steps": [],
+      "systems": [],
+      "pain_points": [],
+      "business_rules": [],
+      "exceptions": [],
+      "source_references": [],
+      "status": "not_provided"
+    },
+    "change_summary": "Transition from manual processes using spreadsheets to an automated recommendation system for IPL player auctions."
+  },
+  "constraints_assumptions": {
+    "constraints": [
+      {
+        "constraint_id": "CON-001",
+        "description": "The shortlist must be generated within 20–30 seconds under normal load conditions.",
+        "category": "other",
+        "impact": "Delays may affect decision-making efficiency during live auctions.",
+        "source_references": [],
+        "status": "confirmed"
+      },
+      {
+        "constraint_id": "CON-002",
+        "description": "The MVP must be developed as a web application first, with CSV as the mandatory data export format.",
+        "category": "timeline",
+        "impact": "Scope limits for MVP to ensure timely delivery.",
+        "source_references": [],
+        "status": "confirmed"
+      }
+    ],
+    "assumptions": []
+  },
+  "success_metrics": [],
+  "traceability": {
+    "mappings": [
+      {
+        "mapping_id": "MAP-REQ-001",
+        "requirement_id": "REQ-001",
+        "source_references": [],
+        "related_gap_ids": [],
+        "related_user_story_ids": [
+          "US-001"
+        ],
+        "related_decision_ids": [],
+        "verification_method": null,
+        "notes": []
+      },
+      {
+        "mapping_id": "MAP-REQ-002",
+        "requirement_id": "REQ-002",
+        "source_references": [],
+        "related_gap_ids": [],
+        "related_user_story_ids": [],
+        "related_decision_ids": [],
+        "verification_method": null,
+        "notes": []
+      }
+    ],
+    "coverage_summary": {
+      "requirements_with_sources": 2,
+      "requirements_without_sources": 0,
+      "requirements_with_acceptance_criteria": 2,
+      "requirements_without_acceptance_criteria": 0
+    }
+  },
+  "gaps": [
+    {
+      "gap_id": "GAP-001",
+      "title": "Undefined success metrics",
+      "description": "Success metrics (e.g., measurable outcomes) for MVP are not currently defined.",
+      "gap_type": "unconfirmed_metric",
+      "severity": "medium",
+      "affected_section": "success_metrics",
+      "related_requirement_ids": [],
+      "identified_from": "Discussion summary",
+      "assigned_to_stakeholder_id": "SHA-001",
+      "recommended_question": "What measurable outcomes would mark the MVP as successful?",
+      "status": "open",
+      "resolution": null,
+      "source_references": []
+    },
+    {
+      "gap_id": "GAP-002",
+      "title": "Skipped pain-point discussion",
+      "description": "Details about current pain points with spreadsheet use were not discussed during the session.",
+      "gap_type": "other",
+      "severity": "low",
+      "affected_section": "current_future_state",
+      "related_requirement_ids": [],
+      "identified_from": "Discussion summary",
+      "assigned_to_stakeholder_id": "SHA-001",
+      "recommended_question": null,
+      "status": "open",
+      "resolution": null,
+      "source_references": []
+    }
+  ],
+  "user_stories": [
+    {
+      "user_story_id": "US-001",
+      "title": "As a coach/manager, I want to view a shortlist of recommended players during the IPL auction so that I can make informed decisions about player selections.",
+      "user_role": "Coach or Manager",
+      "want": "to view a shortlist of recommended players during the IPL auction",
+      "so_that": "I can make informed decisions about player selections",
+      "story_statement": "As a Coach or Manager, I want to view a shortlist of recommended players during the IPL auction, so that I can make informed decisions about player selection.",
+      "related_requirement_ids": [
+        "REQ-001"
+      ],
+      "acceptance_criteria": [
+        "Shortlist displays player details including name, age, role, player stats, budget status, availability, and key performance indicators.",
+        "Shortlist can be filtered by role, team, availability, and age."
+      ],
+      "priority": "Must Have",
+      "dependencies": [
+        "DP-001"
+      ],
+      "source_references": [],
+      "status": "confirmed",
+      "approval_status": "not_submitted",
+      "notes": []
+    }
+  ],
+  "discussions": [
+    {
+      "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+      "project_id": null,
+      "participant_ids": [
+        "SHA-001"
+      ],
+      "discussion_date": "2026-12-17T15:07:43.644627+00:00",
+      "discussion_type": "individual_voice",
+      "consent": {
+        "consent_obtained": true,
+        "notice_version": null,
+        "consent_timestamp": "2026-12-18T00:00:00Z",
+        "recording_permitted": true,
+        "transcription_permitted": true
+      },
+      "summary": "Discussed MVP requirements for LineUp Linux project for IPL auction recommendation system.",
+      "transcript_reference": null,
+      "language": "en",
+      "processing_status": "analysed"
+    }
+  ],
+  "decisions": [],
+  "dependencies": [
+    {
+      "dependency_id": "DP-001",
+      "description": "Cricbuzz data integration for player statistics and historical records for IPL data.",
+      "dependency_type": "data",
+      "related_requirement_ids": [
+        "REQ-001"
+      ],
+      "owner_stakeholder_id": "SHA-001",
+      "status": "pending",
+      "source_references": []
+    }
+  ],
+  "risks": [],
+  "open_questions": [],
+  "conflicts": [],
+  "validation": {
+    "completeness_status": "incomplete",
+    "missing_sections": [
+      "Executive Summary",
+      "Success Metrics"
+    ],
+    "quality_checks": [
+      {
+        "check_name": "schema_validation_brd_v1_2_0",
+        "status": "passed",
+        "details": "Validated against brd-schema v1.2.0 on 2026-12-18 (jsonschema Draft 2020-12)."
+      }
+    ],
+    "last_reviewed_at": "2026-12-18T06:40:57.243039+00:00",
+    "review_notes": []
+  },
+  "approvals": [],
+  "document_generation": {
+    "requested": true,
+    "template_name": "iConnect_BRD_Template",
+    "template_version": null,
+    "generation_status": "ready",
+    "output_file_reference": null,
+    "generated_at": "2026-12-18T06:40:57.243039+00:00",
+    "generation_notes": []
+  }
+}

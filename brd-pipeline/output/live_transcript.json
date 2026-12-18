@@ -1,166 +1,396 @@
 {
-  "conversation_id": "conv_0062e2fa626e438200Vepp1Zb2EdPpIYEpitM73DMCzl0tcQM1",
+  "conversation_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
   "agent": "voice-to-requirements-agent",
   "turns": [
     {
       "speaker": "AI_AGENT",
       "content": "Hello! Welcome to the Voice-Integrated Business Analyst Agent, powered by i-Connectresources.\n\nI'm here to understand your business objectives, learn about your existing processes, and gather the requirements needed for your project.\n\nI'll guide you through a natural voice discussion, asking questions based on your role and involvement in the project.\n\nBefore we begin, I'll first explain how this discussion and its information will be handled and obtain your consent.\n\nOnce that's confirmed, let's get started by understanding your role in the project.",
-      "created_at": "2026-12-15T08:39:47.455096+00:00"
-    },
-    {
-      "speaker": "STAKEHOLDER",
-      "content": "Hello.",
-      "created_at": "2026-12-15T08:39:48.562133+00:00"
-    },
-    {
-      "speaker": "AI_AGENT",
-      "content": "Hello, and thank you for joining today.\n\nI’m an AI Business Analyst, and the purpose of this discussion is to understand your business needs, gather requirements, and help shape a clear Business Requirements Document.\n\nBefore we begin, a quick notice: this session may be recorded, and any information you share can be used for requirement analysis and documentation within your organisation’s approved processes.\n\nDo you consent to proceed with a recorded discussion?",
-      "created_at": "2026-12-15T08:39:56.159404+00:00"
+      "created_at": "2026-12-17T15:07:43.644627+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
       "content": "Yes, I consent.",
-      "created_at": "2026-12-15T08:40:01.975440+00:00"
+      "created_at": "2026-12-17T15:08:17.297749+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Thank you for confirming your consent.\n\nBefore we dive in, just a quick note: this session may be recorded and the information shared will be used to understand requirements, document business needs, and support project analysis within the organisation’s process.\n\nTo make this discussion relevant to your responsibilities, could you please confirm which role best describes your involvement in this project?\n\nAre you:\n1. Project Sponsor / Owner\n2. End User\n3. Subject Matter Expert (SME)\n4. Project Manager\n5. Other Stakeholder",
-      "created_at": "2026-12-15T08:40:11.617595+00:00"
+      "content": "Thanks for confirming.\n\nTo get us started, could you please share your name, your designation and department, and which role or roles you’re representing in this project (for example sponsor, SME, BA, or end user)? If there’s a specific area you know best, like a particular process or system, please mention that too.",
+      "created_at": "2026-12-17T15:08:23.846944+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "My name is Naman Pandey. I am project manager.",
-      "created_at": "2026-12-15T08:40:19.559440+00:00"
+      "content": "My name is Naman Pandey and I am a project sponsor.",
+      "created_at": "2026-12-17T15:09:23.547506+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Thanks, Naman Pandey. Nice to meet you.\n\nTo keep this aligned with the project roles, can you confirm you’re participating as the Project Manager for this project, or do you also have another role (for example, Sponsor, SME, or End User)?",
-      "created_at": "2026-12-15T08:40:24.585345+00:00"
+      "content": "Thanks, Naman — noted that you’re the project sponsor.\n\nTo help with traceability, could you share your designation and department, and the name or identifier of the project you’re sponsoring? If you don’t have a formal project name yet, a working title is fine.",
+      "created_at": "2026-12-17T15:09:28.994359+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "No, I am project manager only.",
-      "created_at": "2026-12-15T08:40:34.863212+00:00"
+      "content": "The title of the project is Lineup Linux.",
+      "created_at": "2026-12-17T15:09:48.965727+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Thank you for confirming you’re participating as the Project Manager.\n\nTo keep the record accurate, could you share your current designation and the department or business function you’re representing for this project?",
-      "created_at": "2026-12-15T08:40:38.599308+00:00"
+      "content": "Got it — the project title is “LineUp Linux.” Thanks.\n\nFor traceability, could you please share your designation and department? After that, we’ll dive into the business problem this project is meant to solve.",
+      "created_at": "2026-12-17T15:09:53.684584+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "I am project manager.",
-      "created_at": "2026-12-15T08:40:47.376156+00:00"
+      "content": "my designation is I am a project sponsor and department is IT.",
+      "created_at": "2026-12-17T15:10:20.114800+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Got it, you’re the Project Manager.\n\nWhich department or business function are you representing for this project?",
-      "created_at": "2026-12-15T08:40:49.925458+00:00"
+      "content": "Perfect, thanks—so you’re the project sponsor from the IT department.\n\nLet’s focus on the business need: what problem is LineUp Linux trying to solve today, and who is most affected if nothing changes?",
+      "created_at": "2026-12-17T15:10:24.401860+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "I am project manager.",
-      "created_at": "2026-12-15T08:40:59.959476+00:00"
+      "content": "Lineup link is a online auction for cricket like IPL, PSL, BBL. So whenever we are trying to solve a gap between, like if a team want to buy some experience player, then sometimes they don't buy correct players. So for solving this problem, We are venting lineup Linux.",
+      "created_at": "2026-12-17T15:11:37.282633+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Thanks for confirming your designation as Project Manager.\n\nTo make sure I understand the context, which department or business function is this project for (for example, IT, Operations, HR, Finance, or something else)?",
-      "created_at": "2026-12-15T08:41:04.189387+00:00"
+      "content": "Thanks, that’s a helpful picture. So LineUp Linux is meant to help teams make better player-buying decisions during auctions, reducing the chance of picking the wrong fit.\n\nTo make this concrete and testable, what does “correct player” mean in your context—skills and stats, role fit, budget, availability, past performance, team strategy, or something else? If you can, describe the top criteria you want the system to use when recommending or evaluating a player.",
+      "created_at": "2026-12-17T15:11:46.634118+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "In operation.",
-      "created_at": "2026-12-15T08:41:14.842097+00:00"
-    },
-    {
-      "speaker": "AI_AGENT",
-      "content": "Great, Operations—thank you.\n\nTo understand your involvement, what are your responsibilities in this project day to day, for example planning, coordinating teams, managing risks, or tracking delivery?",
-      "created_at": "2026-12-15T08:41:18.775643+00:00"
+      "content": "Correct player means like if a player fit that role, if player come from under budget, if player is available for all the matches.",
+      "created_at": "2026-12-17T15:12:25.077964+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "Coordinating team and managing all risks and things.",
-      "created_at": "2026-12-15T08:41:31.795591+00:00"
+      "content": "Player pass for performance is better.",
+      "created_at": "2026-12-17T15:12:27.735876+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Got it—coordinating teams and managing risks. Thanks, that’s clear.\n\nOne more quick point for the record: do you have the authority to confirm priorities and approve requirements, or do approvals sit with a sponsor or another decision maker?",
-      "created_at": "2026-12-15T08:41:36.262636+00:00"
+      "content": "Great, thank you. So “correct player” includes role fit, staying within budget, being available for all matches, and strong past performance. That’s a solid set of criteria.\n\nNext, I’d like to pin down how teams will use this. Who will interact with LineUp Linux during an auction (for example team analysts, managers, coaches), and what should the system output—ranked recommendations, a shortlist with reasons, or alerts when a player doesn’t meet criteria?",
+      "created_at": "2026-12-17T15:12:37.035312+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "I have authority.",
-      "created_at": "2026-12-15T08:41:44.305270+00:00"
-    },
-    {
-      "speaker": "AI_AGENT",
-      "content": "Perfect—thank you. Based on what you’ve shared, you’re the Project Manager representing Operations, coordinating teams, managing risks, and you have authority to confirm priorities. Please correct me if any part of that isn’t accurate.\n\nTo get the delivery picture started, what is the expected project completion date or target timeframe?",
-      "created_at": "2026-12-15T08:41:52.869540+00:00"
+      "content": "Coches.",
+      "created_at": "2026-12-17T15:13:12.225021+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "Three months.",
-      "created_at": "2026-12-15T08:42:00.279553+00:00"
+      "content": "The boat, the boat, the boat are interacted with this lineup Linux.",
+      "created_at": "2026-12-17T15:13:19.598121+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Thanks for confirming that. Let me think how to turn that into a clear timeline question for the project.",
-      "created_at": "2026-12-15T08:42:02.449673+00:00"
-    },
-    {
-      "speaker": "AI_AGENT",
-      "content": "Understood—three months.\n\nTo pin this down for planning, is that three months from the project start date, and if yes, what is the expected start date?",
-      "created_at": "2026-12-15T08:42:05.095607+00:00"
+      "content": "Perfect, noted: both managers and coaches will use LineUp Linux.\n\nNow, what should the system give them during the auction? For example, do you want a ranked list of recommended players, a shortlist with reasons (like “fits role, within budget”), or alerts when a player fails a criterion?",
+      "created_at": "2026-12-17T15:13:26.159054+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "Yes.",
-      "created_at": "2026-12-15T08:42:13.205561+00:00"
+      "content": "A shortlist with region like fit role, within budget, availability, everything.",
+      "created_at": "2026-12-17T15:13:49.117989+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Great, thanks for confirming.\n\nWithin that three-month timeline, what are the major milestones you already know you’ll need to hit—for example, requirements sign-off, build completion, testing, or go-live?",
-      "created_at": "2026-12-15T08:42:17.021998+00:00"
+      "content": "Got it—so the system should produce a shortlist and explain why each player is recommended, including role fit, budget, availability, and other criteria.\n\nNext, a quick scope question: which competitions or contexts should LineUp Linux support at launch—just one league (like IPL), multiple leagues, or any cricket auction if the data is available?",
+      "created_at": "2026-12-17T15:13:55.973121+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "Go live!",
-      "created_at": "2026-12-15T08:42:29.365662+00:00"
+      "content": "For now, we are planning to put this only for IPL, but in future we are planning to spread this lineup Linux in multiple leagues or multiple cricket auctions.",
+      "created_at": "2026-12-17T15:14:27.301193+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Thanks—go-live is a key milestone.\n\nWhat is the target go-live date, or at least the month you’re aiming for within that three-month window?",
-      "created_at": "2026-12-15T08:42:32.335245+00:00"
+      "content": "That’s a sensible phased approach—start with IPL, then expand later to other leagues when ready.\n\nTo support those recommendations, what data will LineUp Linux rely on for IPL—like player stats, availability, and budgets? Is that data coming from an existing system or provider, or will users upload or enter it manually?",
+      "created_at": "2026-12-17T15:14:33.793500+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "15 January 2027.",
-      "created_at": "2026-12-15T08:42:53.095761+00:00"
-    },
-    {
-      "speaker": "AI_AGENT",
-      "content": "Got it—target go-live is 15 January 2027. Thanks for being specific.\n\nTo keep the plan realistic, what’s the target date for requirements sign-off before build begins?",
-      "created_at": "2026-12-15T08:42:56.322090+00:00"
+      "content": "we are planning to use players' stats, player availability, past IPL data, past IPL ball by ball data, past IPL matches data, and all that data coming from one source called Creek Buzz. We are planning to contact them. After that, we use, we will use that data.",
+      "created_at": "2026-12-17T15:15:17.122809+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "14 January 2017.",
-      "created_at": "2026-12-15T08:43:06.925399+00:00"
+      "content": "Vonau.",
+      "created_at": "2026-12-17T15:15:17.695880+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Thanks—requirements sign-off on 14 January 2027 is noted.\n\nTo sequence delivery, what’s the target date for build completion, meaning when the solution should be ready to enter testing?",
-      "created_at": "2026-12-15T08:43:11.465518+00:00"
+      "content": "Thanks, that’s very clear. So the plan is to use player stats, availability, and historical IPL data (including ball-by-ball and matches), and you’re considering Cricbuzz as the source, pending contact and agreement.\n\nOne focused question: if the Cricbuzz data license or integration isn’t available in time, do you want a fallback—like manual upload of data files or entering key fields in a form—or should the project pause until that dependency is resolved?",
+      "created_at": "2026-12-17T15:15:26.443011+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "10 January 2027.",
-      "created_at": "2026-12-15T08:43:23.767698+00:00"
+      "content": "No, we have a bunch of data, like we have ball by ball data from 2007 IPL to 2026 IPL. So we have player stats, like we have 1100 player stats, we have matches, matches data. So if CricketBet data license or integration is not available on that time, then we can use manual approach of our data.",
+      "created_at": "2026-12-17T15:16:16.842941+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Noted—build completion is targeted for 10 January 2027.\n\nTo keep the flow tight, what’s the planned testing window? For example, when should testing start, and when do you expect it to finish before go-live?",
-      "created_at": "2026-12-15T08:43:27.969556+00:00"
+      "content": "That’s great to hear. I’ve noted the dependency: Cricbuzz integration is planned, but if it’s not available, you can proceed using manual upload of your own historical and player data. That’s an important fallback and it keeps the project moving.\n\nNext, a quick operational detail: who should be allowed to upload or update that data—only authorised admins in IT, or can team managers/coaches also upload data?",
+      "created_at": "2026-12-17T15:16:25.685053+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "The dot data will uploaded by only authority, authorized admin in IT or database team only.",
+      "created_at": "2026-12-17T15:16:56.591313+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Perfect—so only authorised IT admins or the database team can upload or update data. I’ve captured that as an access control requirement.\n\nFor managers and coaches, should their access be read-only for viewing recommendations, or should they be able to save shortlists, add notes, or mark players as targets during the auction?",
+      "created_at": "2026-12-17T15:17:04.033401+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "No, for managers and coaches, they access be read-only for being recommended.",
+      "created_at": "2026-12-17T15:17:27.433741+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thanks, noted: managers and coaches will have read-only access to view recommendations.\n\nOne more practical piece: when they’re in the auction, how should they use the shortlist outside the system—do you need an export (like CSV/PDF), a screen optimized for quick filtering, or is viewing on-screen enough?",
+      "created_at": "2026-12-17T15:17:33.253487+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "we will try to export in CSV or PDF.",
+      "created_at": "2026-12-17T15:17:54.636090+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "We can do that.",
+      "created_at": "2026-12-17T15:17:56.303461+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Great—so export is in scope, likely CSV and/or PDF.\n\nTo make that requirement testable, which export format is the must-have for launch, and what should be included in the export? For example, player name, role, recommended reason(s), budget status, availability, and key stats.",
+      "created_at": "2026-12-17T15:18:03.984173+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "For now, player name, player age, player role.",
+      "created_at": "2026-12-17T15:18:43.957496+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Recommended region, budget status, availability, key states, player, past state, under that.",
+      "created_at": "2026-12-17T15:18:52.983398+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Perfect, I’ve captured the export fields as: player name, age, role, recommended reasons, budget status, availability, key stats, and past team. Nicely defined.\n\nOne quick follow-up to keep delivery focused: for the first release, which export format is mandatory—CSV or PDF? And are all those fields required in the export, or are some optional if data is missing?",
+      "created_at": "2026-12-17T15:19:02.847618+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "For the first release, we are going to plan in CSV and all those fields are required.",
+      "created_at": "2026-12-17T15:19:29.583157+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Great, that’s clear: CSV export is the must-have for the first release, and all those fields are required.\n\nLet’s touch on a non-functional expectation. During a live auction, time matters—do you have a target for how quickly the system should generate a shortlist after inputs are provided (for example, within a few seconds), or is “as fast as practical” acceptable for now?",
+      "created_at": "2026-12-17T15:19:37.773113+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "wait in a few seconds each.",
+      "created_at": "2026-12-17T15:19:58.765350+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Our expectation.",
+      "created_at": "2026-12-17T15:20:00.743761+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Got it—your expectation is “a few seconds.” To make that measurable for testing, can you put a number on it? For example, should the shortlist generate within 5 seconds under normal load, or do you prefer a different target?",
+      "created_at": "2026-12-17T15:20:06.057614+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "No, it's between 20 to 30 seconds.",
+      "created_at": "2026-12-17T15:20:19.856937+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thanks, that’s specific and testable—so under normal conditions, generating a shortlist within 20 to 30 seconds is acceptable.\n\nNext, a quick constraint question: are there any budget, timeline, or technology constraints we should note for the first release? For example, a target launch date, a preferred platform (web app only), or any “must use” internal systems.",
+      "created_at": "2026-12-17T15:20:28.134592+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "For now, I don't know any target date. For now, we just want to start.",
+      "created_at": "2026-12-17T15:20:53.175805+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "All good—no target date yet, and I’ll record that as “not defined” for now.\n\nLet’s keep it moving with one practical decision for the first release: what platform do you want LineUp Linux to run on initially? For example, a web application in a browser is common, but if you have a preference (web-only, desktop, mobile), say so.",
+      "created_at": "2026-12-17T15:21:00.253316+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "we are planning to make in web application and app development.",
+      "created_at": "2026-12-17T15:21:24.879923+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Nice, thanks—that’s helpful. So you’re aiming for both a web application and a mobile app.\n\nTo keep the first release realistic, which one should come first for MVP: the web app, the mobile app, or do you want both released together?",
+      "created_at": "2026-12-17T15:21:30.285594+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "No, for the first for MVP, the web app is necessary.",
+      "created_at": "2026-12-17T15:21:46.004847+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "After that, we can create a mobile app.",
+      "created_at": "2026-12-17T15:21:48.242114+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Perfect—MVP is a web app, and the mobile app can follow later. That’s a clear scope choice.\n\nNext, a security and access question: how should users sign in? For example, do you want a simple username/password login managed by your system, or do you prefer SSO with your organisation’s existing identity provider?",
+      "created_at": "2026-12-17T15:21:55.633303+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "No, for now simple username and password is sufficient.",
+      "created_at": "2026-12-17T15:22:16.107930+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Got it—simple username and password is fine for now.\n\nLet’s talk about success. What would make you say the MVP is successful? For example, reducing wrong player picks, saving time during auctions, or getting positive feedback from managers/coaches. If you can, name one or two measurable outcomes you’d like to track.",
+      "created_at": "2026-12-17T15:22:23.958278+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "For this question I don't have any answer. Next question please.",
+      "created_at": "2026-12-17T15:22:46.725718+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Okay, we can skip that for now. I’ll ask something more concrete to keep the MVP requirements moving.",
+      "created_at": "2026-12-17T15:22:49.290393+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "No problem.\n\nLet’s talk about today’s process. How do managers and coaches currently decide which players to target in an auction—are they using spreadsheets, another tool, or mostly manual research and meetings?",
+      "created_at": "2026-12-17T15:22:52.688206+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "No, they are, they can use sweat sweat only.",
+      "created_at": "2026-12-17T15:23:09.708172+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thanks—that’s good context. So right now it’s spreadsheet-only.\n\nWhat’s the biggest pain with that approach—too slow during live auctions, hard to keep data consistent, limited analytics, or something else?",
+      "created_at": "2026-12-17T15:23:14.653265+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "We will talk about that later for now skip discussion.",
+      "created_at": "2026-12-17T15:23:29.249457+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Absolutely, we can park the pain-point details for later.\n\nLet’s grab another practical requirement instead: should the system keep an audit trail of changes to uploaded data and who made them, so you can trace updates by admin or database team?",
+      "created_at": "2026-12-17T15:23:35.154123+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "of course.",
+      "created_at": "2026-12-17T15:23:53.777418+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Great, I’ll capture that as a non-functional requirement: the system should keep an audit trail of data changes and who made them.\n\nNext, for managers and coaches using the web app, do you need quick search and filters on the shortlist (for example by role, budget status, availability), or is a simple list view enough for MVP?",
+      "created_at": "2026-12-17T15:24:00.658100+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "I want that filter.",
+      "created_at": "2026-12-17T15:24:15.254385+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Perfect — filters are in scope.\n\nTo keep MVP tidy, which filters are must-have at launch? For example, role (batter/bowler/all-rounder), budget status, availability, past team, or a minimum performance threshold. If you name the top two or three, I’ll treat those as the initial requirements and the rest as future enhancements.",
+      "created_at": "2026-12-17T15:24:23.577126+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "All.",
+      "created_at": "2026-12-17T15:24:29.323620+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "All,",
+      "created_at": "2026-12-17T15:24:31.545992+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Got it, you’d like “all” filters—but to make this implementable, I need you to pick the must-haves for the first release.\n\nPlease name the top 3 filters that are mandatory for MVP. For example: role, budget status, availability, team, age range, or a key stat like strike rate or economy.",
+      "created_at": "2026-12-17T15:24:38.576019+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "For now, for now, availability, role, team, and age only.",
+      "created_at": "2026-12-17T15:24:50.184438+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Perfect—thank you. I’ve noted the MVP must-have filters as availability, role, team, and age.\n\nNext, one focused question to complete the recommendation flow: during an auction, what inputs will the manager or coach provide to generate a shortlist? For example, target role, remaining budget, desired team strategy, or a specific player list to evaluate.",
+      "created_at": "2026-12-17T15:25:00.016728+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Now, skip this question, next question, and I want to finish this conversation. After that, we can just...",
+      "created_at": "2026-12-17T15:25:27.205405+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Next question, please.",
+      "created_at": "2026-12-17T15:25:28.399117+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Absolutely. Let’s wrap with a quick summary so you can finish.\n\nYou’re the project sponsor from IT for “LineUp Linux.” The main need is to help teams choose the “correct player” in IPL auctions using criteria like role fit, budget, availability, and past performance, and provide a shortlist with reasons.\n\nKey requirements captured: MVP will be a web app; managers/coaches have read-only access; authorised IT admins or the database team upload/update data; CSV export is mandatory with required fields (name, age, role, recommended reasons, budget status, availability, key stats, past team); shortlist generation should be within 20–30 seconds; audit trail is required; MVP filters include availability, role, team, and age. Cricbuzz integration is planned, with manual upload as a fallback.\n\nOpen items: success metrics are not defined yet; current pain points were skipped; inputs used to generate shortlists were skipped; timeline is not set. Next, we should consult an SME or data/DB admin for data formats, validation rules, and integration details.\n\nIs this summary accurate, or would you like to correct or add anything?",
+      "created_at": "2026-12-17T15:25:51.353733+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "It is accurate.",
+      "created_at": "2026-12-17T15:26:50.104042+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Awesome, thanks for confirming.\n\nI’ve captured your input as sponsor guidance and noted the open items as pending. Nothing is “approved” yet, but it’s a strong MVP outline.\n\nWhen you’re ready, we can either continue with a data/DB admin or SME to define data formats, validation rules, and integration details, or we can come back to the skipped pieces like success metrics and the exact shortlist input fields.",
+      "created_at": "2026-12-17T15:26:59.338204+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "For now, end this conversation.",
+      "created_at": "2026-12-17T15:27:21.997906+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "All set. I’ll end it here.\n\nThanks, Naman—this was a really productive pass for the MVP. When you’re ready to pick it up again, we can bring in the data/DB admin or SME, or revisit the skipped pieces like success metrics and shortlist inputs.\n\nHave a great day!",
+      "created_at": "2026-12-17T15:27:27.885274+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Have a great to you!",
+      "created_at": "2026-12-17T15:27:45.619634+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Have a great to you.",
+      "created_at": "2026-12-17T15:27:47.573933+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Thank you! Wishing you a great day too.\n\nWhenever you’re ready to continue, I’ll be here to pick up right where we left off.",
+      "created_at": "2026-12-17T15:27:50.938509+00:00"
     }
   ]
 }

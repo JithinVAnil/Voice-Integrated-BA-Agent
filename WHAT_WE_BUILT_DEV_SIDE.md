@@ -20,6 +20,8 @@ Agreed the scope: one generic agent, org-swappable Word template, one-by-one Q&A
 ### Step 2 — Base codebase integration (14 Dec 2026)
 Merged the existing Voice-Integrated BA Agent codebase (`backend/`, `frontend/`) into the `dev`
 branch, fixed the merge conflicts and file cleanups, wrote the README setup instructions.
+*(Later removed in the 18 Dec cleanup — the demo runs Foundry + `brd-pipeline` only; the legacy
+folders remain recoverable from git history.)*
 
 ### Step 3 — Environment & authentication (14 Dec 2026)
 - Azure Foundry workspace `janil-6591`, resource group `VoiceEnabledAgents_RG`
@@ -74,14 +76,15 @@ and a separate `Phase 2 Backlog` sheet so post-demo items (workshop mode, audio 
 are visible but clearly out of scope. Final: **23/23 steps, 100%, pending 0**.
 
 ### Step 9 — Version control & collaboration
-- Real repo: `Voice-Integrated-BA-Agent\` on branch `dev`, pushed to GitHub — **12 commits,
+- Real repo: `Voice-Integrated-BA-Agent\` on branch `dev`, pushed to GitHub — **12+ commits,
   123 files**, working tree clean, `dev` == `origin/dev`
-- Root working folder kept in sync with the repo copy
+- **18 Dec: consolidated to a single location** — all work now happens directly inside the repo
+  folder (`D:\Projects\voice_enabled\Voice-Integrated-BA-Agent\`); no more root/repo syncing
 
 ### Step 10 — Demo enablement (18 Dec 2026)
 - `VOICE_TEST_CHECKLIST.md` — automated section done; mic rehearsal sections B/C pending
 - `BRD_INTERVIEW_ANSWERS.md` — ready answers for all 70 bank questions (one coherent sample project)
-- `iConnect_Voice_BRD_Project_Overview.docx` — problem / solution / architecture diagram / users,
+- `High_Level_Architect.docx` — problem / solution / architecture diagram / users,
   with the i-Connectresources logo
 
 **Achievement: everything above runs end-to-end today — 3 commands → talk → audit-ready BRD.**
@@ -90,12 +93,16 @@ are visible but clearly out of scope. Final: **23/23 steps, 100%, pending 0**.
 
 ## Part 2 — Folder & file guide (where we work)
 
-### `D:\Projects\voice_enabled\` (root — the workspace)
+**One location for everything:** `D:\Projects\voice_enabled\Voice-Integrated-BA-Agent\`
+(the git repo — committed → pushed to GitHub on branch `dev`).
 
 ```
-voice_enabled\
+Voice-Integrated-BA-Agent\
 ├── brd-pipeline\                     ★ THE ENGINE — all day-to-day work happens here
-├── Voice-Integrated-BA-Agent\        ★ THE GIT REPO — everything committed here → GitHub (dev)
+│   ├── .venv-live\                   Python 3.11 environment (never committed)
+│   ├── template\                     the iConnect BRD Word template (org-provided, swappable)
+│   └── output\                       transcripts, structured JSON, BRD_*.docx, test reports
+│
 ├── iConnect_BRD_Template_Package\    Jithin's canonical delivery (template + prompt + question bank)
 ├── assets\                           logo extracted from the iConnect template
 │
@@ -106,9 +113,14 @@ voice_enabled\
 ├── update_status_excel.py            script that updates the Excel (re-runnable, idempotent)
 ├── VOICE_TEST_CHECKLIST.md           mic-rehearsal checklist (Step 24)
 ├── BRD_INTERVIEW_ANSWERS.md          answer sheet for every interview question
-├── iConnect_Voice_BRD_Project_Overview.docx   the manager/demo overview document
-└── build_overview_docx.py            script that generates that document
+├── WHAT_WE_BUILT_DEV_SIDE.md         this document (work log for management)
+├── High_Level_Architect.docx         problem / solution / architecture / users overview
+└── build_overview_docx.py            script that regenerates that overview document
 ```
+
+Plus the original planning docs: `PROJECT_PLAN.md`, `DEVELOPMENT_ROADMAP.md`, `ARCHITECTURE.md`,
+`TESTING_STRATEGY.md`, `SECURITY_AND_CONSENT.md`, `ASSUMPTIONS_AND_RISKS.md`, `DATABASE_DESIGN.md`,
+`DISCUSSION_WORKFLOW.md`, `MEMORY_LIFECYCLE.md`, `README.md`.
 
 ### `brd-pipeline\` — explained file by file
 
@@ -124,20 +136,17 @@ voice_enabled\
 | `generate_brd.py` | Builds the final BRD model incl. traceability links and honest statuses |
 | `generate_docx.py` | Merges the data into `template\iConnect_BRD_Template.docx` → final `.docx` |
 | `agent_test_v3.py` | **The 7/7 behaviour test suite** against the live agent (no mic needed) |
-| `probe_agent_endpoint.py` | Debug helper for endpoint/auth questions |
 | `sample_transcript.json` | Sample data so the pipeline can be tested without a live session |
 | `requirements.txt` / `requirements-live.txt` | Pinned Python dependencies |
 | `template\` | The iConnect BRD Word template (org-provided, swappable) |
 | `output\` | Everything produced lands here: transcripts, structured JSON, `BRD_*.docx`, test reports |
 | `.venv-live\` | Python 3.11 virtual environment (never committed) |
 
-### `Voice-Integrated-BA-Agent\` — the repo
+### `Voice-Integrated-BA-Agent\` — the repo = THE workspace
 
-Same content, committed and pushed to `github.com/JithinVAnil/Voice-Integrated-BA-Agent`
-(branch `dev`). Also holds the original planning docs (`PROJECT_PLAN.md`, `ARCHITECTURE.md`, …),
-`backend\` and `frontend\` (legacy base code, not used in the Foundry-only demo), and the
-Jithin package. Rule: **root is the working copy, repo is the published copy** — sync via
-robocopy, commit, push.
+Everything above lives here, committed and pushed to
+`github.com/JithinVAnil/Voice-Integrated-BA-Agent` (branch `dev`).
+Rule: **work directly in the repo folder — edit, commit, push.** No syncing, no duplicate copies.
 
 ---
 

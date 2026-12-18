@@ -7,7 +7,7 @@ script patches the existing workbook by matching the Step column.
 from openpyxl import load_workbook
 from openpyxl.styles import Font, PatternFill
 
-PATH = r"D:\Projects\voice_enabled\Project_Status.xlsx"
+PATH = r"D:\Projects\voice_enabled\Voice-Integrated-BA-Agent\Project_Status.xlsx"
 
 DONE_FILL = PatternFill("solid", fgColor="00B050")
 DONE_FONT = Font(bold=True, color="FFFFFF", size=12)

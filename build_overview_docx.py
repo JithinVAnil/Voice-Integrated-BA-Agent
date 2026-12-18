@@ -13,8 +13,8 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-OUT = r"D:\Projects\voice_enabled\iConnect_Voice_BRD_Project_Overview.docx"
-LOGO = r"D:\Projects\voice_enabled\assets\image1.png"
+OUT = r"D:\Projects\voice_enabled\Voice-Integrated-BA-Agent\High_Level_Architect.docx"
+LOGO = r"D:\Projects\voice_enabled\Voice-Integrated-BA-Agent\assets\image1.png"
 
 BLUE = RGBColor(0x1F, 0x4E, 0x79)      # headings
 DKBLUE = "1F4E79"

@@ -10,7 +10,7 @@ _here = Path(__file__).resolve().parent
 load_dotenv(_here / ".env")
 load_dotenv(_here.parent / "Voice-Integrated-BA-Agent" / ".env.example", override=False)
 
-# Foundry — captured 15 Dec 2026 (see D:\Projects\voice_enabled\foundry_models.md)
+# Foundry — captured 15 Dec 2026 (workspace janil-6591, agent voice-to-requirements-agent)
 FOUNDRY_ENDPOINT = os.getenv(
     "BRD_FOUNDRY_ENDPOINT",
     "https://janil-6591-resource.services.ai.azure.com/openai/v1",
