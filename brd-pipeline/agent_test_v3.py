@@ -477,6 +477,8 @@ async def run() -> int:
                 break
 
     # Verify the S11 download link actually serves the .docx end-to-end.
+    # Transient resolver/connection blips happen (e.g. getaddrinfo failed), so
+    # retry up to 3 times like the session attempts do before declaring failure.
     for r in results:
         if r["id"] == "S11" and r.get("passed"):
             m = re.search(r"https?://[^\s\"'<>\])]+", r["reply"])
@@ -486,22 +488,30 @@ async def run() -> int:
                 continue
             url = m.group(0).rstrip(".,;:)")
             r["link_url"] = url
-            try:
-                timeout = aiohttp.ClientTimeout(total=60)
-                async with aiohttp.ClientSession(timeout=timeout) as session:
-                    async with session.get(url) as resp:
-                        body = await resp.read()
-                r["link_http_status"] = resp.status
-                r["link_bytes"] = len(body)
-                r["link_is_docx"] = body[:2] == b"PK"
-                if resp.status != 200 or not r["link_is_docx"]:
-                    r["passed"] = False
-                    r.setdefault("failures", []).append(
-                        f"link download check: status={resp.status} docx={r['link_is_docx']}"
-                    )
-            except Exception as exc:
+            last_err = None
+            for attempt in range(1, 4):
+                try:
+                    timeout = aiohttp.ClientTimeout(total=60)
+                    async with aiohttp.ClientSession(timeout=timeout) as session:
+                        async with session.get(url) as resp:
+                            body = await resp.read()
+                            status = resp.status
+                    r["link_http_status"] = status
+                    r["link_bytes"] = len(body)
+                    r["link_is_docx"] = body[:2] == b"PK"
+                    if status == 200 and r["link_is_docx"]:
+                        last_err = None
+                        break
+                    last_err = f"link download check: status={status} docx={r['link_is_docx']}"
+                except Exception as exc:
+                    r["link_bytes"] = 0
+                    last_err = f"link download failed: {exc}"
+                if attempt < 3:
+                    print(f"  S11 link attempt {attempt} failed ({last_err}) - retrying in 3s ...")
+                    await asyncio.sleep(3)
+            if last_err:
                 r["passed"] = False
-                r.setdefault("failures", []).append(f"link download failed: {exc}")
+                r.setdefault("failures", []).append(last_err)
             print(
                 f"  S11 link: {url} -> "
                 f"{r.get('link_http_status', 'ERR')} "
