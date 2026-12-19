@@ -36,7 +36,7 @@ Thumbs.db
 # MCP server (local tunnel deployment)
 .mcp_key.txt
 brd-pipeline/.mcp_key.txt
-output/downloads/
+brd-pipeline/output/downloads/
 mcp_server.log
 mcp_server.err.log
 
