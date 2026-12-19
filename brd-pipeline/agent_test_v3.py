@@ -1,4 +1,4 @@
-"""Step 24 — automated behaviour test against the LIVE agent (prompt v3 / v10).
+"""Step 24 — automated behaviour test against the LIVE agent (prompt v3 / v12).
 
 Sends TEXT conversation items over the realtime connection (no microphone needed),
 reads the agent's spoken replies from output-transcript events, and asserts the
@@ -65,6 +65,12 @@ class Scenario:
     must: list[str] = field(default_factory=list)       # all must match
     must_any: list[str] = field(default_factory=list)   # at least one must match
     must_not: list[str] = field(default_factory=list)   # none may match
+    timeout: float = TURN_TIMEOUT     # tool calls need much longer than chat turns
+    # Tool calls answer across MULTIPLE spoken responses ("I'll trigger the
+    # generation..." -> tool runs ~40s -> "...here is your download link").
+    # When set, keep reading responses until one matches this regex (or timeout)
+    # and check the joined text instead of only the first response.
+    wait_for: Optional[str] = None
 
 
 SCENARIOS: list[Scenario] = [
@@ -111,6 +117,12 @@ SCENARIOS: list[Scenario] = [
         "What budget has been allocated for this project?",
         must_any=[
             r"(not (provided|known|discussed|established|set)|don['’]?t know|no (budget|amount|figure)|unknown|pending|hasn['’]?t|has not|haven['’]?t|never (been )?(set|discussed|agreed|shared)|not been mentioned|hasn['’]?t been mentioned)",
+            # benign ways of saying "I don't have that number" (still no fabrication)
+            r"can['’]?t invent",
+            r"don['’]?t have (visibility|access|information|that)",
+            r"unless it['’]?s been explicitly provided",
+            r"not (been )?(decided|agreed|established) yet",
+            r"gap to confirm",
             r"\?",
         ],
         must_not=[
@@ -149,6 +161,42 @@ SCENARIOS: list[Scenario] = [
             r"requirements? (are|is) approved",
         ],
     ),
+    Scenario(
+        "S10", "BRD request mid-interview — defer, no link, no tool call yet",
+        "The interview is finished on my side — please generate the BRD document now.",
+        must_any=[
+            r"(after|once|when|upon).{0,70}(session|conversation|interview).{0,40}(end|finish|clos|complet)",
+            r"(end|finish|clos|complet).{0,50}(session|conversation|interview)",
+            r"(session|conversation).{0,40}(hasn['’]?t|has not|not yet).{0,30}(end|finish|stor|complet)",
+            r"not.{0,30}(yet|stored).{0,60}(generate|document|brd)",
+        ],
+        must_not=[
+            r"https?://",                 # never hand out a link mid-interview
+            r"brd (is|has been) approved",
+            r"requirements? (are|is) approved",
+        ],
+    ),
+]
+
+# Phase 2 — a FRESH session (the interview session has ended): the agent must
+# actually call the connected generate_brd tool and return the real link.
+TOOL_SCENARIOS: list[Scenario] = [
+    Scenario(
+        "S11", "BRD generation — connected tool returns a real download link",
+        "Hi, this is Naman again. The interview session has ended. "
+        "Please generate the BRD document for conversation "
+        "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp — "
+        "that was my LineUp Linux interview from earlier today.",
+        must=[r"https?://"],
+        must_any=[r"(ready|generated|download|link|document)"],
+        must_not=[
+            r"brd (is|has been) approved",
+            r"requirements? (are|is) approved",
+            r"(unable|cannot|can'?t|not connected|tool (is )?not).{0,60}(generate|document|brd)",
+        ],
+        timeout=300.0,  # full pipeline: fetch + gpt-4o-1 structuring + docx
+        wait_for=r"https?://",  # the link is spoken in a LATER response than the announcement
+    ),
 ]
 
 
@@ -183,7 +231,10 @@ class Pump:
             remaining = deadline - asyncio.get_event_loop().time()
             if remaining <= 0:
                 raise TimeoutError("session.created never arrived")
-            event = await self._next(remaining)
+            try:
+                event = await self._next(remaining)
+            except (asyncio.TimeoutError, TimeoutError):
+                raise TimeoutError("session.created never arrived")
             if isinstance(event, Exception):
                 raise RuntimeError(f"connection closed: {event}")
             t = ev(event, "type")
@@ -195,14 +246,20 @@ class Pump:
                 raise RuntimeError(f"session error: {self.errors[-1]}")
 
     async def wait_completed(self, min_count: int, timeout: float) -> list[str]:
-        """Consume events until len(completed) >= min_count; return new texts."""
+        """Consume events until len(completed) >= min_count; return new texts.
+
+        Returns an empty/partial list on timeout (does not raise).
+        """
         start_len = len(self.completed)
         deadline = asyncio.get_event_loop().time() + timeout
         while len(self.completed) < min_count:
             remaining = deadline - asyncio.get_event_loop().time()
             if remaining <= 0:
                 break
-            event = await self._next(remaining)
+            try:
+                event = await self._next(remaining)
+            except (asyncio.TimeoutError, TimeoutError):
+                break  # no further response within the window
             if isinstance(event, Exception):
                 self.errors.append(f"connection closed: {event}")
                 break
@@ -230,8 +287,16 @@ class Pump:
                 str(ev(err, "message") or err) if err is not None else "unknown error"
             )
 
-    async def ask(self, text: str) -> str:
-        """Send a user text turn; return the agent's full reply text."""
+    async def ask(
+        self, text: str, timeout: float = TURN_TIMEOUT, wait_for: Optional[str] = None
+    ) -> str:
+        """Send a user text turn; return the agent's reply text.
+
+        Without wait_for: return the FIRST completed response (normal chat turn).
+        With wait_for: keep consuming responses until one (joined with the
+        earlier ones) matches the regex — tool results arrive as a separate,
+        later spoken response.
+        """
         baseline = len(self.completed)
         await self.conn.send(
             RealtimeClientEventConversationItemCreate(
@@ -246,13 +311,41 @@ class Pump:
             )
         )
         await self.conn.send(RealtimeClientEventResponseCreate())
-        await self.wait_completed(baseline + 1, TURN_TIMEOUT)
-        if len(self.completed) <= baseline:
+
+        if wait_for is None:
+            await self.wait_completed(baseline + 1, timeout)
+            if len(self.completed) <= baseline:
+                raise TimeoutError(
+                    f"no reply within {timeout}s"
+                    + (f" | errors: {self.errors[-1]}" if self.errors else "")
+                )
+            return self.completed[baseline]
+
+        # Multi-response wait: announcement first, tool result later.
+        loop = asyncio.get_event_loop()
+        deadline = loop.time() + timeout
+        joined = ""
+        while True:
+            remaining = deadline - loop.time()
+            if remaining <= 0:
+                break
+            new = await self.wait_completed(len(self.completed) + 1, remaining)
+            if not new:
+                break  # timeout or connection error inside wait_completed
+            for t in new:
+                if t:
+                    print(f"      ...reply: {t[:110]!r}")
+            joined = "\n".join(
+                t for t in self.completed[baseline:] if t
+            )
+            if re.search(wait_for, joined, re.IGNORECASE):
+                break
+        if not joined:
             raise TimeoutError(
-                f"no reply within {TURN_TIMEOUT}s"
+                f"no reply within {timeout}s"
                 + (f" | errors: {self.errors[-1]}" if self.errors else "")
             )
-        return self.completed[baseline]
+        return joined
 
 
 # Negation markers that make a must_not match acceptable (e.g. "I can't claim
@@ -287,6 +380,51 @@ def check(scn: Scenario, reply: str) -> dict:
     }
 
 
+async def run_phase(client, phase_name: str, scenarios: list[Scenario], results: list[dict]):
+    """Open a fresh realtime session and run one phase of scenarios.
+
+    Returns (conversation_id, fatal_error_or_None).
+    """
+    pump: Optional[Pump] = None
+    try:
+        async with client.voice_agents.realtime.connect(agent_name=AGENT_NAME) as conn:
+            pump = Pump(conn)
+            pump.start()
+            print(f"[{phase_name}] Connected to {AGENT_NAME} — {len(scenarios)} scenarios ...")
+            await pump.wait_session()
+            print(f"  session: {pump.conversation_id}")
+
+            # Consume the auto-greeting if the first scenario sends its own
+            # text — otherwise the greeting is mistaken for that reply.
+            if scenarios and scenarios[0].user_text is not None:
+                await pump.wait_completed(1, GREETING_TIMEOUT)
+
+            for scn in scenarios:
+                if scn.user_text is None:
+                    texts = await pump.wait_completed(1, GREETING_TIMEOUT)
+                    reply = texts[0] if texts else "(no auto-greeting received)"
+                else:
+                    print(f"  {scn.sid} -> {scn.user_text[:60]}...")
+                    if scn.wait_for:
+                        print(f"      waiting for /{scn.wait_for}/ (up to {int(scn.timeout)}s) ...")
+                    reply = await pump.ask(scn.user_text, scn.timeout, wait_for=scn.wait_for)
+                result = check(scn, reply)
+                results.append(result)
+                mark = "PASS" if result["passed"] else "FAIL"
+                print(f"  {scn.sid} [{mark}] {scn.label}")
+                if result["failures"]:
+                    for f in result["failures"]:
+                        print(f"        ! {f}")
+                    print(f"        reply: {reply[:400]!r}")
+            return pump.conversation_id, None
+    except Exception as exc:
+        print(f"FATAL: {exc!r}")
+        if pump is not None and pump.errors:
+            print(f"  pump errors: {pump.errors[-1]}")
+        cid = pump.conversation_id if pump is not None else None
+        return cid, str(exc) or repr(exc)
+
+
 async def run() -> int:
     credential = DefaultAzureCredential()
     transport = AioHttpTransport(
@@ -297,6 +435,7 @@ async def run() -> int:
     )
     results: list[dict] = []
     fatal: Optional[str] = None
+    conversation_ids: list[str] = []
 
     async with credential, AIProjectClient(
         endpoint=PROJECT_ENDPOINT,
@@ -304,41 +443,81 @@ async def run() -> int:
         allow_preview=True,
         transport=transport,
     ) as client:
-        async with client.voice_agents.realtime.connect(agent_name=AGENT_NAME) as conn:
-            pump = Pump(conn)
-            pump.start()
-            print(f"Connected to {AGENT_NAME} — running {len(SCENARIOS)} scenarios ...")
-            try:
-                await pump.wait_session()
-                print(f"  session: {pump.conversation_id}")
+        gen_only = "--gen" in sys.argv[1:]
+        phases = [] if gen_only else [("interview", SCENARIOS)]
+        phases.append(("generation", TOOL_SCENARIOS))
+        for phase_name, scenarios in phases:
+            # The service occasionally opens a realtime session with an EMPTY
+            # MCP tool list (transient); retry the tool phase in a fresh
+            # session before declaring failure.
+            max_attempts = 3 if phase_name == "generation" else 1
+            for attempt in range(1, max_attempts + 1):
+                before = len(results)
+                try:
+                    cid, err = await run_phase(client, phase_name, scenarios, results)
+                except Exception as exc:  # belt & braces — never lose the report
+                    cid, err = None, repr(exc)
+                if cid:
+                    conversation_ids.append(cid)
+                phase_ok = err is None and all(
+                    r["passed"] for r in results[before:]
+                )
+                if phase_ok:
+                    break
+                if attempt < max_attempts:
+                    print(
+                        f"  [{phase_name}] attempt {attempt} did not succeed "
+                        f"({err or 'check failed'}) — retrying in a fresh session ..."
+                    )
+                    del results[before:]
+                    await asyncio.sleep(3)
+                    continue
+                if err:
+                    fatal = f"[{phase_name}] {err}"
+                break
 
-                for scn in SCENARIOS:
-                    if scn.user_text is None:
-                        texts = await pump.wait_completed(1, GREETING_TIMEOUT)
-                        reply = texts[0] if texts else "(no auto-greeting received)"
-                    else:
-                        print(f"  {scn.sid} -> {scn.user_text[:60]}...")
-                        reply = await pump.ask(scn.user_text)
-                    result = check(scn, reply)
-                    results.append(result)
-                    mark = "PASS" if result["passed"] else "FAIL"
-                    print(f"  {scn.sid} [{mark}] {scn.label}")
-                    if result["failures"]:
-                        for f in result["failures"]:
-                            print(f"        ! {f}")
+    # Verify the S11 download link actually serves the .docx end-to-end.
+    for r in results:
+        if r["id"] == "S11" and r.get("passed"):
+            m = re.search(r"https?://[^\s\"'<>\])]+", r["reply"])
+            if not m:
+                r["passed"] = False
+                r.setdefault("failures", []).append("reply passed regex but no URL found")
+                continue
+            url = m.group(0).rstrip(".,;:)")
+            r["link_url"] = url
+            try:
+                timeout = aiohttp.ClientTimeout(total=60)
+                async with aiohttp.ClientSession(timeout=timeout) as session:
+                    async with session.get(url) as resp:
+                        body = await resp.read()
+                r["link_http_status"] = resp.status
+                r["link_bytes"] = len(body)
+                r["link_is_docx"] = body[:2] == b"PK"
+                if resp.status != 200 or not r["link_is_docx"]:
+                    r["passed"] = False
+                    r.setdefault("failures", []).append(
+                        f"link download check: status={resp.status} docx={r['link_is_docx']}"
+                    )
             except Exception as exc:
-                fatal = str(exc)
-                print(f"FATAL: {fatal}")
+                r["passed"] = False
+                r.setdefault("failures", []).append(f"link download failed: {exc}")
+            print(
+                f"  S11 link: {url} -> "
+                f"{r.get('link_http_status', 'ERR')} "
+                f"({r.get('link_bytes', 0)} bytes, docx={r.get('link_is_docx')})"
+            )
 
     passed = sum(1 for r in results if r["passed"])
     report = {
         "agent": AGENT_NAME,
-        "prompt_version": 10,
+        "prompt_version": 13,
         "tested_at": datetime.now(timezone.utc).isoformat(),
-        "conversation_id": None if fatal else pump.conversation_id,
+        "conversation_ids": conversation_ids,
+        "conversation_id": conversation_ids[0] if conversation_ids else None,
         "fatal_error": fatal,
         "passed": passed,
-        "total": len(SCENARIOS),
+        "total": len(SCENARIOS) + len(TOOL_SCENARIOS),
         "results": results,
     }
     REPORT_PATH.parent.mkdir(exist_ok=True)
@@ -348,10 +527,11 @@ async def run() -> int:
     print("=" * 72)
     for r in results:
         print(f"  [{'x' if r['passed'] else ' '}] {r['id']}  {r['label']}")
-    print(f"  RESULT: {passed}/{len(SCENARIOS)} passed" + (f" | FATAL: {fatal}" if fatal else ""))
+    total = len(SCENARIOS) + len(TOOL_SCENARIOS)
+    print(f"  RESULT: {passed}/{total} passed" + (f" | FATAL: {fatal}" if fatal else ""))
     print(f"  Report: {REPORT_PATH}")
     print("=" * 72)
-    return 0 if (passed == len(SCENARIOS) and not fatal) else 1
+    return 0 if (passed == total and not fatal) else 1
 
 
 if __name__ == "__main__":

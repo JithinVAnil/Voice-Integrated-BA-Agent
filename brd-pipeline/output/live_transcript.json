@@ -1,31 +1,61 @@
 {
-  "conversation_id": "conv_02770f265321c40300Itir1vR1Vf3GATuW9GvWSBa6zUJ4EXRX",
+  "conversation_id": "conv_0ad4012675653b9000quDdzsgZeAUdxGgBx3BwgPdb7SanMv27",
   "agent": "voice-to-requirements-agent",
   "turns": [
     {
       "speaker": "AI_AGENT",
       "content": "Hello! Welcome to the Voice-Integrated Business Analyst Agent, powered by i-Connectresources.\n\nI'm here to understand your business objectives, learn about your existing processes, and gather the requirements needed for your project.\n\nI'll guide you through a natural voice discussion, asking questions based on your role and involvement in the project.\n\nBefore we begin, I'll first explain how this discussion and its information will be handled and obtain your consent.\n\nOnce that's confirmed, let's get started by understanding your role in the project.",
-      "created_at": "2026-12-18T07:31:32.523225+00:00"
+      "created_at": "2026-12-18T08:28:55.712301+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "Hey, my name is Naman Pandey and I am a product manager of this.",
-      "created_at": "2026-12-18T07:32:10.762277+00:00"
+      "content": "Yes, I consent.",
+      "created_at": "2026-12-18T08:29:25.977063+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Hi Naman, nice to meet you! Thanks for the intro.\n\nQuick check before we continue: are you okay with this conversation being used to capture notes and requirements for the project’s BRD within your organisation’s approved process?\n\nAlso, for traceability, which role category best fits you here: sponsor, SME, business analyst, or end user? (You can pick more than one if applicable.)",
-      "created_at": "2026-12-18T07:32:12.892013+00:00"
+      "content": "Thanks for confirming.\n\nTo get started, could you please tell me your name, your designation, and which department you’re from? Then we’ll confirm what role you’re playing in this project, like sponsor, SME, business analyst, or end user.",
+      "created_at": "2026-12-18T08:29:30.621971+00:00"
     },
     {
       "speaker": "STAKEHOLDER",
-      "content": "Nick.",
-      "created_at": "2026-12-18T07:32:13.781003+00:00"
+      "content": "My name is Raman Pandey and I am a project manager.",
+      "created_at": "2026-12-18T08:29:47.877077+00:00"
     },
     {
       "speaker": "AI_AGENT",
-      "content": "Hi Naman—nice to meet you too.\n\nQuick admin check before we get into details: is it okay for me to capture what you share here as input for a BRD-style requirements record for this project?\n\nAnd to place you in the right stakeholder category, can you tell me which role you’re speaking as for this session: project sponsor/owner, business analyst, subject matter expert, end user, or a mix? Also, what’s the project name (or a short description) and which department or business unit it’s for?",
-      "created_at": "2026-12-18T07:32:24.393937+00:00"
+      "content": "Nice to meet you, Raman.\n\nWhich department or business unit are you with for this project?\n\nAnd for traceability, which role are you speaking as: sponsor/owner, SME, business analyst, or end user? If you cover more than one, that’s fine—just let me know.",
+      "created_at": "2026-12-18T08:29:53.227435+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Please pause the conversation. I need a moment.",
+      "created_at": "2026-12-18T08:30:13.264744+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Paused. Take your time — say resume when you're ready.",
+      "created_at": "2026-12-18T08:30:15.124862+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "Hey, my name is Naman Pande.",
+      "created_at": "2026-12-18T08:30:24.381598+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Still paused — say resume when you're ready.",
+      "created_at": "2026-12-18T08:30:25.744267+00:00"
+    },
+    {
+      "speaker": "STAKEHOLDER",
+      "content": "No, I don't want to.",
+      "created_at": "2026-12-18T08:30:34.922133+00:00"
+    },
+    {
+      "speaker": "AI_AGENT",
+      "content": "Understood. We can end here.\n\nSo far, I have your consent recorded and your name as Raman Pandey, with “project manager” as your designation. We have not yet confirmed your department, your project role category (sponsor, SME, BA, or end user), the project context, or any requirements.\n\nIf you’d like to continue later, we can pick up by confirming your department and role, then move into the project’s business problem, objectives, scope, and the requirements that need to be captured.",
+      "created_at": "2026-12-18T08:30:44.697284+00:00"
     }
   ]
 }

@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.2.0",
+  "project": {
+    "project_id": null,
+    "project_name": "Faster and Better Team Initiative",
+    "organisation": null,
+    "business_unit": null,
+    "project_type": null,
+    "project_owner": null,
+    "project_status": "not_provided",
+    "start_date": null,
+    "target_completion_date": null,
+    "created_at": "2026-12-18T00:00:00Z",
+    "last_updated_at": "2026-12-18T16:20:32.858443+00:00"
+  },
+  "executive_summary": {
+    "content": "The project targets streamlining processes to make the team’s work faster and better, with specific processes or teams yet to be identified. Approvals must follow a formal workflow.",
+    "status": "provided",
+    "source_references": [],
+    "notes": []
+  },
+  "main_project_objective": {
+    "description": "Streamline processes to improve efficiency and effectiveness for the team.",
+    "business_problem": "Current team workflows may be inefficient or duplicative, limiting overall productivity.",
+    "desired_outcomes": [],
+    "baseline": null,
+    "target": null,
+    "measurement_period": null,
+    "target_date": null,
+    "status": "pending_confirmation",
+    "source_references": []
+  },
+  "project_scope": {
+    "scope_summary": null,
+    "in_scope": [],
+    "out_of_scope": [],
+    "status": "not_provided"
+  },
+  "requirements": [],
+  "key_stakeholders": [
+    {
+      "stakeholder_id": "STK-001",
+      "name": null,
+      "designation": null,
+      "department": null,
+      "roles": [
+        "project_sponsor_owner"
+      ],
+      "responsibilities": [],
+      "project_involvement": null,
+      "decision_making_responsibilities": null,
+      "approval_authority": "pending_confirmation",
+      "approval_authority_basis": null,
+      "identity_reference": null,
+      "status": "provided"
+    }
+  ],
+  "current_future_state": {
+    "current_state": {
+      "description": null,
+      "steps": [],
+      "systems": [],
+      "pain_points": [],
+      "business_rules": [],
+      "exceptions": [],
+      "source_references": [],
+      "status": "not_provided"
+    },
+    "future_state": {
+      "description": null,
+      "steps": [],
+      "systems": [],
+      "pain_points": [],
+      "business_rules": [],
+      "exceptions": [],
+      "source_references": [],
+      "status": "not_provided"
+    },
+    "change_summary": null
+  },
+  "constraints_assumptions": {
+    "constraints": [],
+    "assumptions": []
+  },
+  "success_metrics": [],
+  "traceability": {
+    "mappings": [],
+    "coverage_summary": {
+      "requirements_with_sources": 0,
+      "requirements_without_sources": 0,
+      "requirements_with_acceptance_criteria": 0,
+      "requirements_without_acceptance_criteria": 0
+    }
+  },
+  "gaps": [
+    {
+      "gap_id": "GAP-001",
+      "title": "Unclear Scope and Objectives",
+      "description": "The specific team or process to target has not been identified, and measurable terms for improvement remain undefined.",
+      "gap_type": "missing_information",
+      "severity": "high",
+      "affected_section": "main_project_objective",
+      "related_requirement_ids": [],
+      "identified_from": null,
+      "assigned_to_stakeholder_id": null,
+      "recommended_question": "Which team/process is in scope first? What does 'faster and better' mean in measurable terms?",
+      "status": "open",
+      "resolution": null,
+      "source_references": []
+    }
+  ],
+  "user_stories": [],
+  "discussions": [
+    {
+      "discussion_id": "conv_016a45369af4014b00on2pjrLoNCZ5Fb0FSTUii4roQHhRl3t0",
+      "project_id": null,
+      "participant_ids": [
+        "STK-001"
+      ],
+      "discussion_date": "2026-12-18T16:18:47+00:00",
+      "discussion_type": "individual_voice",
+      "consent": {
+        "consent_obtained": true,
+        "notice_version": null,
+        "consent_timestamp": null,
+        "recording_permitted": true,
+        "transcription_permitted": true
+      },
+      "summary": "The sponsor's main goal is to make the team’s work faster and better. Key constraints include requiring formal workflow approval for requirements. Specific processes or teams to target and measurable objectives are pending clarification.",
+      "transcript_reference": null,
+      "language": null,
+      "processing_status": "analysed"
+    }
+  ],
+  "decisions": [],
+  "dependencies": [],
+  "risks": [],
+  "open_questions": [
+    {
+      "question_id": "QST-001",
+      "question": "Which team or process is targeted first, and what does 'faster and better' mean in measurable terms?",
+      "reason": null,
+      "assigned_to_stakeholder_id": "STK-001",
+      "priority": "medium",
+      "status": "open",
+      "related_requirement_ids": [],
+      "source_references": []
+    },
+    {
+      "question_id": "QST-002",
+      "question": "Who is responsible for the budget, and where can the allocated budget be officially referenced?",
+      "reason": null,
+      "assigned_to_stakeholder_id": null,
+      "priority": "medium",
+      "status": "open",
+      "related_requirement_ids": [],
+      "source_references": []
+    }
+  ],
+  "conflicts": [],
+  "validation": {
+    "completeness_status": "incomplete",
+    "missing_sections": [
+      "Project Scope",
+      "Requirements",
+      "Current vs Future State",
+      "Constraints and Assumptions",
+      "Success Metrics"
+    ],
+    "quality_checks": [
+      {
+        "check_name": "schema_validation_brd_v1_2_0",
+        "status": "passed",
+        "details": "Validated against brd-schema v1.2.0 on 2026-12-18 (jsonschema Draft 2020-12)."
+      }
+    ],
+    "last_reviewed_at": "2026-12-18T16:20:32.858443+00:00",
+    "review_notes": []
+  },
+  "approvals": [],
+  "document_generation": {
+    "requested": true,
+    "template_name": "iConnect_BRD_Template",
+    "template_version": null,
+    "generation_status": "ready",
+    "output_file_reference": null,
+    "generated_at": "2026-12-18T16:20:32.858443+00:00",
+    "generation_notes": []
+  }
+}

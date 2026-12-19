@@ -32,3 +32,13 @@ Thumbs.db
 
 # Logs
 *.log
+
+# MCP server (local tunnel deployment)
+.mcp_key.txt
+brd-pipeline/.mcp_key.txt
+output/downloads/
+mcp_server.log
+mcp_server.err.log
+
+# Transient prompt-deploy artifact (generated when pasting into Foundry)
+prompt_view.html

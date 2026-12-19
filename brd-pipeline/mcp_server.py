@@ -1,0 +1,347 @@
+"""BRD pipeline MCP server — lets the Foundry agent generate the BRD document itself.
+
+This is the "BRD output in Foundry" piece: the agent calls these tools during a
+session and hands the stakeholder a download link, all inside the Foundry portal.
+
+Run:
+    set MCP_API_KEY=<secret>                # required (rejects requests without it)
+    set PUBLIC_BASE_URL=https://<tunnel>.devtunnels.ms
+    python mcp_server.py                    # serves http://localhost:8000
+
+Endpoints:
+    POST /mcp                   MCP streamable-HTTP (key auth required)
+    GET  /files/<token>/<name>  the generated .docx (unguessable token path)
+
+Tools exposed to the agent:
+    list_recent_conversations()  discover stored interview conversation ids
+    generate_brd()               transcript -> BRD JSON -> .docx -> download link
+
+Auth: DefaultAzureCredential (az login locally / managed identity in Azure) for
+Foundry + gpt-4o-1; no API keys in code.
+"""
+
+from __future__ import annotations
+
+import os
+import secrets
+import shutil
+import sys
+import threading
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
+from mcp.server.fastmcp import FastMCP
+from starlette.applications import Starlette
+from starlette.requests import Request
+from starlette.responses import FileResponse, JSONResponse
+from starlette.routing import Route
+
+from fetch_conversation import (
+    fetch_conversation,
+    list_conversations,
+    transcript_to_text,
+)
+from generate_docx import generate_docx
+from structure import save_brd, structure_transcript
+
+HERE = Path(__file__).resolve().parent
+OUTPUT_DIR = HERE / "output"
+DOWNLOAD_DIR = OUTPUT_DIR / "downloads"
+
+
+def log(msg: str) -> None:
+    """Timestamped line — uvicorn's own access log has no timestamps."""
+    print(f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} {msg}", flush=True)
+
+# ---------------------------------------------------------------------------
+# Config
+# ---------------------------------------------------------------------------
+
+API_KEY = os.getenv("MCP_API_KEY", "")
+PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "http://localhost:8000").rstrip("/")
+
+mcp = FastMCP(
+    "brd-pipeline",
+    stateless_http=True,
+    json_response=True,  # plain JSON instead of SSE — simpler for hosted clients
+)
+
+# ---------------------------------------------------------------------------
+# Tools
+# ---------------------------------------------------------------------------
+
+
+@mcp.tool()
+def list_recent_conversations(limit: int = 5) -> dict:
+    """List the most recent stored interview conversations for this agent.
+
+    Returns id, status and created_at for each. Use this to find the
+    conversation id of the interview you just conducted, then pass it to
+    generate_brd. Conversations only appear once the voice session has ended.
+    """
+    limit = max(1, min(int(limit or 5), 20))
+    conversations = list_conversations(limit=limit)
+    log(f"tool list_recent_conversations(limit={limit}) -> {len(conversations)} results")
+    return {
+        "agent": "voice-to-requirements-agent",
+        "count": len(conversations),
+        "conversations": conversations,
+    }
+
+
+@mcp.tool()
+def generate_brd(conversation_id: str = "") -> dict:
+    """Start generating the BRD Word document from a stored interview conversation.
+
+    Returns EITHER the final result (with the download link) when the pipeline
+    finishes within ~24 seconds, OR {"status": "running", "job_id": ...} if it
+    is still going. In the running case, call get_brd_result with the job_id to
+    collect the document — do not treat "running" as a failure.
+
+    The pipeline pulls the transcript, structures it with gpt-4o-1, validates
+    against the BRD JSON schema and fills the i-Connectresources Word template.
+
+    If conversation_id is empty, the most recent completed conversation is
+    used. Only call this after the voice session has ended — an in-progress
+    conversation is not stored yet.
+
+    The document is a DRAFT: every requirement status stays Pending
+    Confirmation until the Steering Committee approves. Never present the
+    output as approved.
+    """
+    cid = (conversation_id or "").strip()
+    job_id = "job_" + secrets.token_urlsafe(9)
+    _JOBS[job_id] = {
+        "status": "running",
+        "conversation_id": cid,
+        "started": time.time(),
+        "result": None,
+    }
+    thread = threading.Thread(
+        target=_run_job, args=(job_id, cid), daemon=True, name=f"brd-{job_id}"
+    )
+    thread.start()
+    log(f"job {job_id} started (conv={cid or '<most recent>'})")
+
+    # Wait for completion, but never hold the tool call longer than ~24s —
+    # Foundry's MCP client times out at ~30s and would report a failure.
+    if _wait_for_job(job_id, 24.0):
+        return _JOBS[job_id]["result"]
+    return {
+        "ok": True,
+        "status": "running",
+        "job_id": job_id,
+        "conversation_id": cid,
+        "message": "Generation is still running. Call get_brd_result with this "
+        "job_id to collect the document (it usually finishes within "
+        "another 10-20 seconds). If it returns status=running, call "
+        "get_brd_result again — never report failure while status is running.",
+    }
+
+
+@mcp.tool()
+def get_brd_result(job_id: str, wait_seconds: int = 20) -> dict:
+    """Collect the result of a BRD generation job started by generate_brd.
+
+    Waits up to wait_seconds (max 25) for the job to finish, then returns the
+    final result with the download link, or {"status": "running", ...} if it
+    needs more time — in that case call this tool again with the same job_id.
+    """
+    job = _JOBS.get((job_id or "").strip())
+    if job is None:
+        return {
+            "ok": False,
+            "error": f"Unknown job_id '{job_id}'. Call generate_brd again.",
+        }
+    waited = _wait_for_job(job_id, max(1, min(int(wait_seconds or 20), 25)))
+    if waited:
+        return job["result"]
+    elapsed = int(time.time() - job["started"])
+    log(f"job {job_id} still running after {elapsed}s")
+    return {
+        "ok": True,
+        "status": "running",
+        "job_id": job_id,
+        "elapsed_seconds": elapsed,
+        "message": "Still generating. Call get_brd_result with this job_id "
+        "again — do not report failure while status is running.",
+    }
+
+
+# ---------------------------------------------------------------------------
+# Background job plumbing — keeps every tool call well under Foundry's ~30s
+# MCP timeout while the full pipeline takes ~30-40s.
+# ---------------------------------------------------------------------------
+
+_JOBS: dict[str, dict] = {}
+
+
+def _wait_for_job(job_id: str, seconds: float) -> bool:
+    """Block until the job leaves 'running' (or the budget expires)."""
+    job = _JOBS[job_id]
+    deadline = time.time() + seconds
+    while time.time() < deadline:
+        if job["status"] != "running":
+            return True
+        time.sleep(0.4)
+    return job["status"] != "running"
+
+
+def _run_job(job_id: str, cid: str) -> None:
+    job = _JOBS[job_id]
+    try:
+        job["result"] = _generate_brd_blocking(cid)
+        job["status"] = "done" if job["result"].get("ok") else "failed"
+    except Exception as exc:  # never let a job die silently
+        job["status"] = "failed"
+        job["result"] = {
+            "ok": False,
+            "error": f"{type(exc).__name__}: {exc}",
+            "job_id": job_id,
+        }
+        log(f"job {job_id} FAILED: {type(exc).__name__}: {exc}")
+        return
+    log(
+        f"job {job_id} {job['status']} after {int(time.time() - job['started'])}s "
+        f"-> {job['result'].get('download_url') or job['result'].get('error')}"
+    )
+
+
+def _generate_brd_blocking(cid: str) -> dict:
+    """The original synchronous pipeline (runs inside a job thread)."""
+    # Pick the conversation: explicit id, else most recent completed one.
+    if not cid:
+        candidates = list_conversations(limit=10)
+        errors = []
+        for conv in candidates:
+            if "COMPLETED" not in str(conv.get("status", "")).upper():
+                continue
+            try:
+                turns = fetch_conversation(conv["id"])
+                cid = conv["id"]
+                break
+            except Exception as exc:  # stored but empty / not readable yet
+                errors.append(f"{conv['id']}: {exc}")
+        if not cid:
+            log("generate FAILED: no completed conversation with transcript")
+            return {
+                "ok": False,
+                "error": "No completed conversation with transcript text found yet. "
+                "End the voice session first, wait a few seconds, and retry.",
+                "seen": candidates,
+                "detail": errors[:3],
+            }
+    else:
+        turns = fetch_conversation(cid)  # raises a helpful message if unknown
+
+    transcript = transcript_to_text(turns)
+    if not transcript.strip():
+        log(f"generate FAILED: {cid} has no transcript text")
+        return {"ok": False, "error": f"Conversation {cid} has no transcript text."}
+
+    session_date = (turns[0] or {}).get("created_at") if turns else None
+
+    # Structure (gpt-4o-1) + schema validation + Word generation
+    brd = structure_transcript(transcript, discussion_id=cid, session_date=session_date)
+    project = (brd.get("project") or {}).get("project_name") or "Untitled_Project"
+    save_brd(brd, project)
+
+    safe_project = "".join(c if c.isalnum() or c in "-_" else "_" for c in project)
+    docx_path = generate_docx(brd, f"BRD_{safe_project}")
+
+    # Publish under an unguessable token path (served by this process)
+    token = secrets.token_urlsafe(16)
+    dest_dir = DOWNLOAD_DIR / token
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest = dest_dir / Path(docx_path).name
+    shutil.copy2(docx_path, dest)
+    expires = datetime.now(timezone.utc) + timedelta(days=7)
+
+    statuses = {}
+    for item in brd.get("requirements") or []:
+        st = item.get("status") or "unknown"
+        statuses[st] = statuses.get(st, 0) + 1
+
+    url = f"{PUBLIC_BASE_URL}/files/{token}/{dest.name}"
+    log(f"generate -> OK conv={cid} project={project!r} url={url}")
+    return {
+        "ok": True,
+        "conversation_id": cid,
+        "project_name": project,
+        "download_url": url,
+        "turns": len(turns),
+        "requirement_statuses": statuses,
+        "note": "Draft document — statuses remain Pending Confirmation until "
+        "the Steering Committee approves. Do not present it as approved.",
+        "expires": expires.isoformat(),
+    }
+
+
+# ---------------------------------------------------------------------------
+# HTTP plumbing: key auth for /mcp, file serving for /files
+# ---------------------------------------------------------------------------
+
+_KEY_HEADERS = ("x-api-key", "api-key", "x-auth-token", "x-authorization")
+
+
+def _authorised(request: Request) -> bool:
+    if not API_KEY:  # fail closed — never run open
+        return False
+    for name in _KEY_HEADERS:
+        if request.headers.get(name, "") == API_KEY:
+            return True
+    auth = request.headers.get("authorization", "")
+    if auth in (f"Bearer {API_KEY}", f"ApiKey {API_KEY}"):
+        return True
+    return False
+
+
+async def _mcp_auth_middleware(request, call_next):
+    if request.url.path.startswith("/mcp"):
+        if not _authorised(request):
+            host = request.client.host if request.client else "?"
+            log(f"401 /mcp {request.method} from {host} (missing/bad key)")
+            return JSONResponse({"error": "unauthorised"}, status_code=401)
+        response = await call_next(request)
+        host = request.client.host if request.client else "?"
+        log(f"/mcp {request.method} from {host} -> {response.status_code}")
+        return response
+    return await call_next(request)
+
+
+async def _serve_file(request: Request) -> FileResponse:
+    token = request.path_params["token"]
+    name = request.path_params["name"]
+    # token + name are constrained — no path traversal possible
+    if not all(c.isalnum() or c in "-_" for c in token) or not all(
+        c.isalnum() or c in "-_." for c in name
+    ):
+        return JSONResponse({"error": "not found"}, status_code=404)
+    path = DOWNLOAD_DIR / token / name
+    if not path.is_file():
+        return JSONResponse({"error": "not found or expired"}, status_code=404)
+    log(f"download {name} ({path.stat().st_size} bytes)")
+    return FileResponse(path, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+
+
+from starlette.middleware.base import BaseHTTPMiddleware
+
+mcp_app = mcp.streamable_http_app()
+mcp_app.add_middleware(BaseHTTPMiddleware, dispatch=_mcp_auth_middleware)
+mcp_app.router.routes.insert(0, Route("/files/{token}/{name}", _serve_file))
+
+app = mcp_app  # uvicorn entry point
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    if not API_KEY:
+        sys.exit("MCP_API_KEY is required (fail closed). Set it and restart.")
+    print(f"BRD MCP server on :8000   public base: {PUBLIC_BASE_URL}")
+    print(f"  MCP endpoint : {PUBLIC_BASE_URL}/mcp   (key required)")
+    print(f"  Files        : {PUBLIC_BASE_URL}/files/<token>/BRD_*.docx")
+    uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")

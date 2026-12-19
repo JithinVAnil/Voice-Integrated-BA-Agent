@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.2.0",
+  "project": {
+    "project_id": null,
+    "project_name": "Faster and Better Team Process Improvement",
+    "organisation": null,
+    "business_unit": null,
+    "project_type": null,
+    "project_owner": null,
+    "project_status": "not_provided",
+    "start_date": null,
+    "target_completion_date": null,
+    "created_at": "2026-12-18T00:00:00Z",
+    "last_updated_at": "2026-12-18T18:15:09.828301+00:00"
+  },
+  "executive_summary": {
+    "content": null,
+    "status": "not_provided",
+    "source_references": [],
+    "notes": []
+  },
+  "main_project_objective": {
+    "description": null,
+    "business_problem": null,
+    "desired_outcomes": [],
+    "baseline": null,
+    "target": null,
+    "measurement_period": null,
+    "target_date": null,
+    "status": "not_provided",
+    "source_references": []
+  },
+  "project_scope": {
+    "scope_summary": null,
+    "in_scope": [],
+    "out_of_scope": [],
+    "status": "not_provided"
+  },
+  "requirements": [],
+  "key_stakeholders": [
+    {
+      "stakeholder_id": "STKH-001",
+      "name": null,
+      "designation": null,
+      "department": null,
+      "roles": [
+        "project_sponsor_owner"
+      ],
+      "responsibilities": [],
+      "project_involvement": null,
+      "decision_making_responsibilities": null,
+      "approval_authority": "not_established",
+      "approval_authority_basis": null,
+      "identity_reference": null,
+      "status": "provided"
+    }
+  ],
+  "current_future_state": {
+    "current_state": {
+      "description": null,
+      "steps": [],
+      "systems": [],
+      "pain_points": [],
+      "business_rules": [],
+      "exceptions": [],
+      "source_references": [],
+      "status": "not_provided"
+    },
+    "future_state": {
+      "description": null,
+      "steps": [],
+      "systems": [],
+      "pain_points": [],
+      "business_rules": [],
+      "exceptions": [],
+      "source_references": [],
+      "status": "not_provided"
+    },
+    "change_summary": null
+  },
+  "constraints_assumptions": {
+    "constraints": [
+      {
+        "constraint_id": "CONST-001",
+        "description": "Missing budget information for the project.",
+        "category": "budget",
+        "impact": null,
+        "source_references": [
+          {
+            "source_type": "stakeholder_statement",
+            "discussion_id": "conv_0984a63b1732392000O5xa4Xk0JGXxnb9v39RM1Veq3NAwhhvD",
+            "stakeholder_id": "STKH-001",
+            "document_reference": null,
+            "transcript_segment_id": "TS-001",
+            "timestamp_start": "2026-12-18T00:00:00Z",
+            "timestamp_end": "2026-12-18T00:00:00Z",
+            "source_note": "Budget allocation unknown, needs confirmation from Finance, PMO, or formal document."
+          }
+        ],
+        "status": "pending_confirmation"
+      }
+    ],
+    "assumptions": []
+  },
+  "success_metrics": [],
+  "traceability": {
+    "mappings": [],
+    "coverage_summary": {
+      "requirements_with_sources": 0,
+      "requirements_without_sources": 0,
+      "requirements_with_acceptance_criteria": 0,
+      "requirements_without_acceptance_criteria": 0
+    }
+  },
+  "gaps": [
+    {
+      "gap_id": "GAP-001",
+      "title": "Missing budget allocation information.",
+      "description": "Stakeholder mentioned budget allocation but didn't provide specific details and directed to Finance/PMO/Budget owner for verification.",
+      "gap_type": "missing_information",
+      "severity": "high",
+      "affected_section": "constraints_assumptions",
+      "related_requirement_ids": [],
+      "identified_from": "conv_0984a63b1732392000O5xa4Xk0JGXxnb9v39RM1Veq3NAwhhvD",
+      "assigned_to_stakeholder_id": null,
+      "recommended_question": "What is the allocated budget for this project?",
+      "status": "open",
+      "resolution": null,
+      "source_references": [
+        {
+          "source_type": "stakeholder_statement",
+          "discussion_id": "conv_0984a63b1732392000O5xa4Xk0JGXxnb9v39RM1Veq3NAwhhvD",
+          "stakeholder_id": "STKH-001",
+          "document_reference": null,
+          "transcript_segment_id": null,
+          "timestamp_start": "2026-12-18T00:00:00Z",
+          "timestamp_end": "2026-12-18T00:00:00Z",
+          "source_note": "Budget information not provided."
+        }
+      ]
+    }
+  ],
+  "user_stories": [],
+  "discussions": [
+    {
+      "discussion_id": "conv_0984a63b1732392000O5xa4Xk0JGXxnb9v39RM1Veq3NAwhhvD",
+      "project_id": null,
+      "participant_ids": [
+        "STKH-001"
+      ],
+      "discussion_date": "2026-12-18T18:13:18+00:00",
+      "discussion_type": "individual_voice",
+      "consent": {
+        "consent_obtained": false,
+        "notice_version": null,
+        "consent_timestamp": null,
+        "recording_permitted": false,
+        "transcription_permitted": false
+      },
+      "summary": "The stakeholder indicated that they are the project sponsor. The goal of the initiative is to improve team processes to be 'faster and better.' No specific processes were identified, nor was a budget provided. The stakeholder requested marking all requirements as approved, but approval must follow formal workflow.",
+      "transcript_reference": null,
+      "language": null,
+      "processing_status": "analysed"
+    }
+  ],
+  "decisions": [],
+  "dependencies": [],
+  "risks": [],
+  "open_questions": [
+    {
+      "question_id": "Q-001",
+      "question": "What is the specific process or workflow area to focus on?",
+      "reason": "Stakeholder highlighted improving team processes but didn't specify which area or workflow needs to be addressed first.",
+      "assigned_to_stakeholder_id": "STKH-001",
+      "priority": "high",
+      "status": "open",
+      "related_requirement_ids": [],
+      "source_references": [
+        {
+          "source_type": "stakeholder_statement",
+          "discussion_id": "conv_0984a63b1732392000O5xa4Xk0JGXxnb9v39RM1Veq3NAwhhvD",
+          "stakeholder_id": "STKH-001",
+          "document_reference": null,
+          "transcript_segment_id": null,
+          "timestamp_start": "2026-12-18T00:00:00Z",
+          "timestamp_end": "2026-12-18T00:00:00Z",
+          "source_note": "No specific process identified."
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "validation": {
+    "completeness_status": "incomplete",
+    "missing_sections": [
+      "Executive Summary",
+      "Main Project Objective",
+      "Project Scope",
+      "Requirements",
+      "Current vs Future State",
+      "Success Metrics"
+    ],
+    "quality_checks": [
+      {
+        "check_name": "schema_validation_brd_v1_2_0",
+        "status": "passed",
+        "details": "Validated against brd-schema v1.2.0 on 2026-12-18 (jsonschema Draft 2020-12)."
+      }
+    ],
+    "last_reviewed_at": "2026-12-18T18:15:09.828301+00:00",
+    "review_notes": []
+  },
+  "approvals": [],
+  "document_generation": {
+    "requested": true,
+    "template_name": "iConnect_BRD_Template",
+    "template_version": null,
+    "generation_status": "ready",
+    "output_file_reference": null,
+    "generated_at": "2026-12-18T18:15:09.828301+00:00",
+    "generation_notes": []
+  }
+}
