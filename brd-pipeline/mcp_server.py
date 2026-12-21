@@ -17,7 +17,7 @@ Tools exposed to the agent:
     generate_brd()               transcript -> BRD JSON -> .docx -> download link
 
 Auth: DefaultAzureCredential (az login locally / managed identity in Azure) for
-Foundry + gpt-4o-1; no API keys in code.
+Foundry + gpt-5-1; no API keys in code.
 """
 
 from __future__ import annotations
@@ -101,7 +101,7 @@ def generate_brd(conversation_id: str = "") -> dict:
     is still going. In the running case, call get_brd_result with the job_id to
     collect the document — do not treat "running" as a failure.
 
-    The pipeline pulls the transcript, structures it with gpt-4o-1, validates
+    The pipeline pulls the transcript, structures it with gpt-5-1, validates
     against the BRD JSON schema and fills the i-Connectresources Word template.
 
     If conversation_id is empty, the most recent completed conversation is
@@ -136,9 +136,9 @@ def generate_brd(conversation_id: str = "") -> dict:
         "job_id": job_id,
         "conversation_id": cid,
         "message": "Generation is still running. Call get_brd_result with this "
-        "job_id to collect the document (it usually finishes within "
-        "another 10-20 seconds). If it returns status=running, call "
-        "get_brd_result again — never report failure while status is running.",
+        "job_id to collect the document (typically another 1-3 minutes). If "
+        "it returns status=running, call get_brd_result again — keep polling "
+        "until it completes; never report failure while status is running.",
     }
 
 
@@ -173,7 +173,7 @@ def get_brd_result(job_id: str, wait_seconds: int = 20) -> dict:
 
 # ---------------------------------------------------------------------------
 # Background job plumbing — keeps every tool call well under Foundry's ~30s
-# MCP timeout while the full pipeline takes ~30-40s.
+# MCP timeout while the full pipeline takes ~110s (gpt-5-1 structuring).
 # ---------------------------------------------------------------------------
 
 _JOBS: dict[str, dict] = {}
@@ -244,7 +244,7 @@ def _generate_brd_blocking(cid: str) -> dict:
 
     session_date = (turns[0] or {}).get("created_at") if turns else None
 
-    # Structure (gpt-4o-1) + schema validation + Word generation
+    # Structure (gpt-5-1) + schema validation + Word generation
     brd = structure_transcript(transcript, discussion_id=cid, session_date=session_date)
     project = (brd.get("project") or {}).get("project_name") or "Untitled_Project"
     save_brd(brd, project)

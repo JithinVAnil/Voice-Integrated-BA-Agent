@@ -19,7 +19,7 @@ EMBEDDINGS_ENDPOINT = os.getenv(
     "BRD_EMBEDDINGS_ENDPOINT",
     "https://janil-6591-resource.services.ai.azure.com/embeddings",
 )
-CHAT_DEPLOYMENT = os.getenv("AZURE_FOUNDRY_DEPLOYMENT_NAME", "gpt-4o-1")
+CHAT_DEPLOYMENT = os.getenv("AZURE_FOUNDRY_DEPLOYMENT_NAME", "gpt-5-1")
 EMBEDDING_DEPLOYMENT = os.getenv("AZURE_FOUNDRY_EMBEDDING_DEPLOYMENT", "text-embedding-3-small")
 TOKEN_SCOPE = "https://ai.azure.com/.default"
 

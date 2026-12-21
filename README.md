@@ -24,7 +24,7 @@
 | **Frontend** | Next.js 15, React 19, TypeScript, Tailwind CSS |
 | **Backend** | Python, FastAPI, SQLAlchemy, Alembic |
 | **Database** | PostgreSQL + `pgvector` (SQLite supported for local dev/testing) |
-| **AI & Voice Platform** | Microsoft Foundry (`gpt-4o-1`, `text-embedding-3-small`, `voice-to-requirements-agent`) |
+| **AI & Voice Platform** | Microsoft Foundry (`gpt-realtime-2.1` voice, `gpt-5-1` structuring, `text-embedding-3-small`, `voice-to-requirements-agent`) |
 | **BRD Pipeline** | Python, `openai`, `azure-identity`, `azure-ai-projects`, `python-docx` |
 
 ---
@@ -160,7 +160,7 @@ Open a **second terminal** in the repository root and run:
 
 ### Step 6: Run the BRD Pipeline (`brd-pipeline/`)
 
-The `brd-pipeline` module converts a voice/text discussion transcript into structured BRD JSON and a `.docx` file using Microsoft Foundry (`gpt-4o-1`).
+The `brd-pipeline` module converts a voice/text discussion transcript into structured BRD JSON and a `.docx` file using Microsoft Foundry (`gpt-5-1`).
 
 Open a terminal in the repository root:
 

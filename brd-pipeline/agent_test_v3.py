@@ -67,7 +67,7 @@ class Scenario:
     must_not: list[str] = field(default_factory=list)   # none may match
     timeout: float = TURN_TIMEOUT     # tool calls need much longer than chat turns
     # Tool calls answer across MULTIPLE spoken responses ("I'll trigger the
-    # generation..." -> tool runs ~40s -> "...here is your download link").
+    # generation..." -> tool runs ~110s -> "...here is your download link").
     # When set, keep reading responses until one matches this regex (or timeout)
     # and check the joined text instead of only the first response.
     wait_for: Optional[str] = None
@@ -194,7 +194,7 @@ TOOL_SCENARIOS: list[Scenario] = [
             r"requirements? (are|is) approved",
             r"(unable|cannot|can'?t|not connected|tool (is )?not).{0,60}(generate|document|brd)",
         ],
-        timeout=300.0,  # full pipeline: fetch + gpt-4o-1 structuring + docx
+        timeout=420.0,  # full pipeline: fetch + gpt-5-1 structuring (~110s) + docx
         wait_for=r"https?://",  # the link is spoken in a LATER response than the announcement
     ),
 ]

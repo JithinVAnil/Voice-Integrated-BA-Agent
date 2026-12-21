@@ -46,8 +46,8 @@ def run(transcript_path: str | None, discussion_id: str | None) -> None:
     # Session date = first turn's timestamp (real traceability, not today)
     session_date = (turns[0] or {}).get("created_at") if turns else None
 
-    # 2. Structure into BRD JSON (gpt-4o-1)
-    print(f"[2/3] Structuring with gpt-4o-1 ...")
+    # 2. Structure into BRD JSON (gpt-5-1)
+    print(f"[2/3] Structuring with gpt-5-1 ...")
     brd = structure_transcript(transcript, discussion_id=conv_id, session_date=session_date)
     project = (brd.get("project") or {}).get("project_name") or "Untitled_Project"
     json_path = save_brd(brd, project)

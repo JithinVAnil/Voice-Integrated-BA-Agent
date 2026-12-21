@@ -1,6 +1,6 @@
-"""Step 2 — Structure a transcript into BRD JSON (schema v1.2.0) using gpt-4o-1.
+"""Step 2 — Structure a transcript into BRD JSON (schema v1.2.0) using gpt-5-1.
 
-Pipeline: transcript -> gpt-4o-1 -> schema_fill normalisation -> jsonschema
+Pipeline: transcript -> gpt-5-1 -> schema_fill normalisation -> jsonschema
 validation -> validated BRD JSON ready for generate_brd.py (Jithin's generator).
 
 Machine-owned fields (dates, discussion_id, coverage, completeness) are computed
@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from datetime import date
 from pathlib import Path
 
@@ -204,7 +205,7 @@ def structure_transcript(
     discussion_id: str | None = None,
     session_date: str | None = None,
 ) -> dict:
-    """Run gpt-4o-1 over the transcript and return validated BRD JSON (v1.2.0)."""
+    """Run gpt-5-1 over the transcript and return validated BRD JSON (v1.2.0)."""
     client = client or get_client()
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
 
@@ -213,6 +214,8 @@ def structure_transcript(
         today=today, discussion_id=discussion_id or "local-session"
     )
 
+    # Timing print lands in mcp_server.log when run inside a job thread.
+    _t0 = time.time()
     response = client.responses.create(
         model=CHAT_DEPLOYMENT,
         instructions=prompt,
@@ -221,7 +224,12 @@ def structure_transcript(
             f"Discussion transcript:\n{transcript_text}\n\n"
             "Return the BRD JSON object now."
         ),
+        # gpt-5 reasoning effort: "low" keeps structuring fast (~30-90s) and
+        # predictable. Default/medium effort let one call run 10+ minutes,
+        # which blew past the suite's 300s link wait (S11, 21 Dec).
+        reasoning={"effort": "low"},
     )
+    print(f"[structure] {CHAT_DEPLOYMENT} call: {time.time() - _t0:.1f}s")
     raw = _strip_fences(response.output_text)
 
     try:

@@ -12,7 +12,7 @@ Turns a completed voice-agent conversation into a branded BRD `.docx`.
         1. fetch_conversation.py   (local file ✅ / Foundry API ⏳ stub)
                                                    ▼
                                               raw transcript
-                                                   │  2. structure.py  (gpt-4o-1 → schema v1.2.0 JSON)
+                                                   │  2. structure.py  (gpt-5-1 → schema v1.2.0 JSON)
                                                    │     + schema_fill.py (normalise) + jsonschema (strict validate)
                                                    ▼
                                               BRD JSON (v1.2.0)
@@ -47,7 +47,7 @@ az login   # required: auth uses DefaultAzureCredential
 | Step | File | Status |
 |---|---|---|
 | 1. Fetch transcript | `fetch_conversation.py` | ✅ Local file **and** Foundry stored-conversation API (`--discussion <id>`); `python fetch_conversation.py` lists stored ids |
-| 2. Structure → JSON | `structure.py` + `schema_fill.py` | ✅ gpt-4o-1 → schema **v1.2.0**, strictly validated (jsonschema), dates/IDs/consent force-corrected in code |
+| 2. Structure → JSON | `structure.py` + `schema_fill.py` | ✅ gpt-5-1 → schema **v1.2.0**, strictly validated (jsonschema), dates/IDs/consent force-corrected in code |
 | 3. JSON → .docx | `generate_docx.py` → `generate_brd.py` | ✅ Jithin's generator + `template/iConnect_BRD_Template.docx` (verified: 0 leftover tokens) |
 
 ## JSON contract (handshake with Jithin)
