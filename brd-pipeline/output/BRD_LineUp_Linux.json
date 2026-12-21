@@ -10,32 +10,32 @@
     "project_status": "not_provided",
     "start_date": null,
     "target_completion_date": null,
-    "created_at": null,
-    "last_updated_at": "2026-12-21T03:49:25.574061+00:00"
+    "created_at": "2026-12-21T00:00:00Z",
+    "last_updated_at": "2026-12-21T10:04:59.321573+00:00"
   },
   "executive_summary": {
-    "content": "LineUp Linux is an MVP web application to support IPL auction decision-making for team managers and coaches by generating a shortlist of recommended players with reasons based on role fit, budget, availability, and past performance. Data will primarily come from a planned Cricbuzz integration, with a fallback to manual upload of existing historical datasets maintained by the organisation. Managers and coaches will have read-only access; only authorised IT/database admins can upload or update data. For MVP, CSV export is mandatory with specified fields, performance target is shortlist generation within 20–30 seconds, audit trail of data changes is required, and essential filters include availability, role, team, and age. Timeline and success metrics are not yet defined.",
+    "content": "LineUp Linux aims to help IPL team managers and coaches make better player-buying decisions during auctions by generating a shortlist of recommended players with transparent reasons (role fit, budget adherence, availability, and past performance). MVP will be a web application with read-only access for managers/coaches, restricted data upload for authorised IT/database admins, CSV export (with required fields), performance target of 20–30 seconds for shortlist generation, audit trail of data changes, and essential shortlist filters (availability, role, team, age). Data is planned from Cricbuzz; if unavailable, a manual upload of existing internal historical datasets will be used. Initial scope is IPL only, with future expansion to other leagues.",
     "status": "confirmed",
     "source_references": [
       {
         "source_type": "stakeholder_statement",
         "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-        "stakeholder_id": "STKH-001",
+        "stakeholder_id": "ST-001",
         "document_reference": null,
         "transcript_segment_id": null,
         "timestamp_start": null,
         "timestamp_end": null,
-        "source_note": "Stakeholder confirmed the summary as accurate."
+        "source_note": "Stakeholder confirmed summary as accurate."
       }
     ],
     "notes": []
   },
   "main_project_objective": {
-    "description": "Enable IPL team decision-makers to select the correct players during auctions via data-driven shortlist recommendations.",
-    "business_problem": "Teams sometimes purchase players who are not the correct fit for role, budget, availability, or past performance.",
+    "description": "Enable IPL auction decision-making by producing a shortlist of players that meet defined criteria and explaining the recommendation rationale.",
+    "business_problem": "Teams sometimes buy players who are not the correct fit for their needs during auctions.",
     "desired_outcomes": [
-      "Provide a shortlist of players with reasons aligned to role fit, budget, availability, and past performance.",
-      "Reduce incorrect player selections during IPL auctions."
+      "Provide shortlist recommendations with reasons during IPL auctions",
+      "Ensure recommendations consider role fit, budget, availability, and past performance"
     ],
     "baseline": null,
     "target": null,
@@ -46,179 +46,179 @@
       {
         "source_type": "stakeholder_statement",
         "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-        "stakeholder_id": "STKH-001",
+        "stakeholder_id": "ST-001",
         "document_reference": null,
         "transcript_segment_id": null,
         "timestamp_start": null,
         "timestamp_end": null,
-        "source_note": "Stakeholder defined the problem and desired capability for auctions."
+        "source_note": "Stated need to solve incorrect player selection; criteria listed."
       }
     ]
   },
   "project_scope": {
-    "scope_summary": "MVP scope: Web application for IPL auction support, generating player shortlists with reasons using data from Cricbuzz (planned) or manual uploads. Read-only access for managers/coaches; data upload restricted to authorised IT/database admins. CSV export with specific fields, audit trail, basic filters (availability, role, team, age), and performance target of 20–30 seconds for shortlist generation.",
+    "scope_summary": "MVP delivers a web application for IPL auctions providing player shortlists with reasons, read-only access for managers/coaches, admin-only data uploads, CSV export, filters (availability, role, team, age), audit trail, and performance within 20–30 seconds. Cricbuzz integration planned with manual data upload fallback.",
     "in_scope": [
       {
-        "item_id": "SCP-001",
-        "description": "MVP web application for IPL auctions with shortlist recommendations and reasons.",
-        "reason": "Primary user need during auctions.",
+        "item_id": "SCOPE-IN-001",
+        "description": "MVP web application for IPL auctions",
+        "reason": "Prioritised for first release",
         "status": "provided",
         "source_references": [
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Stakeholder defined shortlist with reasons."
+            "source_note": "MVP web app is necessary."
           }
         ]
       },
       {
-        "item_id": "SCP-002",
-        "description": "Read-only access for managers and coaches to view recommendations.",
-        "reason": "Prevent unapproved data changes during auctions.",
+        "item_id": "SCOPE-IN-002",
+        "description": "Shortlist generation with reasons (role fit, budget, availability, past performance)",
+        "reason": "Core business objective",
         "status": "provided",
         "source_references": [
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Stakeholder specified read-only for managers/coaches."
+            "source_note": "Defined 'correct player' criteria and shortlist output."
           }
         ]
       },
       {
-        "item_id": "SCP-003",
-        "description": "Authorised IT/database admins upload and update data.",
-        "reason": "Access control and data integrity.",
+        "item_id": "SCOPE-IN-003",
+        "description": "Read-only access for managers/coaches; upload/update by authorised IT/database admins only",
+        "reason": "Access control and data integrity",
         "status": "provided",
         "source_references": [
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Stakeholder restricted upload rights to authorised admins."
+            "source_note": "Explicitly stated roles and permissions."
           }
         ]
       },
       {
-        "item_id": "SCP-004",
-        "description": "CSV export with required fields: player name, age, role, recommended reasons, budget status, availability, key stats, past team.",
-        "reason": "Operational need during auctions.",
+        "item_id": "SCOPE-IN-004",
+        "description": "CSV export with required fields",
+        "reason": "Operational need during auctions",
         "status": "provided",
         "source_references": [
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Stakeholder stated CSV is mandatory with required fields."
+            "source_note": "CSV is mandatory for first release; fields enumerated."
           }
         ]
       },
       {
-        "item_id": "SCP-005",
-        "description": "Shortlist generation performance target within 20–30 seconds under normal conditions.",
-        "reason": "Time-sensitive auction operations.",
+        "item_id": "SCOPE-IN-005",
+        "description": "Shortlist filters: availability, role, team, age",
+        "reason": "Must-have filters for MVP",
         "status": "provided",
         "source_references": [
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Stakeholder specified 20–30 seconds."
+            "source_note": "Top filters chosen for MVP."
           }
         ]
       },
       {
-        "item_id": "SCP-006",
-        "description": "Filters for availability, role, team, and age.",
-        "reason": "Facilitate quick narrowing of shortlists.",
+        "item_id": "SCOPE-IN-006",
+        "description": "Performance: shortlist generation within 20–30 seconds",
+        "reason": "Time-sensitive auction use case",
         "status": "provided",
         "source_references": [
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Stakeholder selected must-have filters."
+            "source_note": "Explicit performance expectation provided."
           }
         ]
       },
       {
-        "item_id": "SCP-007",
-        "description": "Integration with Cricbuzz for IPL data (planned), with manual data upload fallback using internal datasets.",
-        "reason": "Ensure data availability for MVP.",
+        "item_id": "SCOPE-IN-007",
+        "description": "Data source plan: Cricbuzz integration; manual data upload fallback from internal datasets",
+        "reason": "Data availability dependency",
         "status": "provided",
         "source_references": [
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Stakeholder described data sources and fallback."
+            "source_note": "Cricbuzz planned; fallback confirmed."
           }
         ]
       }
     ],
     "out_of_scope": [
       {
-        "item_id": "SCP-OUT-001",
-        "description": "Support for non-IPL leagues in MVP.",
-        "reason": "Planned for future expansion beyond MVP.",
+        "item_id": "SCOPE-OUT-001",
+        "description": "Non-IPL leagues at MVP launch",
+        "reason": "Future expansion after IPL",
         "status": "provided",
         "source_references": [
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Stakeholder said IPL only for now, others later."
+            "source_note": "Start with IPL only; expand later."
           }
         ]
       },
       {
-        "item_id": "SCP-OUT-002",
-        "description": "Mobile app in MVP.",
-        "reason": "Mobile app planned post-MVP.",
+        "item_id": "SCOPE-OUT-002",
+        "description": "Mobile app at MVP launch",
+        "reason": "Planned post-MVP",
         "status": "provided",
         "source_references": [
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Stakeholder stated MVP is web app; mobile later."
+            "source_note": "Mobile app to follow MVP."
           }
         ]
       }
@@ -229,37 +229,38 @@
     {
       "requirement_id": "REQ-001",
       "title": "Generate shortlist with reasons based on defined criteria",
-      "description": "The system shall generate a shortlist of recommended players with explanations covering role fit, budget status, availability for all matches, and past performance.",
+      "description": "The system shall generate a shortlist of recommended players and display reasons including role fit, budget status, availability for all matches, and past performance.",
       "category": "functional",
-      "sub_category": "recommendations",
-      "business_justification": "Reduce incorrect player selections during IPL auctions.",
+      "sub_category": null,
+      "business_justification": "Improves accuracy of player selection during auctions.",
       "source_stakeholder_ids": [
-        "STKH-001"
+        "ST-001"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder defined 'correct player' criteria and need for shortlist with reasons."
+          "source_note": "Defined 'correct player' criteria and requested shortlist with reasons."
         }
       ],
       "priority": "Must Have",
-      "priority_rationale": "Core MVP capability for auctions.",
+      "priority_rationale": "Core to the business objective.",
       "sequence_or_phase": "MVP",
-      "dependencies": [
-        "DEP-001"
-      ],
+      "dependencies": [],
       "acceptance_criteria": [
-        "Given valid IPL data is available, when a user requests recommendations, then the system produces a shortlist with reasons including role fit, budget status, availability, and past performance.",
-        "Each recommended player includes at least one explicit reason."
+        "Given valid player data, when a user requests a shortlist, then the system displays recommended players with reasons including role fit, budget status, availability, and past performance.",
+        "Each recommended player shows at least one reason and indicates if all required criteria are met."
       ],
       "business_rules": [
-        "Recommendations must only include players meeting availability for all matches when such data indicates full availability."
+        "Role fit must match the target role.",
+        "Budget status must be within defined limits.",
+        "Availability must cover all matches.",
+        "Past performance must be considered from historical IPL data."
       ],
       "status": "confirmed",
       "approval_status": "not_submitted",
@@ -270,33 +271,71 @@
     },
     {
       "requirement_id": "REQ-002",
-      "title": "Restrict data upload/update to authorised IT/database admins",
-      "description": "Only authorised IT or database team administrators shall be able to upload or update data within the system.",
+      "title": "Read-only access for managers and coaches",
+      "description": "Managers and coaches shall have read-only access to view recommendations and shortlists in the MVP.",
       "category": "security",
       "sub_category": "access_control",
-      "business_justification": "Protect data integrity and enforce governance.",
+      "business_justification": "Prevents unauthorised data changes during auctions.",
       "source_stakeholder_ids": [
-        "STKH-001"
+        "ST-001"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder stated only authorised IT/database admins upload or update data."
+          "source_note": "Explicitly stated read-only access for managers/coaches."
         }
       ],
       "priority": "Must Have",
-      "priority_rationale": "Security and governance requirement for MVP.",
+      "priority_rationale": "Operational control and data integrity.",
       "sequence_or_phase": "MVP",
       "dependencies": [],
       "acceptance_criteria": [
-        "Non-admin users cannot access upload/update data functions.",
-        "Admin upload actions are authenticated and authorised."
+        "Managers and coaches cannot create, edit, or delete data.",
+        "Managers and coaches can view shortlists and recommendation reasons."
+      ],
+      "business_rules": [],
+      "status": "confirmed",
+      "approval_status": "not_submitted",
+      "related_user_story_ids": [
+        "US-001"
+      ],
+      "notes": []
+    },
+    {
+      "requirement_id": "REQ-003",
+      "title": "Restrict data upload to authorised IT/database admins",
+      "description": "Only authorised IT admins or database team members shall be able to upload or update player and historical data.",
+      "category": "security",
+      "sub_category": "access_control",
+      "business_justification": "Ensures data quality and governance.",
+      "source_stakeholder_ids": [
+        "ST-001"
+      ],
+      "source_references": [
+        {
+          "source_type": "stakeholder_statement",
+          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+          "stakeholder_id": "ST-001",
+          "document_reference": null,
+          "transcript_segment_id": null,
+          "timestamp_start": null,
+          "timestamp_end": null,
+          "source_note": "Data upload restricted to authorised admins/database team."
+        }
+      ],
+      "priority": "Must Have",
+      "priority_rationale": "Controls data integrity.",
+      "sequence_or_phase": "MVP",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Only users with admin role can access upload/update functions.",
+        "Non-admin users are blocked from data upload/update actions."
       ],
       "business_rules": [],
       "status": "confirmed",
@@ -307,147 +346,111 @@
       "notes": []
     },
     {
-      "requirement_id": "REQ-003",
-      "title": "Read-only access for managers and coaches",
-      "description": "Managers and coaches shall have read-only access limited to viewing recommendations and exports; they cannot modify or upload data.",
-      "category": "security",
-      "sub_category": "role_based_access",
-      "business_justification": "Prevent unintended data changes during auctions.",
+      "requirement_id": "REQ-004",
+      "title": "CSV export with required fields",
+      "description": "Provide CSV export of shortlist including required fields: player name, player age, player role, recommended reasons, budget status, availability, key stats, and past team.",
+      "category": "reporting",
+      "sub_category": "export",
+      "business_justification": "Supports offline review and auction operations.",
       "source_stakeholder_ids": [
-        "STKH-001"
+        "ST-001"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder confirmed managers/coaches read-only access."
+          "source_note": "CSV mandatory for first release; fields are required."
         }
       ],
       "priority": "Must Have",
-      "priority_rationale": "Access control for MVP.",
+      "priority_rationale": "Explicitly mandated for MVP.",
       "sequence_or_phase": "MVP",
       "dependencies": [],
       "acceptance_criteria": [
-        "Manager or coach role users cannot access any data upload or edit forms.",
-        "Manager or coach role users can view shortlists and export CSV."
+        "CSV export is available to read-only users.",
+        "CSV contains all required fields for each player record.",
+        "Export succeeds for the current shortlist without missing required fields."
       ],
       "business_rules": [],
       "status": "confirmed",
       "approval_status": "not_submitted",
       "related_user_story_ids": [
-        "US-001",
-        "US-003"
-      ],
-      "notes": []
-    },
-    {
-      "requirement_id": "REQ-004",
-      "title": "CSV export with required fields",
-      "description": "Provide CSV export including required fields: player name, player age, player role, recommended reasons, budget status, availability, key stats, and past team.",
-      "category": "reporting",
-      "sub_category": "export",
-      "business_justification": "Enable offline sharing and analysis during auctions.",
-      "source_stakeholder_ids": [
-        "STKH-001"
-      ],
-      "source_references": [
-        {
-          "source_type": "stakeholder_statement",
-          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
-          "document_reference": null,
-          "transcript_segment_id": null,
-          "timestamp_start": null,
-          "timestamp_end": null,
-          "source_note": "Stakeholder specified CSV as mandatory and all fields required."
-        }
-      ],
-      "priority": "Must Have",
-      "priority_rationale": "Stakeholder declared as required for first release.",
-      "sequence_or_phase": "MVP",
-      "dependencies": [],
-      "acceptance_criteria": [
-        "Exported CSV contains all specified fields for each recommended player.",
-        "CSV generation succeeds for shortlists up to the expected size without data loss."
-      ],
-      "business_rules": [
-        "All listed fields are mandatory; if a field is missing in source data, the export should indicate 'N/A' or a defined placeholder rather than omit the column."
-      ],
-      "status": "confirmed",
-      "approval_status": "not_submitted",
-      "related_user_story_ids": [
-        "US-003"
+        "US-003",
+        "US-001"
       ],
       "notes": []
     },
     {
       "requirement_id": "REQ-005",
-      "title": "Optional PDF export",
-      "description": "Provide an optional PDF export of the shortlist with the same fields as CSV.",
-      "category": "reporting",
-      "sub_category": "export",
-      "business_justification": "Facilitate readable sharing; not required for MVP.",
+      "title": "Shortlist generation within 20–30 seconds",
+      "description": "Under normal conditions, the system shall generate the shortlist within 20 to 30 seconds after inputs are provided.",
+      "category": "performance",
+      "sub_category": null,
+      "business_justification": "Auction workflows are time-sensitive.",
       "source_stakeholder_ids": [
-        "STKH-001"
+        "ST-001"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder mentioned CSV and/or PDF; CSV is mandatory for MVP."
+          "source_note": "Performance target stated as 20–30 seconds."
         }
       ],
-      "priority": "Could Have",
-      "priority_rationale": "Not required for MVP; possible later enhancement.",
-      "sequence_or_phase": "Post-MVP",
+      "priority": "High",
+      "priority_rationale": "Critical to usability during live auctions.",
+      "sequence_or_phase": "MVP",
       "dependencies": [],
       "acceptance_criteria": [
-        "PDF export mirrors CSV content and fields when implemented."
+        "Measured response time for shortlist generation is between 20 and 30 seconds for typical data volumes."
       ],
       "business_rules": [],
-      "status": "pending_clarification",
+      "status": "confirmed",
       "approval_status": "not_submitted",
-      "related_user_story_ids": [],
+      "related_user_story_ids": [
+        "US-001"
+      ],
       "notes": []
     },
     {
       "requirement_id": "REQ-006",
-      "title": "Shortlist generation performance",
-      "description": "The system shall generate the shortlist within 20–30 seconds under normal operating conditions.",
-      "category": "performance",
-      "sub_category": "response_time",
-      "business_justification": "Time sensitivity during live auctions.",
+      "title": "Provide shortlist filters: availability, role, team, age",
+      "description": "The shortlist UI shall allow users to filter by availability, role, team, and age.",
+      "category": "functional",
+      "sub_category": "filtering",
+      "business_justification": "Supports rapid narrowing of candidates during auctions.",
       "source_stakeholder_ids": [
-        "STKH-001"
+        "ST-001"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder defined 20–30 seconds expectation."
+          "source_note": "Must-have filters specified."
         }
       ],
       "priority": "Must Have",
-      "priority_rationale": "Explicit performance target for MVP.",
+      "priority_rationale": "Explicitly prioritised for MVP.",
       "sequence_or_phase": "MVP",
       "dependencies": [],
       "acceptance_criteria": [
-        "In staging conditions representative of normal load, 95% of shortlist requests complete within 30 seconds and 99% within 35 seconds."
+        "Users can apply each of the four filters independently.",
+        "Applying filters updates the shortlist accordingly."
       ],
       "business_rules": [],
       "status": "confirmed",
@@ -459,72 +462,108 @@
     },
     {
       "requirement_id": "REQ-007",
-      "title": "Audit trail for data changes",
-      "description": "Maintain an audit trail capturing who made data uploads/updates, when, and what changed.",
+      "title": "Simple username/password authentication",
+      "description": "The system shall provide simple username and password-based login for users.",
       "category": "security",
-      "sub_category": "audit_logging",
-      "business_justification": "Traceability and accountability for data integrity.",
+      "sub_category": "authentication",
+      "business_justification": "Basic access control for MVP without SSO.",
       "source_stakeholder_ids": [
-        "STKH-001"
+        "ST-001"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder agreed audit trail is required."
+          "source_note": "SSO not required; simple username/password sufficient."
         }
       ],
       "priority": "Must Have",
-      "priority_rationale": "Supports governance and rollback when needed.",
+      "priority_rationale": "Required to control access.",
       "sequence_or_phase": "MVP",
       "dependencies": [],
       "acceptance_criteria": [
-        "Each data upload/update event logs user ID, timestamp, and summary of changes.",
-        "Audit logs are immutable to non-admin users."
+        "Users can log in with username and password.",
+        "Unauthenticated users cannot access the application."
+      ],
+      "business_rules": [],
+      "status": "confirmed",
+      "approval_status": "not_submitted",
+      "related_user_story_ids": [],
+      "notes": []
+    },
+    {
+      "requirement_id": "REQ-008",
+      "title": "Cricbuzz data integration with manual upload fallback",
+      "description": "Integrate with Cricbuzz as the planned data source. If the license or integration is not available, allow manual upload of internal historical IPL datasets (including ball-by-ball and player stats).",
+      "category": "integration",
+      "sub_category": "data_source",
+      "business_justification": "Ensures data availability for recommendations.",
+      "source_stakeholder_ids": [
+        "ST-001"
+      ],
+      "source_references": [
+        {
+          "source_type": "stakeholder_statement",
+          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+          "stakeholder_id": "ST-001",
+          "document_reference": null,
+          "transcript_segment_id": null,
+          "timestamp_start": null,
+          "timestamp_end": null,
+          "source_note": "Planned Cricbuzz integration; fallback to internal data confirmed."
+        }
+      ],
+      "priority": "Should Have",
+      "priority_rationale": "Planned integration; fallback enables progress.",
+      "sequence_or_phase": "MVP",
+      "dependencies": [
+        "DEP-001"
+      ],
+      "acceptance_criteria": [
+        "System can ingest data from Cricbuzz when available.",
+        "System supports manual upload of internal datasets if Cricbuzz is unavailable."
       ],
       "business_rules": [],
       "status": "confirmed",
       "approval_status": "not_submitted",
       "related_user_story_ids": [
-        "US-004",
         "US-002"
       ],
       "notes": []
     },
     {
-      "requirement_id": "REQ-008",
-      "title": "Filters for availability, role, team, and age",
-      "description": "Provide shortlist filtering by player availability, role (e.g., batter, bowler, all-rounder), team, and age.",
+      "requirement_id": "REQ-009",
+      "title": "MVP delivered as a web application",
+      "description": "Deliver the MVP as a browser-based web application. Mobile app to follow post-MVP.",
       "category": "functional",
-      "sub_category": "search_filter",
-      "business_justification": "Quickly refine candidate lists during auctions.",
+      "sub_category": "platform",
+      "business_justification": "Focuses scope for initial release.",
       "source_stakeholder_ids": [
-        "STKH-001"
+        "ST-001"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder chose top filters for MVP."
+          "source_note": "MVP web app is necessary; mobile later."
         }
       ],
       "priority": "Must Have",
-      "priority_rationale": "Stakeholder marked as must-have filters.",
+      "priority_rationale": "Explicit MVP decision.",
       "sequence_or_phase": "MVP",
       "dependencies": [],
       "acceptance_criteria": [
-        "Users can apply filters for availability, role, team, and age to the shortlist.",
-        "Applying any combination of these filters updates the shortlist accordingly."
+        "Users can access the system via a web browser."
       ],
       "business_rules": [],
       "status": "confirmed",
@@ -535,71 +574,34 @@
       "notes": []
     },
     {
-      "requirement_id": "REQ-009",
-      "title": "MVP platform: Web application",
-      "description": "The MVP shall be delivered as a web application accessible via browser.",
-      "category": "non_functional",
-      "sub_category": "platform",
-      "business_justification": "Prioritise delivery speed and broad accessibility; mobile app can follow later.",
+      "requirement_id": "REQ-010",
+      "title": "Audit trail for data changes",
+      "description": "Maintain an audit trail recording data changes to uploaded datasets and the identity of the user who made each change.",
+      "category": "security",
+      "sub_category": "audit",
+      "business_justification": "Supports traceability and governance of data updates.",
       "source_stakeholder_ids": [
-        "STKH-001"
+        "ST-001"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder stated MVP is web app; mobile later."
+          "source_note": "Stakeholder agreed to keep an audit trail ('of course')."
         }
       ],
       "priority": "Must Have",
-      "priority_rationale": "Explicit MVP platform choice.",
+      "priority_rationale": "Explicitly requested.",
       "sequence_or_phase": "MVP",
       "dependencies": [],
       "acceptance_criteria": [
-        "MVP is accessible on modern web browsers per project compatibility definition."
-      ],
-      "business_rules": [],
-      "status": "confirmed",
-      "approval_status": "not_submitted",
-      "related_user_story_ids": [],
-      "notes": []
-    },
-    {
-      "requirement_id": "REQ-010",
-      "title": "Data integration with Cricbuzz and manual upload fallback",
-      "description": "Integrate with Cricbuzz for IPL data (player stats, availability, ball-by-ball, matches). If integration is unavailable, allow manual upload of internal historical and player data.",
-      "category": "integration",
-      "sub_category": "data_source",
-      "business_justification": "Ensure reliable data availability to power recommendations.",
-      "source_stakeholder_ids": [
-        "STKH-001"
-      ],
-      "source_references": [
-        {
-          "source_type": "stakeholder_statement",
-          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
-          "document_reference": null,
-          "transcript_segment_id": null,
-          "timestamp_start": null,
-          "timestamp_end": null,
-          "source_note": "Stakeholder planned Cricbuzz integration and confirmed manual data fallback."
-        }
-      ],
-      "priority": "Must Have",
-      "priority_rationale": "Data is essential for recommendations.",
-      "sequence_or_phase": "MVP",
-      "dependencies": [
-        "DEP-001"
-      ],
-      "acceptance_criteria": [
-        "System can ingest required datasets from Cricbuzz when available.",
-        "Admins can manually upload internal datasets if the integration is not available."
+        "Each data change is logged with timestamp, user identity, and change details.",
+        "Audit logs can be retrieved by authorised admins."
       ],
       "business_rules": [],
       "status": "confirmed",
@@ -611,46 +613,84 @@
     },
     {
       "requirement_id": "REQ-011",
-      "title": "User authentication with username and password",
-      "description": "Provide simple username/password authentication for system access.",
-      "category": "security",
-      "sub_category": "authentication",
-      "business_justification": "Control access to recommendations and data functions.",
+      "title": "Limit initial scope to IPL",
+      "description": "At MVP launch, the system shall support IPL auctions only.",
+      "category": "business",
+      "sub_category": "scope",
+      "business_justification": "Phased rollout starting with IPL.",
       "source_stakeholder_ids": [
-        "STKH-001"
+        "ST-001"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder stated simple username/password is sufficient for now."
+          "source_note": "Start with IPL; plan to expand later."
         }
       ],
       "priority": "Must Have",
-      "priority_rationale": "Baseline security requirement.",
+      "priority_rationale": "Explicit MVP constraint.",
       "sequence_or_phase": "MVP",
       "dependencies": [],
       "acceptance_criteria": [
-        "Users can sign in with username and password.",
-        "Only authenticated users can access recommendations or export features."
+        "System data and configuration are limited to IPL at MVP."
       ],
       "business_rules": [],
       "status": "confirmed",
       "approval_status": "not_submitted",
       "related_user_story_ids": [
-        "US-005"
+        "US-001",
+        "US-002",
+        "US-003"
+      ],
+      "notes": []
+    },
+    {
+      "requirement_id": "REQ-012",
+      "title": "Identify primary users as managers and coaches",
+      "description": "Managers and coaches are the primary end users interacting with the system during auctions.",
+      "category": "business",
+      "sub_category": "stakeholders",
+      "business_justification": "Defines target user group for MVP features and UI.",
+      "source_stakeholder_ids": [
+        "ST-001"
+      ],
+      "source_references": [
+        {
+          "source_type": "stakeholder_statement",
+          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+          "stakeholder_id": "ST-001",
+          "document_reference": null,
+          "transcript_segment_id": null,
+          "timestamp_start": null,
+          "timestamp_end": null,
+          "source_note": "Managers and coaches identified as users."
+        }
+      ],
+      "priority": "High",
+      "priority_rationale": "Guides UX and permissions.",
+      "sequence_or_phase": "MVP",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "User roles for managers and coaches exist in the system."
+      ],
+      "business_rules": [],
+      "status": "confirmed",
+      "approval_status": "not_submitted",
+      "related_user_story_ids": [
+        "US-001"
       ],
       "notes": []
     }
   ],
   "key_stakeholders": [
     {
-      "stakeholder_id": "STKH-001",
+      "stakeholder_id": "ST-001",
       "name": "Naman Pandey",
       "designation": "Project Sponsor",
       "department": "IT",
@@ -658,11 +698,10 @@
         "project_sponsor_owner"
       ],
       "responsibilities": [
-        "Provide project vision and objectives",
-        "Confirm MVP scope and priorities"
+        "Project sponsor guidance"
       ],
-      "project_involvement": "Sponsor for LineUp Linux",
-      "decision_making_responsibilities": "Guidance on MVP scope and constraints",
+      "project_involvement": null,
+      "decision_making_responsibilities": null,
       "approval_authority": "not_established",
       "approval_authority_basis": null,
       "identity_reference": null,
@@ -671,10 +710,9 @@
   ],
   "current_future_state": {
     "current_state": {
-      "description": "Managers and coaches currently use spreadsheets only for auction decisions.",
+      "description": "Managers and coaches currently use spreadsheets for player targeting decisions.",
       "steps": [
-        "Collect data manually in spreadsheets",
-        "Discuss and decide on players during auction"
+        "Collect and review player information in spreadsheets"
       ],
       "systems": [
         "Spreadsheets"
@@ -686,54 +724,92 @@
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder said it is spreadsheet-only at present."
+          "source_note": "Current process: spreadsheet-only."
         }
       ],
       "status": "provided"
     },
     "future_state": {
-      "description": "Web app provides data-driven shortlist recommendations for IPL auctions.",
+      "description": "Web application providing shortlist recommendations for IPL auctions with filters, export, and read-only access for managers/coaches.",
       "steps": [
-        "Admin uploads or integrates data (Cricbuzz or manual)",
-        "Managers/coaches sign in and view shortlist",
-        "Apply filters (availability, role, team, age)",
-        "Export shortlist to CSV"
+        "Authorised admins upload/update data",
+        "Managers/coaches log in to view shortlist",
+        "Apply filters and export shortlist to CSV"
       ],
       "systems": [
-        "LineUp Linux web application"
+        "LineUp Linux Web Application"
       ],
       "pain_points": [],
       "business_rules": [
-        "Only authorised admins can upload/update data",
-        "Managers/coaches have read-only access"
+        "Shortlist uses role fit, budget, availability, and past performance criteria"
       ],
       "exceptions": [
-        "If integration unavailable, use manual data upload"
+        "If Cricbuzz integration is unavailable, manual data upload is used"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder described MVP flow and constraints."
+          "source_note": "Future state features and data plan captured."
         }
       ],
       "status": "provided"
     },
-    "change_summary": "Shift from manual spreadsheet-based decisions to a web app with data-backed recommendations, filters, and exports."
+    "change_summary": "Transition from spreadsheets to a web application with governed data uploads, recommendation shortlists with reasons, filtering, export, and audit trail."
   },
   "constraints_assumptions": {
-    "constraints": [],
-    "assumptions": []
+    "constraints": [
+      {
+        "constraint_id": "CON-001",
+        "description": "Initial operational scope limited to IPL at MVP launch.",
+        "category": "operational",
+        "impact": "Reduces complexity; defers other leagues to later phases.",
+        "source_references": [
+          {
+            "source_type": "stakeholder_statement",
+            "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+            "stakeholder_id": "ST-001",
+            "document_reference": null,
+            "transcript_segment_id": null,
+            "timestamp_start": null,
+            "timestamp_end": null,
+            "source_note": "Start with IPL; expand later."
+          }
+        ],
+        "status": "provided"
+      }
+    ],
+    "assumptions": [
+      {
+        "assumption_id": "ASM-001",
+        "description": "If Cricbuzz data integration is delayed, internal historical datasets will be sufficient for MVP via manual upload.",
+        "owner_to_confirm": null,
+        "validation_due_date": null,
+        "source_references": [
+          {
+            "source_type": "stakeholder_statement",
+            "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+            "stakeholder_id": "ST-001",
+            "document_reference": null,
+            "transcript_segment_id": null,
+            "timestamp_start": null,
+            "timestamp_end": null,
+            "source_note": "Manual upload fallback confirmed."
+          }
+        ],
+        "status": "proposed"
+      }
+    ]
   },
   "success_metrics": [],
   "traceability": {
@@ -745,23 +821,20 @@
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Shortlist with reasons based on defined criteria."
+            "source_note": "Shortlist with reasons and criteria."
           }
         ],
         "related_gap_ids": [],
         "related_user_story_ids": [
           "US-001"
         ],
-        "related_decision_ids": [
-          "DEC-001",
-          "DEC-003"
-        ],
-        "verification_method": "Functional testing with sample datasets",
+        "related_decision_ids": [],
+        "verification_method": "Functional testing against criteria",
         "notes": []
       },
       {
@@ -771,22 +844,20 @@
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Only authorised admins upload/update data."
+            "source_note": "Read-only access for managers/coaches."
           }
         ],
         "related_gap_ids": [],
         "related_user_story_ids": [
-          "US-002"
+          "US-001"
         ],
-        "related_decision_ids": [
-          "DEC-004"
-        ],
-        "verification_method": "Role-based access control testing",
+        "related_decision_ids": [],
+        "verification_method": "Role-based access test",
         "notes": []
       },
       {
@@ -796,23 +867,20 @@
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Managers/coaches read-only access."
+            "source_note": "Only authorised admins/database team upload/update data."
           }
         ],
         "related_gap_ids": [],
         "related_user_story_ids": [
-          "US-001",
-          "US-003"
+          "US-002"
         ],
-        "related_decision_ids": [
-          "DEC-004"
-        ],
-        "verification_method": "Role-based access control testing",
+        "related_decision_ids": [],
+        "verification_method": "Permission checks on upload/update endpoints",
         "notes": []
       },
       {
@@ -822,22 +890,21 @@
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "CSV export mandatory for MVP with specified fields."
+            "source_note": "CSV export mandatory; fields enumerated."
           }
         ],
         "related_gap_ids": [],
         "related_user_story_ids": [
-          "US-003"
+          "US-003",
+          "US-001"
         ],
-        "related_decision_ids": [
-          "DEC-002"
-        ],
-        "verification_method": "Export content validation",
+        "related_decision_ids": [],
+        "verification_method": "Export functional test and schema validation",
         "notes": []
       },
       {
@@ -847,18 +914,20 @@
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "PDF mentioned as possible export format."
+            "source_note": "Performance expectation 20–30 seconds."
           }
         ],
         "related_gap_ids": [],
-        "related_user_story_ids": [],
+        "related_user_story_ids": [
+          "US-001"
+        ],
         "related_decision_ids": [],
-        "verification_method": "N/A (post-MVP)",
+        "verification_method": "Performance testing with representative data",
         "notes": []
       },
       {
@@ -868,22 +937,20 @@
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Performance target 20–30 seconds."
+            "source_note": "Filters required: availability, role, team, age."
           }
         ],
         "related_gap_ids": [],
         "related_user_story_ids": [
           "US-001"
         ],
-        "related_decision_ids": [
-          "DEC-003"
-        ],
-        "verification_method": "Performance testing",
+        "related_decision_ids": [],
+        "verification_method": "UI filter functionality testing",
         "notes": []
       },
       {
@@ -893,21 +960,18 @@
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Audit trail required."
+            "source_note": "Simple username/password sufficient."
           }
         ],
         "related_gap_ids": [],
-        "related_user_story_ids": [
-          "US-004",
-          "US-002"
-        ],
+        "related_user_story_ids": [],
         "related_decision_ids": [],
-        "verification_method": "Audit log inspection",
+        "verification_method": "Authentication flow test",
         "notes": []
       },
       {
@@ -917,60 +981,12 @@
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Filters selected for MVP."
-          }
-        ],
-        "related_gap_ids": [],
-        "related_user_story_ids": [
-          "US-001"
-        ],
-        "related_decision_ids": [
-          "DEC-005"
-        ],
-        "verification_method": "Functional UI testing",
-        "notes": []
-      },
-      {
-        "mapping_id": "MAP-REQ-009",
-        "requirement_id": "REQ-009",
-        "source_references": [
-          {
-            "source_type": "stakeholder_statement",
-            "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
-            "document_reference": null,
-            "transcript_segment_id": null,
-            "timestamp_start": null,
-            "timestamp_end": null,
-            "source_note": "MVP platform decided as web app."
-          }
-        ],
-        "related_gap_ids": [],
-        "related_user_story_ids": [],
-        "related_decision_ids": [
-          "DEC-001"
-        ],
-        "verification_method": "Deployment environment verification",
-        "notes": []
-      },
-      {
-        "mapping_id": "MAP-REQ-010",
-        "requirement_id": "REQ-010",
-        "source_references": [
-          {
-            "source_type": "stakeholder_statement",
-            "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
-            "document_reference": null,
-            "transcript_segment_id": null,
-            "timestamp_start": null,
-            "timestamp_end": null,
-            "source_note": "Cricbuzz integration with manual fallback."
+            "source_note": "Cricbuzz planned; manual fallback confirmed."
           }
         ],
         "related_gap_ids": [],
@@ -982,33 +998,106 @@
         "notes": []
       },
       {
+        "mapping_id": "MAP-REQ-009",
+        "requirement_id": "REQ-009",
+        "source_references": [
+          {
+            "source_type": "stakeholder_statement",
+            "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+            "stakeholder_id": "ST-001",
+            "document_reference": null,
+            "transcript_segment_id": null,
+            "timestamp_start": null,
+            "timestamp_end": null,
+            "source_note": "MVP web app first; mobile later."
+          }
+        ],
+        "related_gap_ids": [],
+        "related_user_story_ids": [
+          "US-001"
+        ],
+        "related_decision_ids": [
+          "DEC-001"
+        ],
+        "verification_method": "Deployment verification in web environment",
+        "notes": []
+      },
+      {
+        "mapping_id": "MAP-REQ-010",
+        "requirement_id": "REQ-010",
+        "source_references": [
+          {
+            "source_type": "stakeholder_statement",
+            "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+            "stakeholder_id": "ST-001",
+            "document_reference": null,
+            "transcript_segment_id": null,
+            "timestamp_start": null,
+            "timestamp_end": null,
+            "source_note": "Audit trail requested."
+          }
+        ],
+        "related_gap_ids": [],
+        "related_user_story_ids": [
+          "US-002"
+        ],
+        "related_decision_ids": [],
+        "verification_method": "Audit log inspection",
+        "notes": []
+      },
+      {
         "mapping_id": "MAP-REQ-011",
         "requirement_id": "REQ-011",
         "source_references": [
           {
             "source_type": "stakeholder_statement",
             "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-            "stakeholder_id": "STKH-001",
+            "stakeholder_id": "ST-001",
             "document_reference": null,
             "transcript_segment_id": null,
             "timestamp_start": null,
             "timestamp_end": null,
-            "source_note": "Simple username/password authentication requested."
+            "source_note": "IPL-only at launch."
           }
         ],
         "related_gap_ids": [],
         "related_user_story_ids": [
-          "US-005"
+          "US-001",
+          "US-002",
+          "US-003"
         ],
         "related_decision_ids": [],
-        "verification_method": "Authentication flow testing",
+        "verification_method": "Configuration and data scope review",
+        "notes": []
+      },
+      {
+        "mapping_id": "MAP-REQ-012",
+        "requirement_id": "REQ-012",
+        "source_references": [
+          {
+            "source_type": "stakeholder_statement",
+            "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+            "stakeholder_id": "ST-001",
+            "document_reference": null,
+            "transcript_segment_id": null,
+            "timestamp_start": null,
+            "timestamp_end": null,
+            "source_note": "Managers and coaches as users."
+          }
+        ],
+        "related_gap_ids": [],
+        "related_user_story_ids": [
+          "US-001"
+        ],
+        "related_decision_ids": [],
+        "verification_method": "User role configuration review",
         "notes": []
       }
     ],
     "coverage_summary": {
-      "requirements_with_sources": 11,
+      "requirements_with_sources": 12,
       "requirements_without_sources": 0,
-      "requirements_with_acceptance_criteria": 11,
+      "requirements_with_acceptance_criteria": 12,
       "requirements_without_acceptance_criteria": 0
     }
   },
@@ -1016,107 +1105,137 @@
     {
       "gap_id": "GAP-001",
       "title": "Success metrics not defined",
-      "description": "Stakeholder did not provide measurable success metrics for MVP.",
+      "description": "No measurable success metrics were provided for MVP.",
       "gap_type": "unconfirmed_metric",
       "severity": "medium",
       "affected_section": "success_metrics",
       "related_requirement_ids": [],
-      "identified_from": "Stakeholder deferred question on success metrics.",
-      "assigned_to_stakeholder_id": "STKH-001",
-      "recommended_question": "Which measurable outcomes (e.g., reduction in wrong picks, time saved) and targets should define MVP success?",
+      "identified_from": "Stakeholder deferred the question.",
+      "assigned_to_stakeholder_id": "ST-001",
+      "recommended_question": "What measurable outcomes (e.g., reduction in incorrect picks, time saved) define MVP success and target values?",
       "status": "open",
       "resolution": null,
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder asked to skip success metrics."
+          "source_note": "Stakeholder said they did not have an answer."
         }
       ]
     },
     {
       "gap_id": "GAP-002",
-      "title": "Shortlist input parameters not defined",
-      "description": "Inputs that managers/coaches provide to generate the shortlist (e.g., target role, budget) were skipped.",
+      "title": "Inputs for shortlist generation not specified",
+      "description": "The exact user inputs required to generate the shortlist (e.g., target role, budget) were not defined.",
       "gap_type": "missing_information",
       "severity": "high",
       "affected_section": "requirements",
       "related_requirement_ids": [
-        "REQ-001",
-        "REQ-008"
+        "REQ-001"
       ],
-      "identified_from": "Stakeholder asked to skip the question on inputs.",
-      "assigned_to_stakeholder_id": "STKH-001",
-      "recommended_question": "What inputs should users provide to drive recommendations (e.g., target role, remaining budget, preferred attributes)?",
+      "identified_from": "Stakeholder requested to skip this question.",
+      "assigned_to_stakeholder_id": "ST-001",
+      "recommended_question": "Which input parameters should the user provide to generate recommendations (e.g., role, budget, strategy constraints)?",
       "status": "open",
       "resolution": null,
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder skipped inputs question."
+          "source_note": "Stakeholder skipped the inputs question."
         }
       ]
     },
     {
       "gap_id": "GAP-003",
-      "title": "Current process pain points not documented",
-      "description": "Stakeholder deferred discussion on pain points with the current spreadsheet-based approach.",
+      "title": "Current pain points not captured",
+      "description": "Pain points with the current spreadsheet process were deferred.",
       "gap_type": "missing_information",
       "severity": "low",
       "affected_section": "current_future_state",
       "related_requirement_ids": [],
-      "identified_from": "Stakeholder asked to skip pain-point details.",
-      "assigned_to_stakeholder_id": "STKH-001",
-      "recommended_question": "What are the main pain points with spreadsheets (speed, consistency, analytics, collaboration)?",
+      "identified_from": "Stakeholder requested to skip this discussion.",
+      "assigned_to_stakeholder_id": "ST-001",
+      "recommended_question": "What are the biggest issues with spreadsheets (speed, consistency, analytics, collaboration)?",
       "status": "open",
       "resolution": null,
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Pain-point details postponed."
+          "source_note": "Stakeholder asked to skip pain points."
         }
       ]
     },
     {
       "gap_id": "GAP-004",
-      "title": "Timeline not set",
-      "description": "No target launch date or milestones were defined.",
+      "title": "Timeline not defined",
+      "description": "There is no target date or milestones for MVP or subsequent releases.",
       "gap_type": "missing_information",
-      "severity": "low",
+      "severity": "medium",
       "affected_section": "project",
       "related_requirement_ids": [],
-      "identified_from": "Stakeholder stated no target date yet.",
-      "assigned_to_stakeholder_id": "STKH-001",
-      "recommended_question": "Is there a desired MVP target window or key event to align with?",
+      "identified_from": "Stakeholder indicated no target date.",
+      "assigned_to_stakeholder_id": "ST-001",
+      "recommended_question": "What is the desired target date or milestone plan for MVP and later phases?",
       "status": "open",
       "resolution": null,
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "No target date provided."
+          "source_note": "No target date known; wants to start."
+        }
+      ]
+    },
+    {
+      "gap_id": "GAP-005",
+      "title": "Data formats and validation rules not defined",
+      "description": "Specific data schemas, formats, and validation rules for uploads/integration were not discussed.",
+      "gap_type": "missing_information",
+      "severity": "high",
+      "affected_section": "requirements",
+      "related_requirement_ids": [
+        "REQ-003",
+        "REQ-008",
+        "REQ-010",
+        "REQ-004"
+      ],
+      "identified_from": "Open items noted for SME/DB admin follow-up.",
+      "assigned_to_stakeholder_id": null,
+      "recommended_question": "What are the required data fields, formats, and validation rules for player and historical datasets?",
+      "status": "open",
+      "resolution": null,
+      "source_references": [
+        {
+          "source_type": "stakeholder_statement",
+          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+          "stakeholder_id": "ST-001",
+          "document_reference": null,
+          "transcript_segment_id": null,
+          "timestamp_start": null,
+          "timestamp_end": null,
+          "source_note": "Agent suggested SME/DB admin for data rules; stakeholder ended session."
         }
       ]
     }
@@ -1126,19 +1245,24 @@
       "user_story_id": "US-001",
       "title": "View shortlist with reasons and filter results",
       "user_role": "Manager/Coach",
-      "want": "to view a shortlist of recommended players with reasons and filter by availability, role, team, and age",
-      "so_that": "I can quickly identify suitable players during the auction",
-      "story_statement": "As a Manager/Coach, I want to view a shortlist with reasons and filter it, so that I can quickly identify suitable players during the auction.",
+      "want": "to see a shortlist of recommended players with clear reasons",
+      "so_that": "I can make informed auction decisions quickly",
+      "story_statement": "As a Manager/Coach, I want to view a shortlist with reasons and filter by availability, role, team, and age, so that I can quickly identify the right players.",
       "related_requirement_ids": [
         "REQ-001",
         "REQ-006",
-        "REQ-008",
-        "REQ-003"
+        "REQ-009",
+        "REQ-004",
+        "REQ-011",
+        "REQ-002",
+        "REQ-012",
+        "REQ-005"
       ],
       "acceptance_criteria": [
-        "Shortlist displays reasons for each recommended player.",
+        "Shortlist displays for IPL context with reasons per player.",
         "Filters for availability, role, team, and age are available and functional.",
-        "Shortlist generation completes within 30 seconds under normal conditions."
+        "CSV export is available from the shortlist view.",
+        "Response time for generating shortlist is within 20–30 seconds."
       ],
       "priority": "Must Have",
       "dependencies": [],
@@ -1146,12 +1270,12 @@
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Derived from requirements for shortlist, filters, and performance."
+          "source_note": "Shortlist with reasons, filters, IPL scope, CSV export, performance target."
         }
       ],
       "status": "confirmed",
@@ -1160,32 +1284,36 @@
     },
     {
       "user_story_id": "US-002",
-      "title": "Upload data manually when integration is unavailable",
-      "user_role": "IT Admin/Database Admin",
-      "want": "to upload internal IPL datasets manually",
-      "so_that": "the system can generate recommendations without the Cricbuzz integration",
-      "story_statement": "As an IT Admin, I want to upload internal datasets manually, so that the system can function if the Cricbuzz integration is unavailable.",
+      "title": "Upload and govern data with audit trail",
+      "user_role": "IT Admin/Database Team",
+      "want": "to upload or update player and historical data with proper access control",
+      "so_that": "the system uses accurate and traceable data for recommendations",
+      "story_statement": "As an IT Admin/Database Team member, I want to upload or update datasets and have an audit trail, so that data changes are controlled and traceable.",
       "related_requirement_ids": [
+        "REQ-003",
         "REQ-010",
-        "REQ-002",
-        "REQ-007"
+        "REQ-008",
+        "REQ-011"
       ],
       "acceptance_criteria": [
-        "Upload function is accessible only to authorised admin users.",
-        "Uploaded data is validated and logged in the audit trail."
+        "Only authorised admin users can upload/update data.",
+        "Each data change is recorded with user, timestamp, and change details.",
+        "Manual data upload works when external integration is unavailable."
       ],
       "priority": "Must Have",
-      "dependencies": [],
+      "dependencies": [
+        "DEP-001"
+      ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Manual fallback and access control confirmed by stakeholder."
+          "source_note": "Data upload restrictions, audit trail, and fallback described."
         }
       ],
       "status": "confirmed",
@@ -1196,80 +1324,16 @@
       "user_story_id": "US-003",
       "title": "Export shortlist to CSV with required fields",
       "user_role": "Manager/Coach",
-      "want": "to export the shortlist to CSV with required fields",
-      "so_that": "I can share or analyse it offline during auctions",
-      "story_statement": "As a Manager/Coach, I want to export the shortlist to CSV with required fields, so that I can share or analyse it offline during auctions.",
+      "want": "to export the shortlist to a CSV file with specific fields",
+      "so_that": "I can share or analyse the shortlist outside the system during auctions",
+      "story_statement": "As a Manager/Coach, I want to export the shortlist to CSV including name, age, role, recommended reasons, budget status, availability, key stats, and past team, so that I can use it in offline workflows.",
       "related_requirement_ids": [
         "REQ-004",
-        "REQ-003"
-      ],
-      "acceptance_criteria": [
-        "CSV includes player name, age, role, recommended reasons, budget status, availability, key stats, and past team.",
-        "Export is available to read-only users."
-      ],
-      "priority": "Must Have",
-      "dependencies": [],
-      "source_references": [
-        {
-          "source_type": "stakeholder_statement",
-          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
-          "document_reference": null,
-          "transcript_segment_id": null,
-          "timestamp_start": null,
-          "timestamp_end": null,
-          "source_note": "CSV fields and must-have status provided by stakeholder."
-        }
-      ],
-      "status": "confirmed",
-      "approval_status": "not_submitted",
-      "notes": []
-    },
-    {
-      "user_story_id": "US-004",
-      "title": "Review audit trail of data changes",
-      "user_role": "IT Admin/Compliance",
-      "want": "to view an audit trail of data uploads and updates",
-      "so_that": "I can trace who changed what and when",
-      "story_statement": "As an IT Admin, I want to view an audit trail of data uploads and updates, so that I can trace who changed what and when.",
-      "related_requirement_ids": [
-        "REQ-007"
-      ],
-      "acceptance_criteria": [
-        "Audit trail shows user, timestamp, and change summary for each data update.",
-        "Audit entries are immutable to non-admin users."
-      ],
-      "priority": "Must Have",
-      "dependencies": [],
-      "source_references": [
-        {
-          "source_type": "stakeholder_statement",
-          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
-          "document_reference": null,
-          "transcript_segment_id": null,
-          "timestamp_start": null,
-          "timestamp_end": null,
-          "source_note": "Audit trail requested by stakeholder."
-        }
-      ],
-      "status": "confirmed",
-      "approval_status": "not_submitted",
-      "notes": []
-    },
-    {
-      "user_story_id": "US-005",
-      "title": "Sign in with username and password",
-      "user_role": "User",
-      "want": "to sign in using a username and password",
-      "so_that": "I can securely access the system",
-      "story_statement": "As a User, I want to sign in using a username and password, so that I can securely access the system.",
-      "related_requirement_ids": [
         "REQ-011"
       ],
       "acceptance_criteria": [
-        "Successful login grants access to authorised features based on role.",
-        "Failed login attempts are handled securely."
+        "CSV export button is available on the shortlist page.",
+        "Exported CSV contains all required fields for each listed player."
       ],
       "priority": "Must Have",
       "dependencies": [],
@@ -1277,12 +1341,12 @@
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder requested simple username/password authentication."
+          "source_note": "CSV export required fields and priority."
         }
       ],
       "status": "confirmed",
@@ -1295,7 +1359,7 @@
       "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
       "project_id": null,
       "participant_ids": [
-        "STKH-001"
+        "ST-001"
       ],
       "discussion_date": "2026-12-17T15:07:34+00:00",
       "discussion_type": "individual_voice",
@@ -1306,7 +1370,7 @@
         "recording_permitted": true,
         "transcription_permitted": true
       },
-      "summary": "Stakeholder (project sponsor from IT) defined MVP scope and key requirements for LineUp Linux: IPL-focused recommendation web app with read-only access for managers/coaches, admin-only data uploads, CSV export with specified fields, performance target of 20–30 seconds, audit trail, filters (availability, role, team, age), and planned Cricbuzz integration with manual fallback. Success metrics, shortlist input parameters, detailed pain points, and timeline remain open.",
+      "summary": "Stakeholder (project sponsor) defined MVP scope and key requirements for LineUp Linux focused on IPL auction recommendations, access control, export, filters, performance, data source plans with fallback, and platform decisions. Several items deferred.",
       "transcript_reference": null,
       "language": "en",
       "processing_status": "analysed"
@@ -1315,101 +1379,41 @@
   "decisions": [
     {
       "decision_id": "DEC-001",
-      "description": "MVP platform will be a web application; mobile app later.",
+      "description": "MVP will be delivered as a web application; mobile app to follow post-MVP.",
       "decision_date": null,
-      "made_by_stakeholder_id": "STKH-001",
+      "made_by_stakeholder_id": "ST-001",
       "authority_confirmed": false,
       "status": "confirmed",
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder stated MVP is web, mobile later."
+          "source_note": "Stakeholder: MVP web app is necessary; mobile later."
         }
       ]
     },
     {
       "decision_id": "DEC-002",
-      "description": "CSV export is mandatory for first release with specified required fields; PDF optional.",
+      "description": "CSV export is mandatory for the first release and must include specified fields.",
       "decision_date": null,
-      "made_by_stakeholder_id": "STKH-001",
+      "made_by_stakeholder_id": "ST-001",
       "authority_confirmed": false,
       "status": "confirmed",
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder specified CSV must-have, all fields required."
-        }
-      ]
-    },
-    {
-      "decision_id": "DEC-003",
-      "description": "Shortlist generation target performance set to within 20–30 seconds.",
-      "decision_date": null,
-      "made_by_stakeholder_id": "STKH-001",
-      "authority_confirmed": false,
-      "status": "confirmed",
-      "source_references": [
-        {
-          "source_type": "stakeholder_statement",
-          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
-          "document_reference": null,
-          "transcript_segment_id": null,
-          "timestamp_start": null,
-          "timestamp_end": null,
-          "source_note": "Stakeholder quantified 'few seconds' to 20–30 seconds."
-        }
-      ]
-    },
-    {
-      "decision_id": "DEC-004",
-      "description": "Managers and coaches will have read-only access; only authorised IT/database admins can upload/update data.",
-      "decision_date": null,
-      "made_by_stakeholder_id": "STKH-001",
-      "authority_confirmed": false,
-      "status": "confirmed",
-      "source_references": [
-        {
-          "source_type": "stakeholder_statement",
-          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
-          "document_reference": null,
-          "transcript_segment_id": null,
-          "timestamp_start": null,
-          "timestamp_end": null,
-          "source_note": "Access roles stated by stakeholder."
-        }
-      ]
-    },
-    {
-      "decision_id": "DEC-005",
-      "description": "MVP filters will include availability, role, team, and age.",
-      "decision_date": null,
-      "made_by_stakeholder_id": "STKH-001",
-      "authority_confirmed": false,
-      "status": "confirmed",
-      "source_references": [
-        {
-          "source_type": "stakeholder_statement",
-          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
-          "document_reference": null,
-          "transcript_segment_id": null,
-          "timestamp_start": null,
-          "timestamp_end": null,
-          "source_note": "Stakeholder selected top filters."
+          "source_note": "Stakeholder: CSV for first release; all fields required."
         }
       ]
     }
@@ -1417,24 +1421,23 @@
   "dependencies": [
     {
       "dependency_id": "DEP-001",
-      "description": "Cricbuzz data integration for IPL datasets (player stats, availability, ball-by-ball, matches); manual upload fallback if unavailable.",
+      "description": "External data source integration with Cricbuzz for IPL player and historical data.",
       "dependency_type": "external",
       "related_requirement_ids": [
-        "REQ-001",
-        "REQ-010"
+        "REQ-008"
       ],
-      "owner_stakeholder_id": "STKH-001",
+      "owner_stakeholder_id": "ST-001",
       "status": "identified",
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder identified Cricbuzz as planned source and manual fallback."
+          "source_note": "Planned to contact Cricbuzz; fallback available."
         }
       ]
     }
@@ -1442,55 +1445,54 @@
   "risks": [],
   "open_questions": [
     {
-      "question_id": "Q-001",
-      "question": "What measurable success metrics and targets will define MVP success (e.g., reduction in wrong picks, time saved, satisfaction scores)?",
-      "reason": "Success metrics not provided.",
-      "assigned_to_stakeholder_id": "STKH-001",
-      "priority": "high",
+      "question_id": "OQ-001",
+      "question": "What measurable success metrics will define MVP success (e.g., reduction in incorrect picks, time saved)?",
+      "reason": "Success metrics were deferred.",
+      "assigned_to_stakeholder_id": "ST-001",
+      "priority": "medium",
       "status": "open",
       "related_requirement_ids": [],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder deferred success metrics."
+          "source_note": "Stakeholder skipped the success metrics question."
         }
       ]
     },
     {
-      "question_id": "Q-002",
-      "question": "Which user inputs should drive the recommendation engine for generating shortlists (e.g., target role, budget constraints, strategy preferences)?",
-      "reason": "Shortlist input parameters were skipped.",
-      "assigned_to_stakeholder_id": "STKH-001",
+      "question_id": "OQ-002",
+      "question": "Which exact inputs should users provide to generate the shortlist (e.g., target role, budget, strategy constraints)?",
+      "reason": "Recommendation input parameters were skipped.",
+      "assigned_to_stakeholder_id": "ST-001",
       "priority": "high",
       "status": "open",
       "related_requirement_ids": [
-        "REQ-001",
-        "REQ-008"
+        "REQ-001"
       ],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder skipped user input details."
+          "source_note": "Stakeholder asked to skip inputs and finish."
         }
       ]
     },
     {
-      "question_id": "Q-003",
-      "question": "What are the main pain points with the current spreadsheet-based approach?",
-      "reason": "Pain-point details deferred.",
-      "assigned_to_stakeholder_id": "STKH-001",
+      "question_id": "OQ-003",
+      "question": "What are the key pain points with the current spreadsheet process?",
+      "reason": "Pain point discussion was deferred.",
+      "assigned_to_stakeholder_id": "ST-001",
       "priority": "low",
       "status": "open",
       "related_requirement_ids": [],
@@ -1498,33 +1500,59 @@
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Stakeholder asked to skip pain-point discussion."
+          "source_note": "Stakeholder asked to skip pain-point details."
         }
       ]
     },
     {
-      "question_id": "Q-004",
-      "question": "Is there a target timeline or event to align MVP delivery with (e.g., next IPL auction cycle)?",
-      "reason": "No target date provided.",
-      "assigned_to_stakeholder_id": "STKH-001",
-      "priority": "low",
+      "question_id": "OQ-004",
+      "question": "What is the target date or milestones for MVP and subsequent releases?",
+      "reason": "Timeline not defined.",
+      "assigned_to_stakeholder_id": "ST-001",
+      "priority": "medium",
       "status": "open",
       "related_requirement_ids": [],
       "source_references": [
         {
           "source_type": "stakeholder_statement",
           "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
-          "stakeholder_id": "STKH-001",
+          "stakeholder_id": "ST-001",
           "document_reference": null,
           "transcript_segment_id": null,
           "timestamp_start": null,
           "timestamp_end": null,
-          "source_note": "Timeline not defined."
+          "source_note": "Stakeholder: no target date yet."
+        }
+      ]
+    },
+    {
+      "question_id": "OQ-005",
+      "question": "What are the required data schemas and validation rules for uploads and integration?",
+      "reason": "Data format and validation details were not discussed.",
+      "assigned_to_stakeholder_id": null,
+      "priority": "high",
+      "status": "open",
+      "related_requirement_ids": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-008",
+        "REQ-010"
+      ],
+      "source_references": [
+        {
+          "source_type": "stakeholder_statement",
+          "discussion_id": "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp",
+          "stakeholder_id": "ST-001",
+          "document_reference": null,
+          "transcript_segment_id": null,
+          "timestamp_start": null,
+          "timestamp_end": null,
+          "source_note": "Agent suggested involving SME/DB admin for these details."
         }
       ]
     }
@@ -1533,7 +1561,6 @@
   "validation": {
     "completeness_status": "incomplete",
     "missing_sections": [
-      "Constraints and Assumptions",
       "Success Metrics"
     ],
     "quality_checks": [
@@ -1543,8 +1570,11 @@
         "details": "Validated against brd-schema v1.2.0 on 2026-12-21 (jsonschema Draft 2020-12)."
       }
     ],
-    "last_reviewed_at": "2026-12-21T03:49:25.574061+00:00",
-    "review_notes": []
+    "last_reviewed_at": "2026-12-21T10:04:59.321573+00:00",
+    "review_notes": [
+      "Stakeholder confirmed summary accuracy.",
+      "Multiple items deferred and marked as gaps/open questions."
+    ]
   },
   "approvals": [],
   "document_generation": {
@@ -1553,7 +1583,7 @@
     "template_version": null,
     "generation_status": "ready",
     "output_file_reference": null,
-    "generated_at": "2026-12-21T03:49:25.574061+00:00",
+    "generated_at": "2026-12-21T10:04:59.321573+00:00",
     "generation_notes": []
   }
 }

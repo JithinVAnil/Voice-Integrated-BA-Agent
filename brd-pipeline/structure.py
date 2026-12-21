@@ -100,8 +100,23 @@ HARD RULES
 
 def get_client() -> OpenAI:
     """Authenticated OpenAI client bound to the Foundry endpoint."""
-    token_provider = get_bearer_token_provider(DefaultAzureCredential(), TOKEN_SCOPE)
-    return OpenAI(base_url=FOUNDRY_ENDPOINT, api_key=token_provider)
+    provider = get_bearer_token_provider(DefaultAzureCredential(), TOKEN_SCOPE)
+
+    def _provider_with_retry(*_args, **_kwargs) -> str:
+        # The az CLI spawn can fail transiently under system load (AV/file-lock
+        # contention on az.cmd) - retry hard so one bad spawn never kills a job.
+        last_exc: Exception | None = None
+        for attempt in range(4):
+            try:
+                return provider()
+            except Exception as exc:  # noqa: BLE001 - any auth error is retryable here
+                last_exc = exc
+                time.sleep(1.5 * (attempt + 1))
+        raise RuntimeError(
+            f"token acquisition failed after 4 attempts: {last_exc}"
+        ) from last_exc
+
+    return OpenAI(base_url=FOUNDRY_ENDPOINT, api_key=_provider_with_retry)
 
 
 def _strip_fences(raw: str) -> str:
