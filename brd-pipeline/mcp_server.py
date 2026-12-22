@@ -22,6 +22,7 @@ Foundry + gpt-5-1; no API keys in code.
 
 from __future__ import annotations
 
+import json
 import os
 import secrets
 import shutil
@@ -154,6 +155,151 @@ def generate_brd(conversation_id: str = "", transcript_text: str = "") -> dict:
         "it returns status=running, call get_brd_result again — keep polling "
         "until it completes; never report failure while status is running.",
     }
+
+
+@mcp.tool()
+def load_previous_interview(query: str = "", conversation_id: str = "", limit: int = 5) -> dict:
+    """Load a PREVIOUS interview so this session can continue it.
+
+    Use this when the stakeholder wants to carry on an earlier conversation —
+    "continue yesterday's Lineup Linux interview", "I want to add something to
+    the Lineup Linux BRD", "same project as last time". An in-progress session
+    has no memory of earlier ones, so the earlier transcript must be loaded
+    explicitly.
+
+    Arguments:
+      query          project name or keywords to search for (preferred).
+      conversation_id  exact id, if the stakeholder gave one.
+      limit          how many recent conversations to scan (1-10).
+
+    Returns:
+      On a match: conversation_id, created_at, project_hints, turn count and
+      `transcript_text` — the full conversation, speaker-labelled, ready to be
+      quoted back and later passed to generate_brd as transcript_text.
+
+      If nothing matches: `matched: false` plus `candidates` (id, created_at,
+      excerpt) so the stakeholder can be asked which one they mean. Never guess.
+
+    Read-only: this never generates a document and never modifies anything.
+    """
+    cid = (conversation_id or "").strip()
+    q = (query or "").strip()
+    limit = max(1, min(int(limit or 5), 10))
+    t0 = time.monotonic()
+    log(f"load_previous_interview ENTER query={q!r} conversation_id={cid!r} limit={limit}")
+
+    if cid:
+        try:
+            turns = fetch_conversation(cid)
+        except Exception as exc:
+            log(f"load_previous_interview FAIL (conversation_id): {exc}")
+            return {"ok": False, "matched": False, "error": str(exc)}
+        res = _previous_result(cid, turns, matched_on="conversation_id")
+        log(f"load_previous_interview EXIT in {time.monotonic() - t0:.1f}s")
+        return res
+
+    candidates = list_conversations(limit=limit)
+    completed = [c for c in candidates if "COMPLETED" in str(c.get("status", "")).upper()]
+    log(
+        f"load_previous_interview: {len(candidates)} listed, {len(completed)} completed, "
+        f"{time.monotonic() - t0:.1f}s elapsed"
+    )
+    if not completed:
+        return {
+            "ok": True,
+            "matched": False,
+            "message": "No completed interviews are stored yet.",
+            "candidates": candidates,
+        }
+
+    # Generic words the stakeholder naturally adds ("continue yesterday's
+    # Lineup Linux interview") must not have to appear in the transcript.
+    stop = {
+        "the", "and", "for", "you", "your", "our", "was", "were", "with",
+        "yesterday", "today", "earlier", "previous", "interview", "project",
+        "continue", "resume", "carry", "please", "from", "that", "this",
+        "have", "has", "had", "want", "give", "take", "add", "more", "some",
+        "thing", "things", "brd", "document", "conversation", "session",
+        "same", "product", "name", "about", "what", "which", "when", "then",
+        "back", "again", "rest", "left", "remaining",
+    }
+    needle = [
+        t for t in q.lower().replace("-", " ").split()
+        if len(t) > 2 and t not in stop
+    ]
+    scanned, errs = [], []
+    for conv in completed:
+        if len(scanned) >= limit:
+            break
+        try:
+            turns = fetch_conversation(conv["id"])
+        except Exception as exc:
+            errs.append(f"{conv['id']}: {exc}")
+            log(f"load_previous_interview: fetch failed {conv['id']}: {exc}")
+            continue
+        scanned.append((conv, turns))
+        if not needle:
+            continue
+        blob = transcript_to_text(turns).lower()
+        if all(t in blob for t in needle):
+            log(f"load_previous_interview: matched {conv['id']} on {q!r}")
+            res = _previous_result(conv["id"], turns, matched_on=q)
+            log(f"load_previous_interview EXIT in {time.monotonic() - t0:.1f}s")
+            return res
+
+    # No text match — if only one interview exists, that is almost certainly it.
+    if len(scanned) == 1:
+        conv, turns = scanned[0]
+        log(f"load_previous_interview: sole completed interview {conv['id']}")
+        res = _previous_result(conv["id"], turns, matched_on="only completed interview")
+        log(f"load_previous_interview EXIT in {time.monotonic() - t0:.1f}s")
+        return res
+
+    log(f"load_previous_interview: no match for {q!r} ({len(scanned)} scanned)")
+    return {
+        "ok": True,
+        "matched": False,
+        "message": (
+            f"No stored interview matched {q!r}. Ask the stakeholder which project "
+            "they mean, or pass their answer back as conversation_id. "
+            "Never invent a previous interview."
+        ),
+        "query": q,
+        "candidates": [
+            {
+                "conversation_id": c["id"],
+                "created_at": c.get("created_at"),
+                "excerpt": transcript_to_text(t)[:200].replace("\n", " "),
+            }
+            for c, t in scanned
+        ],
+        "errors": errs[:3],
+    }
+
+
+def _previous_result(cid: str, turns: list[dict], matched_on: str) -> dict:
+    text = transcript_to_text(turns)
+    if not text.strip():
+        return {"ok": False, "matched": False, "error": f"Conversation {cid} has no transcript text."}
+    result = {
+        "ok": True,
+        "matched": True,
+        "matched_on": matched_on,
+        "conversation_id": cid,
+        "created_at": (turns[0] or {}).get("created_at"),
+        "turns": len(turns),
+        "transcript_text": text,
+        "note": (
+            "This is the earlier interview. Do not re-ask what it already covers. "
+            "To generate later, pass this transcript_text (plus anything added now) "
+            "to generate_brd."
+        ),
+    }
+    log(
+        f"load_previous_interview -> {cid}: {len(turns)} turns, "
+        f"text={len(text)} chars, payload={len(json.dumps(result))} chars"
+    )
+    return result
 
 
 @mcp.tool()

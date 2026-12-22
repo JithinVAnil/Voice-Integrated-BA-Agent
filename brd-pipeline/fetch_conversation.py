@@ -122,18 +122,29 @@ def fetch_conversation(discussion_id: str) -> list[dict]:
 
 
 def list_conversations(limit: int = 10) -> list[dict]:
-    """Discover stored conversation ids (for picking a --discussion value)."""
+    """Discover stored conversation ids (for picking a --discussion value).
+
+    `limit` must be enforced HERE: iterating the SDK page object auto-pages
+    through the entire history (134 conversations took ~38s), which blows the
+    Foundry tool-call timeout and makes the agent report the tool as failed.
+    """
     client = _open_client()
     try:
-        page = client.voice_agents.conversations.list(AGENT_NAME, limit=limit, order="desc")
-        return [
-            {
-                "id": c.id,
-                "status": str(getattr(c, "status", None)),
-                "created_at": _iso(getattr(c, "created_at", None)),
-            }
-            for c in page
-        ]
+        page = client.voice_agents.conversations.list(
+            AGENT_NAME, limit=max(1, int(limit)), order="desc"
+        )
+        out = []
+        for c in page:  # newest first; stop at `limit`
+            out.append(
+                {
+                    "id": c.id,
+                    "status": str(getattr(c, "status", None)),
+                    "created_at": _iso(getattr(c, "created_at", None)),
+                }
+            )
+            if len(out) >= max(1, int(limit)):
+                break
+        return out
     finally:
         client.close()
 
