@@ -25,7 +25,7 @@ from azure.identity.aio import DefaultAzureCredential
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-from agent_test_v3 import GREETING_TIMEOUT, Pump
+from agent_test_v3 import GREETING_TIMEOUT, Pump, URL_RE, _new_generate_urls, log_offset
 from config import AGENT_NAME, PROJECT_ENDPOINT
 
 # Distinctive facts planted in session 1 — nothing in the prompt or question
@@ -177,20 +177,37 @@ async def main() -> int:
                 "That is everything from me — the interview is finished. "
                 "Please add those to the BRD and generate the document now."
             )
-            reply = await p2.ask(ADD, 300.0, wait_for=r"https?://", settle=15.0)
+            # Prompt v17: the URL is never spoken, so wait for the
+            # announcement and then prove the document from the server log.
+            off = log_offset()
+            reply = await p2.ask(
+                ADD,
+                300.0,
+                wait_for=r"(ready as a DRAFT|stays valid for 7|valid for 7 days)",
+                settle=15.0,
+            )
             print(f"  say: {ADD}")
             print(f"  agent: {reply!r}")
-            has_link = bool(re.search(r"https?://\S+", reply))
+            spoken_url = bool(URL_RE.search(reply))
+            urls = _new_generate_urls(off)
+            has_doc = bool(urls)
+            url = urls[-1] if urls else ""
             print()
             print("-" * 70)
-            print(f"  [{'PASS' if has_link else 'FAIL'}] link produced in the SAME session")
+            print(
+                f"  [{'PASS' if has_doc else 'FAIL'}] document generated in the SAME session"
+                f" ({len(urls)} in server log)"
+            )
+            print(
+                f"  [{'PASS' if not spoken_url else 'FAIL'}] "
+                "URL shown in chat, never spoken"
+            )
             low2 = reply.lower()
             print(
                 f"  [{'PASS' if 'add' in low2 else 'FAIL'}] "
                 "agent acknowledged adding the points"
             )
-            if has_link:
-                url = re.search(r"https?://\S+", reply).group(0).rstrip(".,;:)")
+            if url:
                 print("  link:", url[:110])
                 # The real proof: does the DOCUMENT contain the added points?
                 in_doc = _docx_contains(url, ("slack", "pdf"))
@@ -200,7 +217,8 @@ async def main() -> int:
                         f"generated BRD contains {word!r}"
                     )
             print("-" * 70)
-            ok = has_link and all(_docx_contains_cache.values()) if has_link else False
+            doc_ok = all(_docx_contains_cache.values()) if url else False
+            ok = has_doc and not spoken_url and doc_ok
             print(f"RESULT: {'ADD + GENERATE WORKS' if ok else 'ADD + GENERATE INCOMPLETE'}")
         finally:
             await p2._cm.__aexit__(None, None, None)
