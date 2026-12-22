@@ -93,26 +93,34 @@ def list_recent_conversations(limit: int = 5) -> dict:
 
 
 @mcp.tool()
-def generate_brd(conversation_id: str = "") -> dict:
-    """Start generating the BRD Word document from a stored interview conversation.
+def generate_brd(conversation_id: str = "", transcript_text: str = "") -> dict:
+    """Start generating the BRD Word document from an interview conversation.
 
     Returns EITHER the final result (with the download link) when the pipeline
     finishes within ~24 seconds, OR {"status": "running", "job_id": ...} if it
     is still going. In the running case, call get_brd_result with the job_id to
     collect the document — do not treat "running" as a failure.
 
-    The pipeline pulls the transcript, structures it with gpt-5-1, validates
-    against the BRD JSON schema and fills the i-Connectresources Word template.
+    TWO WAYS TO SUPPLY THE CONVERSATION — pick the first that applies:
 
-    If conversation_id is empty, the most recent completed conversation is
-    used. Only call this after the voice session has ended — an in-progress
-    conversation is not stored yet.
+    1. transcript_text (PREFERRED, works DURING the live session): paste the
+       conversation so far as plain text, one line per turn, speaker-labelled
+       exactly as exchanged, e.g. "STAKEHOLDER: ...\\nAI_AGENT: ...". An
+       in-progress conversation cannot be fetched from the server yet, so this
+       is the only way to generate while the session is still open.
+    2. conversation_id (only after the session has ended): pass a stored
+       conversation id, or leave BOTH arguments empty to use the most recent
+       completed conversation.
+
+    The pipeline structures the transcript with gpt-5-1, validates it against
+    the BRD JSON schema and fills the i-Connectresources Word template.
 
     The document is a DRAFT: every requirement status stays Pending
     Confirmation until the Steering Committee approves. Never present the
     output as approved.
     """
     cid = (conversation_id or "").strip()
+    text = (transcript_text or "").strip()
     job_id = "job_" + secrets.token_urlsafe(9)
     _JOBS[job_id] = {
         "status": "running",
@@ -121,10 +129,16 @@ def generate_brd(conversation_id: str = "") -> dict:
         "result": None,
     }
     thread = threading.Thread(
-        target=_run_job, args=(job_id, cid), daemon=True, name=f"brd-{job_id}"
+        target=_run_job,
+        args=(job_id, cid, text),
+        daemon=True,
+        name=f"brd-{job_id}",
     )
     thread.start()
-    log(f"job {job_id} started (conv={cid or '<most recent>'})")
+    log(
+        f"job {job_id} started "
+        f"({'inline transcript' if text else 'conv=' + (cid or '<most recent>')})"
+    )
 
     # Wait for completion, but never hold the tool call longer than ~24s —
     # Foundry's MCP client times out at ~30s and would report a failure.
@@ -190,10 +204,10 @@ def _wait_for_job(job_id: str, seconds: float) -> bool:
     return job["status"] != "running"
 
 
-def _run_job(job_id: str, cid: str) -> None:
+def _run_job(job_id: str, cid: str, transcript_text: str = "") -> None:
     job = _JOBS[job_id]
     try:
-        job["result"] = _generate_brd_blocking(cid)
+        job["result"] = _generate_brd_blocking(cid, transcript_text)
         job["status"] = "done" if job["result"].get("ok") else "failed"
     except Exception as exc:  # never let a job die silently
         job["status"] = "failed"
@@ -210,10 +224,60 @@ def _run_job(job_id: str, cid: str) -> None:
     )
 
 
-def _generate_brd_blocking(cid: str) -> dict:
-    """The original synchronous pipeline (runs inside a job thread)."""
-    # Pick the conversation: explicit id, else most recent completed one.
-    if not cid:
+def _turns_from_text(text: str) -> list[dict]:
+    """Parse an agent-supplied inline transcript into pipeline turns.
+
+    Accepts the canonical "SPEAKER: content" line format (what
+    `transcript_to_text` produces) and falls back to treating the whole block
+    as a single stakeholder utterance if no speaker labels are present.
+    """
+    turns: list[dict] = []
+    speaker_alias = {
+        "stakeholder": "STAKEHOLDER",
+        "user": "STAKEHOLDER",
+        "participant": "STAKEHOLDER",
+        "ai_agent": "AI_AGENT",
+        "agent": "AI_AGENT",
+        "assistant": "AI_AGENT",
+        "ai": "AI_AGENT",
+    }
+    current: dict | None = None
+    for raw in text.splitlines():
+        line = raw.rstrip()
+        if not line.strip():
+            continue
+        head, sep, rest = line.partition(":")
+        speaker = speaker_alias.get(head.strip().lower()) if sep else None
+        if speaker:
+            if current:
+                turns.append(current)
+            current = {"speaker": speaker, "content": rest.strip(), "created_at": None}
+        elif current is not None:
+            current["content"] += "\n" + line.strip()
+    if current:
+        turns.append(current)
+
+    if not turns:  # no labels at all — keep the content rather than drop it
+        turns = [{"speaker": "STAKEHOLDER", "content": text.strip(), "created_at": None}]
+    return [t for t in turns if t["content"].strip()]
+
+
+def _generate_brd_blocking(cid: str, transcript_text: str = "") -> dict:
+    """The original synchronous pipeline (runs inside a job thread).
+
+    Two sources, in priority order:
+      1. `transcript_text` — passed inline by the agent. Used for SAME-SESSION
+         generation: an in-progress conversation cannot be fetched from
+         Foundry yet (verified 22 Dec 2026 — status IN_PROGRESS, no items).
+      2. `cid` / most recent completed conversation — the original path.
+    """
+    if transcript_text.strip():
+        # Inline transcript supplied by the agent — no server round-trip.
+        turns = _turns_from_text(transcript_text)
+        cid = cid or "inline-session"
+        log(f"inline transcript accepted ({len(turns)} turns)")
+    elif not cid:
+        # Pick the conversation: explicit id, else most recent completed one.
         candidates = list_conversations(limit=10)
         errors = []
         for conv in candidates:
@@ -245,7 +309,9 @@ def _generate_brd_blocking(cid: str) -> dict:
     session_date = (turns[0] or {}).get("created_at") if turns else None
 
     # Structure (gpt-5-1) + schema validation + Word generation
-    brd = structure_transcript(transcript, discussion_id=cid, session_date=session_date)
+    brd = structure_transcript(
+        transcript, discussion_id=cid, session_date=session_date
+    )
     project = (brd.get("project") or {}).get("project_name") or "Untitled_Project"
     save_brd(brd, project)
 
@@ -324,7 +390,16 @@ async def _serve_file(request: Request) -> FileResponse:
     if not path.is_file():
         return JSONResponse({"error": "not found or expired"}, status_code=404)
     log(f"download {name} ({path.stat().st_size} bytes)")
-    return FileResponse(path, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+    media_type = (
+        "application/javascript"
+        if name.endswith(".js")
+        else "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    )
+    response = FileResponse(path, media_type=media_type)
+    # The download links are opened from the Foundry origin (ai.azure.com);
+    # without this the browser blocks the fetch as a cross-origin request.
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    return response
 
 
 from starlette.middleware.base import BaseHTTPMiddleware

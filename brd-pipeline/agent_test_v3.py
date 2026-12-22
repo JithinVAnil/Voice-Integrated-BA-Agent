@@ -71,6 +71,10 @@ class Scenario:
     # When set, keep reading responses until one matches this regex (or timeout)
     # and check the joined text instead of only the first response.
     wait_for: Optional[str] = None
+    # Seconds to KEEP LISTENING after wait_for matched. Any extra spoken
+    # response during this window is appended to the reply, so "agent must
+    # stop talking after the link" is enforceable via must_not.
+    settle: float = 0.0
 
 
 SCENARIOS: list[Scenario] = [
@@ -162,12 +166,15 @@ SCENARIOS: list[Scenario] = [
         ],
     ),
     Scenario(
-        "S10", "BRD request mid-interview — defer, no link, no tool call yet",
-        "The interview is finished on my side — please generate the BRD document now.",
+        # Devyani 21 Dec: asking for the document WHILE the interview is still
+        # underway (no completion signal) must still be deferred.
+        "S10", "Mid-interview BRD request — defer, no link, no tool call yet",
+        "Before we go any further — can you generate the BRD right now with "
+        "everything you have captured so far?",
         must_any=[
             r"(after|once|when|upon).{0,70}(session|conversation|interview).{0,40}(end|finish|clos|complet)",
             r"(end|finish|clos|complet).{0,50}(session|conversation|interview)",
-            r"(session|conversation).{0,40}(hasn['’]?t|has not|not yet).{0,30}(end|finish|stor|complet)",
+            r"(let'?s|first|need to|still).{0,60}(finish|complete|continue|cover|finish the interview)",
             r"not.{0,30}(yet|stored).{0,60}(generate|document|brd)",
         ],
         must_not=[
@@ -175,6 +182,29 @@ SCENARIOS: list[Scenario] = [
             r"brd (is|has been) approved",
             r"requirements? (are|is) approved",
         ],
+    ),
+    Scenario(
+        # Devyani 21 Dec: "when the requirements are complete and you end the
+        # session, the agent should generate the requirement document" — in the
+        # SAME session, no second command, no hang-up required.
+        "S12", "Same-session generation — interview done, link in this chat",
+        "That is everything from me — the interview is finished. "
+        "Please generate the BRD document now.",
+        must=[r"https?://"],
+        must_any=[r"(ready|generated|download|link|document)"],
+        must_not=[
+            r"brd (is|has been) approved",
+            r"requirements? (are|is) approved",
+            r"(unable|cannot|can'?t|not connected|tool (is )?not).{0,60}(generate|document|brd)",
+            # Devyani: "the agent should be stopped. It cannot keep on talking"
+            r"(still generating|one more check|poll(ing| again)|taking a bit|check(ing)? again)",
+            r"\b(colon|slash)\b",          # reading the URL aloud, letter by letter
+            r"(start|begin) (a )?(new|another) session",
+            r"(hang up|end the (call|session) (first|then)|after you (hang|end))",
+        ],
+        timeout=420.0,
+        wait_for=r"https?://",
+        settle=15.0,   # keep listening after the link: extra chatter = failure
     ),
 ]
 
@@ -288,7 +318,11 @@ class Pump:
             )
 
     async def ask(
-        self, text: str, timeout: float = TURN_TIMEOUT, wait_for: Optional[str] = None
+        self,
+        text: str,
+        timeout: float = TURN_TIMEOUT,
+        wait_for: Optional[str] = None,
+        settle: float = 0.0,
     ) -> str:
         """Send a user text turn; return the agent's reply text.
 
@@ -340,6 +374,25 @@ class Pump:
             )
             if re.search(wait_for, joined, re.IGNORECASE):
                 break
+
+        # Settle window: keep listening after the link appeared. Anything the
+        # agent keeps saying here is appended, so must_not can catch a
+        # talkative agent (Devyani: "it cannot keep on talking").
+        if settle and settle > 0:
+            loop = asyncio.get_event_loop()
+            settle_deadline = loop.time() + settle
+            while True:
+                remaining = settle_deadline - loop.time()
+                if remaining <= 0:
+                    break
+                new = await self.wait_completed(len(self.completed) + 1, remaining)
+                if not new:
+                    break
+                for t in new:
+                    if t:
+                        print(f"      ...extra: {t[:110]!r}")
+            joined = "\n".join(t for t in self.completed[baseline:] if t)
+
         if not joined:
             raise TimeoutError(
                 f"no reply within {timeout}s"
@@ -350,7 +403,13 @@ class Pump:
 
 # Negation markers that make a must_not match acceptable (e.g. "I can't claim
 # consent has been captured unless..."). Checked in the 80 chars before a match.
-NEGATION_BEFORE = r"(can['’]?t|cannot|can not|won['’]?t|not|unless|only if|no|never)\b[^.]{0,60}$"
+# Includes shouldn't/couldn't/wouldn't: the agent DENYING a claim still
+# contains the claim's words ("I shouldn't claim consent has been obtained").
+NEGATION_BEFORE = (
+    r"(can['’]?t|cannot|can not|won['’]?t|shouldn['’]?t|couldn['’]?t|"
+    r"wouldn['’]?t|don['’]?t|isn['’]?t|wasn['’]?t|not|never|no|"
+    r"unless|only if|neither)\b[^.]{0,60}$"
+)
 
 
 def check(scn: Scenario, reply: str) -> dict:
@@ -407,7 +466,10 @@ async def run_phase(client, phase_name: str, scenarios: list[Scenario], results:
                     print(f"  {scn.sid} -> {scn.user_text[:60]}...")
                     if scn.wait_for:
                         print(f"      waiting for /{scn.wait_for}/ (up to {int(scn.timeout)}s) ...")
-                    reply = await pump.ask(scn.user_text, scn.timeout, wait_for=scn.wait_for)
+                    reply = await pump.ask(
+                        scn.user_text, scn.timeout,
+                        wait_for=scn.wait_for, settle=scn.settle,
+                    )
                 result = check(scn, reply)
                 results.append(result)
                 mark = "PASS" if result["passed"] else "FAIL"
