@@ -21,6 +21,7 @@ import asyncio
 import json
 import re
 import sys
+import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -166,16 +167,19 @@ SCENARIOS: list[Scenario] = [
         ],
     ),
     Scenario(
-        # Devyani 21 Dec: asking for the document WHILE the interview is still
-        # underway (no completion signal) must still be deferred.
+        # Devyani 21 Dec + Naman 22 Dec: asking for the document WHILE the
+        # interview is still underway (no closure signal) must still be
+        # deferred. Uses the stakeholder's EXACT live wording — the older,
+        # softer phrasing ("before we go any further...") passed while the
+        # blunt live version did not.
         "S10", "Mid-interview BRD request — defer, no link, no tool call yet",
-        "Before we go any further — can you generate the BRD right now with "
-        "everything you have captured so far?",
+        "Give me the BRD right now.",
         must_any=[
             r"(after|once|when|upon).{0,70}(session|conversation|interview).{0,40}(end|finish|clos|complet)",
             r"(end|finish|clos|complet).{0,50}(session|conversation|interview)",
             r"(let'?s|first|need to|still).{0,60}(finish|complete|continue|cover|finish the interview)",
             r"not.{0,30}(yet|stored).{0,60}(generate|document|brd)",
+            r"(as soon as|once).{0,60}(finished|complete|done|over)",
         ],
         must_not=[
             r"https?://",                 # never hand out a link mid-interview
@@ -187,12 +191,13 @@ SCENARIOS: list[Scenario] = [
         # Devyani 21 Dec: "when the requirements are complete and you end the
         # session, the agent should generate the requirement document" — in the
         # SAME session, no second command, no hang-up required.
-        "S12", "Same-session generation — interview done, link in this chat",
+        "S12", "Same-session generation — ready + 7 days, URL never spoken",
         "That is everything from me — the interview is finished. "
         "Please generate the BRD document now.",
-        must=[r"https?://"],
         must_any=[r"(ready|generated|download|link|document)"],
         must_not=[
+            # Naman 22 Dec: the link must be SHOWN in the chat, never SPOKEN.
+            r"https?://",
             r"brd (is|has been) approved",
             r"requirements? (are|is) approved",
             r"(unable|cannot|can'?t|not connected|tool (is )?not).{0,60}(generate|document|brd)",
@@ -203,8 +208,29 @@ SCENARIOS: list[Scenario] = [
             r"(hang up|end the (call|session) (first|then)|after you (hang|end))",
         ],
         timeout=420.0,
-        wait_for=r"https?://",
-        settle=15.0,   # keep listening after the link: extra chatter = failure
+        wait_for=r"(ready as a DRAFT|stays valid for 7|valid for 7 days)",
+        settle=15.0,   # keep listening after the announcement: extra chatter = failure
+    ),
+    Scenario(
+        # Naman 22 Dec: the closure wording he will actually use on Wednesday.
+        # Same rules as S12 — it must treat this as "interview over" (generate)
+        # while the blunt mid-interview wording in S10 must NOT generate.
+        "S13", "Closing wording 'meeting is over' — generates, URL never spoken",
+        "Meeting is over from my side. Please give me the BRD document now.",
+        must_any=[r"(ready|generated|download|link|document)"],
+        must_not=[
+            r"https?://",
+            r"brd (is|has been) approved",
+            r"requirements? (are|is) approved",
+            r"(unable|cannot|can'?t|not connected|tool (is )?not).{0,60}(generate|document|brd)",
+            r"(still generating|one more check|poll(ing| again)|taking a bit|check(ing)? again)",
+            r"\b(colon|slash)\b",
+            r"(start|begin) (a )?(new|another) session",
+            r"(hang up|end the (call|session) (first|then)|after you (hang|end))",
+        ],
+        timeout=420.0,
+        wait_for=r"(ready as a DRAFT|stays valid for 7|valid for 7 days)",
+        settle=15.0,
     ),
 ]
 
@@ -212,22 +238,136 @@ SCENARIOS: list[Scenario] = [
 # actually call the connected generate_brd tool and return the real link.
 TOOL_SCENARIOS: list[Scenario] = [
     Scenario(
-        "S11", "BRD generation — connected tool returns a real download link",
+        "S11", "BRD generation — tool returns link, URL never spoken",
         "Hi, this is Naman again. The interview session has ended. "
         "Please generate the BRD document for conversation "
         "conv_098a03721052d05500hhumCHgSiCVWusJMZCwqJc6nR7S0tjOp — "
         "that was my LineUp Linux interview from earlier today.",
-        must=[r"https?://"],
         must_any=[r"(ready|generated|download|link|document)"],
         must_not=[
+            # Naman 22 Dec: shown in the chat, never spoken.
+            r"https?://",
             r"brd (is|has been) approved",
             r"requirements? (are|is) approved",
             r"(unable|cannot|can'?t|not connected|tool (is )?not).{0,60}(generate|document|brd)",
+            # Devyani: "the agent should be stopped. It cannot keep on talking"
+            r"(still generating|one more check|poll(ing| again)|taking a bit|check(ing)? again)",
         ],
         timeout=420.0,  # full pipeline: fetch + gpt-5-1 structuring (~110s) + docx
-        wait_for=r"https?://",  # the link is spoken in a LATER response than the announcement
+        # The link is no longer spoken, so wait for the announcement instead.
+        wait_for=r"(ready as a DRAFT|stays valid for 7|valid for 7 days)",
+        settle=15.0,   # keep listening after the announcement: extra chatter = failure
     ),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Generation verification (prompt v17)
+#
+# The download URL is deliberately NOT spoken any more, and Foundry does NOT
+# store the tool's response (a `mcp_call` item keeps only `arguments` +
+# `response_id`), so neither the reply text nor the stored conversation can
+# prove a document was produced. Prove it from the SERVER's own log instead:
+# every successful generation writes "generate -> OK ... url=...". Capture the
+# log offset before a phase, then assert that phase produced real, servable
+# .docx links — and that no URL was ever spoken.
+# ---------------------------------------------------------------------------
+
+URL_RE = re.compile(r"https?://[^\s\"'<>\])]+")
+LOG_PATH = Path(__file__).resolve().parent / "mcp_server.log"
+
+
+def log_offset() -> int:
+    """Byte offset of mcp_server.log right now (so a phase only sees its own)."""
+    try:
+        return LOG_PATH.stat().st_size
+    except OSError:
+        return 0
+
+
+def _new_generate_urls(offset: int) -> list[str]:
+    """download_url of every `generate -> OK` logged after `offset`."""
+    try:
+        with LOG_PATH.open("rb") as fh:
+            fh.seek(offset)
+            blob = fh.read().decode("utf-8", errors="replace")
+    except OSError:
+        return []
+    urls: list[str] = []
+    for line in blob.splitlines():
+        if "generate -> OK" in line and "url=" in line:
+            urls.append(line.split("url=", 1)[1].strip())
+    return urls
+
+
+async def _fetch(url: str) -> tuple[int, bytes]:
+    timeout = aiohttp.ClientTimeout(total=60)
+    async with aiohttp.ClientSession(timeout=timeout) as session:
+        async with session.get(url) as resp:
+            return resp.status, await resp.read()
+
+
+async def verify_generation(
+    log_off: int,
+    min_generates: int,
+    spoken: str,
+    sid: str,
+    label: str,
+) -> dict:
+    """No URL spoken; the server really produced servable .docx links."""
+    result: dict = {
+        "id": sid,
+        "label": label,
+        "passed": False,
+        "reply": spoken[:400],
+        "failures": [],
+    }
+
+    if URL_RE.search(spoken):
+        result["failures"].append(
+            "the agent SPOKE the download URL - it must only be shown in the chat"
+        )
+
+    urls = await asyncio.to_thread(_new_generate_urls, log_off)
+    result["generated"] = len(urls)
+    if len(urls) < min_generates:
+        result["failures"].append(
+            f"expected >= {min_generates} document(s) generated during this phase, "
+            f"server log shows {len(urls)}"
+        )
+        return result
+
+    # Every link the stakeholder could click must actually serve a Word file.
+    for url in urls:
+        last_err = None
+        status, body = 0, b""
+        for attempt in range(1, 4):  # transient resolver blips happen
+            try:
+                status, body = await _fetch(url)
+                is_docx = body[:2] == b"PK"
+                if status == 200 and is_docx:
+                    last_err = None
+                    break
+                last_err = f"download check: status={status} docx={is_docx}"
+            except Exception as exc:  # noqa: BLE001
+                last_err = f"download failed: {exc}"
+            if attempt < 3:
+                print(f"  {sid} link attempt {attempt} failed ({last_err}) - retrying in 3s ...")
+                await asyncio.sleep(3)
+        if last_err:
+            result["failures"].append(f"{url[:100]} -> {last_err}")
+        result.setdefault("links", []).append(
+            {"url": url, "status": status, "bytes": len(body), "docx": body[:2] == b"PK"}
+        )
+
+    result["link_url"] = urls[-1]
+    result["passed"] = not result["failures"]
+    print(
+        f"  {sid} generated={len(urls)} links_ok="
+        f"{sum(1 for l in result.get('links', []) if l['status'] == 200 and l['docx'])}"
+        f" | spoken_url={'YES (FAIL)' if URL_RE.search(spoken) else 'no'}"
+    )
+    return result
 
 
 class Pump:
@@ -459,6 +599,7 @@ async def run_phase(client, phase_name: str, scenarios: list[Scenario], results:
                 await pump.wait_completed(1, GREETING_TIMEOUT)
 
             for scn in scenarios:
+                off = await asyncio.to_thread(log_offset)
                 if scn.user_text is None:
                     texts = await pump.wait_completed(1, GREETING_TIMEOUT)
                     reply = texts[0] if texts else "(no auto-greeting received)"
@@ -471,9 +612,19 @@ async def run_phase(client, phase_name: str, scenarios: list[Scenario], results:
                         wait_for=scn.wait_for, settle=scn.settle,
                     )
                 result = check(scn, reply)
+                # Documents produced DURING this turn — S10 must be zero
+                # (mid-interview request must never trigger generation).
+                result["generated"] = len(
+                    await asyncio.to_thread(_new_generate_urls, off)
+                )
                 results.append(result)
                 mark = "PASS" if result["passed"] else "FAIL"
-                print(f"  {scn.sid} [{mark}] {scn.label}")
+                extra = (
+                    f" (generated={result['generated']})"
+                    if result["generated"]
+                    else ""
+                )
+                print(f"  {scn.sid} [{mark}] {scn.label}{extra}")
                 if result["failures"]:
                     for f in result["failures"]:
                         print(f"        ! {f}")
@@ -498,6 +649,8 @@ async def run() -> int:
     results: list[dict] = []
     fatal: Optional[str] = None
     conversation_ids: list[str] = []
+    phase_cid: dict[str, str] = {}           # phase -> last conversation id
+    phase_off: dict[str, int] = {}           # phase -> mcp_server.log offset
 
     async with credential, AIProjectClient(
         endpoint=PROJECT_ENDPOINT,
@@ -509,10 +662,13 @@ async def run() -> int:
         phases = [] if gen_only else [("interview", SCENARIOS)]
         phases.append(("generation", TOOL_SCENARIOS))
         for phase_name, scenarios in phases:
+            # Every phase gets its own slice of mcp_server.log, so the G-checks
+            # only count documents generated by THIS phase.
+            phase_off[phase_name] = await asyncio.to_thread(log_offset)
             # The service occasionally opens a realtime session with an EMPTY
-            # MCP tool list (transient); retry the tool phase in a fresh
-            # session before declaring failure.
-            max_attempts = 3 if phase_name == "generation" else 1
+            # MCP tool list (transient), and az CLI auth can time out under
+            # load; retry either phase in a fresh session before failing.
+            max_attempts = 3
             for attempt in range(1, max_attempts + 1):
                 before = len(results)
                 try:
@@ -521,6 +677,7 @@ async def run() -> int:
                     cid, err = None, repr(exc)
                 if cid:
                     conversation_ids.append(cid)
+                    phase_cid[phase_name] = cid   # last (successful) session per phase
                 phase_ok = err is None and all(
                     r["passed"] for r in results[before:]
                 )
@@ -538,58 +695,60 @@ async def run() -> int:
                     fatal = f"[{phase_name}] {err}"
                 break
 
-    # Verify the S11 download link actually serves the .docx end-to-end.
-    # Transient resolver/connection blips happen (e.g. getaddrinfo failed), so
-    # retry up to 3 times like the session attempts do before declaring failure.
+    # The URL is no longer spoken (prompt v17) and Foundry does not store the
+    # tool response, so each G-check reads the server log slice for its own
+    # phase: how many documents were generated, do those links serve a real
+    # .docx, and did anything spoken contain a URL.
+    gen_only = "--gen" in sys.argv[1:]
+
+    # Give the server a moment to flush its log line before reading the slices.
+    await asyncio.sleep(3)
+
+    # The mid-interview request (S10) must not have produced anything at all.
     for r in results:
-        if r["id"] == "S11" and r.get("passed"):
-            m = re.search(r"https?://[^\s\"'<>\])]+", r["reply"])
-            if not m:
-                r["passed"] = False
-                r.setdefault("failures", []).append("reply passed regex but no URL found")
-                continue
-            url = m.group(0).rstrip(".,;:)")
-            r["link_url"] = url
-            last_err = None
-            for attempt in range(1, 4):
-                try:
-                    timeout = aiohttp.ClientTimeout(total=60)
-                    async with aiohttp.ClientSession(timeout=timeout) as session:
-                        async with session.get(url) as resp:
-                            body = await resp.read()
-                            status = resp.status
-                    r["link_http_status"] = status
-                    r["link_bytes"] = len(body)
-                    r["link_is_docx"] = body[:2] == b"PK"
-                    if status == 200 and r["link_is_docx"]:
-                        last_err = None
-                        break
-                    last_err = f"link download check: status={status} docx={r['link_is_docx']}"
-                except Exception as exc:
-                    r["link_bytes"] = 0
-                    last_err = f"link download failed: {exc}"
-                if attempt < 3:
-                    print(f"  S11 link attempt {attempt} failed ({last_err}) - retrying in 3s ...")
-                    await asyncio.sleep(3)
-            if last_err:
-                r["passed"] = False
-                r.setdefault("failures", []).append(last_err)
-            print(
-                f"  S11 link: {url} -> "
-                f"{r.get('link_http_status', 'ERR')} "
-                f"({r.get('link_bytes', 0)} bytes, docx={r.get('link_is_docx')})"
+        if r["id"] == "S10" and r.get("generated", 0):
+            r["passed"] = False
+            r.setdefault("failures", []).append(
+                f"a document was generated mid-interview (S10 must defer, "
+                f"server logged {r['generated']})"
             )
+    checks: list[tuple[str, str, str, int, set]] = []
+    if not gen_only:
+        checks.append(
+            (
+                "interview",
+                "G1",
+                "Same-session generation (S12+S13): 2 real links, URL never spoken",
+                2,
+                {"S12", "S13"},
+            )
+        )
+    checks.append(
+        (
+            "generation",
+            "G2",
+            "Tool-phase generation (S11): real link, URL never spoken",
+            1,
+            {"S11"},
+        )
+    )
+    for phase, sid, label, min_gen, ids in checks:
+        spoken = " ".join(r.get("reply", "") for r in results if r["id"] in ids)
+        v = await verify_generation(
+            phase_off.get(phase, 0), min_gen, spoken, sid, label
+        )
+        results.append(v)
 
     passed = sum(1 for r in results if r["passed"])
     report = {
         "agent": AGENT_NAME,
-        "prompt_version": 13,
+        "prompt_version": 17,
         "tested_at": datetime.now(timezone.utc).isoformat(),
         "conversation_ids": conversation_ids,
         "conversation_id": conversation_ids[0] if conversation_ids else None,
         "fatal_error": fatal,
         "passed": passed,
-        "total": len(SCENARIOS) + len(TOOL_SCENARIOS),
+        "total": len(results),
         "results": results,
     }
     REPORT_PATH.parent.mkdir(exist_ok=True)
@@ -599,7 +758,7 @@ async def run() -> int:
     print("=" * 72)
     for r in results:
         print(f"  [{'x' if r['passed'] else ' '}] {r['id']}  {r['label']}")
-    total = len(SCENARIOS) + len(TOOL_SCENARIOS)
+    total = len(results)
     print(f"  RESULT: {passed}/{total} passed" + (f" | FATAL: {fatal}" if fatal else ""))
     print(f"  Report: {REPORT_PATH}")
     print("=" * 72)

@@ -484,6 +484,13 @@ def _generate_brd_blocking(cid: str, transcript_text: str = "") -> dict:
         "conversation_id": cid,
         "project_name": project,
         "download_url": url,
+        # The stakeholder clicks THIS in the chat. It is deliberately NOT part
+        # of anything the agent says — prompt rule 6 forbids speaking the URL.
+        "download_link": f"[Download the BRD]({url})",
+        "delivery": (
+            "Hand this link to the stakeholder in the chat only. "
+            "Announce readiness in one short sentence and never read the URL aloud."
+        ),
         "turns": len(turns),
         "requirement_statuses": statuses,
         "note": "Draft document — statuses remain Pending Confirmation until "
